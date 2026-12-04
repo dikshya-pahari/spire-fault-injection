@@ -1,230 +1,190 @@
-# Spire: Intrusion-Tolerant SCADA for the Power grid
+# Fault Injection Testing of Prime (Spire)
 
-For more information, see [www.dsn.jhu.edu/spire/ ](https://www.dsn.jhu.edu/spire/)
+Spire is an intrusion-tolerant SCADA system for the power grid (www.dsn.jhu.edu/spire). Its component documentation is in `README_Spire.md`, `README_Confidential_Spire.md` and `README_Spire_Substation.md`.
 
----
+MS Project, University of Pittsburgh (MSCS), Fall 2026
+Supervisor: Prof. Amy Babay
 
-## Contents:
-
-1. Power Grid Control Systems Architecture
-2. Spire Components Overview
-   1. Spire
-   2. Confidential Spire
-   3. Spire for the Substation
-3. Prerequisites Overview
-4. Component Specific READMEs
-5. Version Notes
-6. Publications
+This repository tests how **Prime**, the Byzantine-fault-tolerant (BFT) replication engine inside the **Spire** intrusion-tolerant SCADA system, behaves when one of its four replicas lies.
 
 ---
 
-# Docker Setup
+## The idea in one paragraph
 
-First, if you already have generated keys, place them in `prebuilt_keys/prime`, `prebuilt_keys/scada`, `prebuilt_keys/spines` respectively.
+Prime runs 4 replicas and is designed to keep working correctly when 1 of them is malicious (f = 1, 3f + 1 = 4). We run all four in Docker. Replica **spire1** is the Byzantine (faulty) replica: just before it signs and sends a message, a fault-injection hook (`prime/src/fault_injection.c`, called from `SIG_Add_To_Pending_Messages` in `signature.c`) changes the message. Replicas **spire2–4** are honest. A benchmark client sends updates, and we check whether the honest replicas keep ordering them, whether they reject the bad messages, and whether anything crashes or hangs.
 
-Build to container with the Dockerfile. During the build process a script runs that will check if there are pregenerated keys and copy them to the proper locations. If there are not pregenerated keys it will go through the process of generating them like normal.
+---
 
-```
+## Fault injection modes
+
+Each mode answers two separate questions: **which messages** spire1 changes (selection), and **how** it changes them (manipulation).
+
+| `-f` / `--fi` | Name | Author | Which messages | How they are changed |
+| --- | --- | --- | --- | --- |
+| 0 | Baseline | — | None | None |
+| 1 | Targeted, fixed selection | Aren Alyahya (fixed in this project) | `PO_ACK` parts and `PRE_PREPARE`s whose sequence number is a multiple of 10 | `seq_num` (and `incarnation`) set to `rand()` |
+| 2 | Random byte | Narek Boghosian | Any message, probability 1 in 20 | One random byte overwritten |
+| 3 | Targeted, random selection | **New in this project** | `PO_ACK` parts and `PRE_PREPARE`s, probability 1 in 20 | `seq_num` (and `incarnation`) set to `rand()` |
+
+FI=1 vs FI=3 differ only in selection; FI=2 vs FI=3 differ only in manipulation.
+
+---
+
+## What changed compared with Narek's fork
+
+| File | Change |
+| --- | --- |
+| `prime/src/fault_injection.c` | **FI=1 fix:** `ack_part = (po_ack_part *)(ack_part + 1);` moved outside the `if`, so every ack part is checked, not just the first (confirmed by Prof. Babay). **Removed per-mutation `srand(time(NULL))`**, which gave every mutation in the same second the same value (Prime already seeds once at start-up). **Added FI=3.** FI=1 and FI=3 now log each mutation (`FI1:` / `FI3:` lines). |
+| `prime/src/prime.c` | Accepts `-f 3`. |
+| `run_replica.py` | Merged Prof. Babay's process-name log tags (`[prime_2]`, `[spines_int_2]`, …) and her 5 s start-up wait; kept the `-f` flag. |
+| `test_harness_spire.py` | New harness based on `test_spire.py`: one file for all modes (`--fi`), **saves logs for every run** (zip named `PASS_…` or `FAIL_…`), saves both benchmark clients' output, and **waits 15 s** after `docker compose up` before starting the benchmark. |
+| `analyze_run.py` | New: summarizes one run (folder or zip) and compares it with a baseline. |
+| `benchmark/benchmark.cpp` | `if (index < 0) index = 0;` before updating the latency histogram, so a backwards clock jump in Docker no longer crashes the client. |
+| `Dockerfile` | `FROM almalinux:9` (pinned) and `qt5-devel` removed, so the core build works. |
+| `test_spire.py` | Narek's original harness, with Windows fixes only (kept for reference). |
+
+---
+
+## Setup
+
+Requirements: Docker (Docker Desktop on Windows) and Python 3.
+
+```bash
 docker build -t spire-img .
 ```
 
-### Launch the Benchmark Environment
+The build compiles Spines, Prime, the SCADA Master and the benchmark (`make core`) and generates RSA keys. Key generation takes 10+ minutes the first time. To skip it on later builds, copy the keys out once:
 
-To start the benchmark process, simply run the following command. It will handle launching the testing environment and calibration itself at launch.
-
-```
-python test_spire.py loop 2
-```
-
-First, the program will run 5 benchmarks with 0 faulty replicas and use the time it takes to configure a timeout period for the benchmark. From there, the script will run the benchmark repeatedly, only outputting logs for results that timeout or detect a crash on any non-faulty replicas. This will run indefinitely until the process is killed with `CTRL+C`, at which point the script will close any running Docker instances and print the list of new logs.
-
-### Only Launch the Docker Environment 
-
-To simply start the container without the benchmark, run the docker-compose.yml which configures the network, ip addresses for containers, and runs either the `run_client.py` or `run_replica.py` scripts on container start.
-
-```
-docker compose up -d
+```bash
+docker create --name tmpkeys spire-img
+docker cp tmpkeys:app/spire/prebuilt_keys ./prebuilt_keys
+docker rm tmpkeys
 ```
 
-Both `run_client.py` and `run_replica.py` output to stdout, so the logs are viewable using the docker logs command.
+`prebuilt_keys/` is listed in `.gitignore` and must never be committed. Rebuild the image after any change to C code.
 
 ---
 
-## 1. Power Grid Control Systems Architecture:
+## Running experiments
 
-Power grid SCADA consists of two levels: a control center level and a
-substation level.
+### Fault runs
 
-The control-center SCADA monitors and controls many substations and Remote
-Terminal Units (RTUs) and/or Programmable Logic Controllers (PLCs). The
-control-center-level operations typically have a latency requirement of
-100ms-200ms. The substation-level critical protection operations have latency
-requirements as low as a quarter-power cycle (For 60Hz, this is 4.167ms).
+```bash
+docker compose down
+python test_harness_spire.py loop 2 --fi <1|2|3>
+```
 
-We have developed Spire as a toolkit that contains modules to support
-intrusion-tolerance for power grid control systems at both the control-center
-and substation levels.
+- `2` = two benchmark clients, each sending 100 updates at 1 per second.
+- First, 5 fault-free calibration runs set the timeout (average + max / 30).
+- Then fault runs repeat until **Ctrl+C**. Each run prints `Run result: PASS` or `FAIL` and saves a zip.
+- A run **FAILs** if the benchmark does not finish before the timeout, or if spire2–4 log `... goodbye` or `exit caused by alarm`. PASS does not mean nothing went wrong: use `analyze_run.py` for rejections, leader changes and missing replies.
 
----
+> **Note:** the harness currently uses Windows `cmd` syntax (`set FAULT_INJ=N && docker compose up -d`). On Linux or in a GitHub Codespace this does not set the variable, and fault runs would silently run with FI=0. Change those two lines before running on Linux.
 
-## 2. Spire Components Overview
+Move the zips into a folder per mode afterwards, for example:
 
-Spire consists of three components: **Spire** and **Confidential Spire** for
-intrusion-tolerant SCADA at the control-center level, and **Spire for the
-Substation** at the substation level.
+```bash
+mkdir -p runs/fi3_new
+mv PASS_*.zip FAIL_*.zip runs/fi3_new/
+```
 
-### Spire
+### Baseline (no faults)
 
-Spire is an intrusion-tolerant SCADA system for the power grid. Spire is
-designed to withstand attacks and compromises at both the system level and the
-network level, while meeting the timeliness requirements of power grid
-monitoring and control systems (on the order of 100-200ms update latency).
-
-The Spire system includes a SCADA Master and PLC/RTU proxy designed from
-scratch to support intrusion tolerance, as well as several example HMIs based
-on [pvbrowser](https://pvbrowser.de/pvbrowser/index.php). The SCADA Master is
-replicated using the [Prime intrusion-tolerant replication
-engine](http://www.dsn.jhu.edu/prime). Communication between Spire components
-is protected using the [Spines intrusion-tolerant
-network](http://www.spines.org). The Spire PLC/RTU proxy can interact with any
-devices that use the Modbus or DNP3 communication protocols over IP. We use
-[OpenPLC](http://www.openplcproject.com/) to emulate PLCs. Finally, it includes
-a standalone Machine Learning-based Network Intrusion Detection System that is
-built to work with Spire.
-
-Additionally, Version 2.1 adds reconfiguration support to Spire.
-Reconfiguration can be used to improve the operational profile of a system. For
-example: With reconfiguration, if the current system configuration (say
-configuration '6+6+6') becomes non-operational due to loss of a control center
-and data center but at least one control center remains up, the system can be
-reconfigured to that one control center (configuration '6') and resume
-operations. It is also possible to reconfigure preemptively when needed (e.g.
-if one control center becomes non-operational, it is better to reconfigure the
-system to configuration '6' in the remaining control center). The
-reconfiguration modules are implemented as part of the Prime replication
-engine, and include a configuration network, configuration manager and
-configuration agent. The details of the reconfiguration mechanism are in
-`README_Spire.md` and README of Prime.
-
-### Confidential Spire
-
-Confidential Spire is an intrusion-tolerant SCADA system that provides the same
-resilience guarantees as the base Spire. However, Confidential Spire enables
-system operators to maintain strong confidentiality guarantees for potentially
-sensitive or proprietary system data, while still leveraging commodity data
-centers to support cost-effective network-attack resilience. In Confidential
-Spire, only replicas hosted in the control centers execute SCADA logic and
-process system updates. Data center replicas participate in the replication
-protocol, but only process and store encrypted state and updates. No
-application logic or unencrypted application data is exposed to the data center
-replicas.
-
-Confidential Spire consists of the same modules as Spire (modified to support
-confidentiality). The main change is that Spire's SCADA master is replaced by
-the Confidential SCADA Master, which additionally performs the needed
-encryption/decryption of requests and state, along with generating threshold
-signatures on encrypted contents to prove their validity to data center
-replicas.
-
-### Spire for the Substation
-
-Spire for the Substation is built to support the real-time Byzantine resilience
-required for power grid substations. The system is designed to withstand both
-system-level protective relay intrusions and network attacks on a substation
-LAN, while meeting the stringent quarter-of-a-power-cycle latency requirement
-(4.167ms).
-
-The Spire for the Substation includes a Trip Master, Relay Proxy and Breaker
-Proxy. Additionally, we provide emulated relays to simulate real substation
-fault-free and faulty operating conditions. We support substation communication
-protocol of IEC61850 using open-source libiec61850.
+```bash
+docker compose down
+FAULT_INJ=0 docker compose up -d
+sleep 15
+docker exec spire-client python run_benchmark.py -n 2
+mkdir -p runs/baseline_N
+for i in 1 2 3 4; do docker logs spire$i > runs/baseline_N/spire$i.txt 2>&1; done
+docker cp spire-client:app/spire/out_bench_0.txt runs/baseline_N/
+docker cp spire-client:app/spire/out_bench_1.txt runs/baseline_N/
+docker compose down
+```
 
 ---
 
-## 3. Prerequisites Overview
+## Analyzing a run
 
-We briefly provide an overview of installation prerequisites.
+```bash
+python analyze_run.py runs/baseline_1
+python analyze_run.py "runs/fi3_nov16/PASS_11-16-2026 20-32-33.zip" --baseline runs/baseline_1
+for d in runs/fi3_nov16/*/; do python analyze_run.py "$d" --baseline runs/baseline_1; done
+```
 
-- OpenSSL development Package
-- Lex and Yacc
+For each run it reports:
 
-Spire and Confidential Spire Specific:
-
-- QT development package and webkit (for HMI modules)
-- pvbrowser (for HMI modules,included into Spire)
-- cmake (for Opendnp3)
-- gcc and g++ version 8.3.1 or higher (for Opendnp3)
-- Opendnp3 (for DNP3 supporti,included into Spire)
-- OpenPLC (for emulated PLCs,included into Spire)
-
-Spire for the Substation Specific:
-
-- libiec61850 (for IEC61850 support,included into Spire)
-
-The commands to install these packages are in the component specific readme
-files (section 4)
-
-Note: Because the base Spire and Confidential Spire share certain configuration
-files and executables with compiled-in configuration parameters, we do not
-currently support running both versions at the same time. To switch between
-configurations, you will need to run `make clean` from the top-level Spire
-directory, and then follow the instructions for the variant that you would like
-to switch to. See the individual README files for additional details.
+- whether each benchmark client finished, its reply count and latency, and a warning for unanswered updates
+- per replica: crash, alarm exit, validate failures (rejected messages), view changes, final view and leader, "leader suspicious" count, FI mutations
+- with `--baseline`: Prime log messages that appear in this run but never in the baseline
 
 ---
 
-## 4. Component Specific READMEs
+## Logs in this repository
 
-Each Spire module has its own independent 'README' file. The files are in
-Spire's top-level directory.
+| Folder | Contents |
+| --- | --- |
+| `runs/baseline_1` … `baseline_3` | Fault-free runs (no fault injection) |
+| `runs/fi2_nov16` | FI=2, 5 runs, before the start-up wait and benchmark fix |
+| `runs/fi1_nov16` | FI=1 (fixed code), 6 runs |
+| `runs/fi3_nov16` | FI=3, 10 runs |
+| `runs/fi2_nov16_fixed` | FI=2, 11 runs on the fixed setup |
+| `runs/fi3_overnight` | FI=3, long overnight loop |
+| `runs/old_sept` | Earliest runs: original harness, no start-up wait, FI=1 before its fixes |
+| `runs/fi3_sanity_check.txt` | First FI=3 mutations, confirming the mode works |
 
-Spire File: `README_Spire.md`
-Confidential Spire: `README_Confidential_Spire.md`
-Spire for the Substation: `README_Spire_Substation.md`
-
----
-
-## 5. Version Notes
-
-Spire 2.1 adds reconfiguration support to Spire.
-
-Spire 2.0 extends the Spire 1.3 to support real-time
-Byzantine resilience of power grid substations. This release includes Spire for
-the Substation code that successfully withstood a red-team attack conducted by
-Sandia National Laboratories in an exercise at Pacific Northwest National
-Laboratory (PNNL) in 2022. Furthermore, it includes Confidential Spire, a
-system that enables data centers to support the needed resilience without
-executing application logic or accessing unencrypted state. Spire for the
-Substation is described in the paper "Real-Time Byzantine Resilience for Power
-Grid Substations" published at [IEEE SRDS
-2022](https://ieeexplore.ieee.org/document/9996955). Confidential Spire is
-described in the paper "Toward Intrusion Tolerance as a Service:
-Confidentiality in Partially Cloud-Based BFT Systems" published at [IEEE DSN
-2021](https://ieeexplore.ieee.org/document/9505127).
-
-Spire 1.3 updates Spire 1.2 to use OpenSSL 1.1.0. Additionally, an Machine
-Learning-based Network Intrusion Detection Module is added to Spire.
-
-Spire 1.2 updates Spire 1.1 to use Spines 5.4, fixing a bug in Spines that
-could affect Spire in certain configurations. The Spire 1.1 release consists of
-the version of the Spire code that was used in a test deployment with the
-Hawaiian Electric Company from January 22 to February 1, 2018. This version of
-the code was deployed using Prime 3.1 and Spines 5.3.
-
-Spire 1.1 builds on the Spire 1.0 release, which consisted of the version of
-the Spire code that successfully withstood a red-team attack conducted by
-Sandia National Laboratories in an exercise at Pacific Northwest National
-Laboratory (PNNL) from March 27 to April 7, 2017. Spire 1.0 was deployed using
-Prime 3.0 and Spines 5.2.
+Each run folder holds `spire1_output.txt` … `spire4_output.txt` (all processes of that replica, tagged) and `out_bench_0.txt`, `out_bench_1.txt` (one line per reply: client, update number, time, latency; then a latency histogram).
 
 ---
 
-## 6. Publications
+## Results (current setup: start-up wait, benchmark fix, fixed FI=1)
 
-Babay, Amy, Thomas Tantillo, Trevor Aron, Marco Platania, and Yair Amir. ["Network-attack-resilient intrusion-tolerant SCADA for the power grid."](https://sites.pitt.edu/~babay/pubs/scada_DSN_2018.pdf) In [2018 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)](https://ieeexplore.ieee.org/document/8416488), pp. 255-266. IEEE, 2018.
+| Mode | Runs | Finished | Rejected messages per run (spire2) | View changes per run | spire1 crashed itself |
+| --- | --- | --- | --- | --- | --- |
+| Baseline | 3 | 3 | 0 | 0–6 | — |
+| FI=2 random byte | 11 | 11 | 10–405 | 0–1 | 3 of 11 |
+| FI=1 targeted, every 10th | 6 | 6 | 0 | 0–3 | 0 of 6 |
+| FI=3 targeted, random 1 in 20 | 10 | 10 | 0 | 1–12 | 3 of 10 |
 
-Babay, Amy, John Schultz, Thomas Tantillo, Samuel Beckley, Eamon Jordan, Kevin Ruddell, Kevin Jordan, and Yair Amir. ["Deploying intrusion-tolerant SCADA for the power grid."](https://sites.pitt.edu/~babay/pubs/DSN_2019_SCADA_Experience.pdf) In [2019 49th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)](https://ieeexplore.ieee.org/document/8809554), pp. 328-335. IEEE, 2019.
+Normal reply time in the baseline is 44–67 ms per update.
 
-Khan, Maher, and Amy Babay. ["Toward intrusion tolerance as a service: Confidentiality in partially cloud-based BFT systems."](https://sites.pitt.edu/~babay/pubs/dsn21_confidentialBFT.pdf) In [2021 51st Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)](https://ieeexplore.ieee.org/document/9505127), pp. 14-25. IEEE, 2021.
+### Findings about Prime
 
-Bommareddy, Sahiti, Daniel Qian, Christopher Bonebrake, Paul Skare, and Yair Amir. ["Real-time Byzantine resilience for power grid substations."](https://ieeexplore.ieee.org/document/9996955) In [2022 41st International Symposium on Reliable Distributed Systems (SRDS)](https://ieeexplore.ieee.org/document/9996955), pp. 213-224. IEEE, 2022.
+1. **Prime tolerated every fault we injected.** Across 27 fault runs on the current setup, no honest replica (spire2–4) crashed, no run hung, and every client reached its 100th update.
+2. **Garbled messages are caught; believable lies are not.** Random-byte corruption (FI=2) was rejected by validation 10–405 times per run. Targeted corruption (FI=1, FI=3) changes a number into another valid-looking number, is signed afterwards, and passed validation every time (0 rejections).
+3. **Most caught messages are client updates, not spire1's own messages.** The typical rejection is `invalid signature` together with `sig client failed` and `invalid update in po-request`: spire1 corrupts a client update inside its `PO_REQUEST` and then signs the whole message, so spire1's signature is valid but the client's signature inside it fails.
+4. **Uncaught lies cost performance, not correctness.** With FI=3, half the runs had 9–12 view changes (baseline 0–6) and average latency rose up to about 4× normal. Each view change was triggered by `leader suspicious` (the leader's turnaround time going over the limit). FI=2, run on the same machine afterwards, stayed at 0–1 view changes with normal latency, so the effect comes from the targeted lies, not the machine.
+5. **A faulty leader is replaced quickly.** When spire1 started as leader in FI=1 and sent a corrupted `PRE_PREPARE`, the honest replicas suspected it and moved to a new leader within about 35 ms; all updates were then answered.
+6. **Corrupted acknowledgments are accepted silently.** When spire1 is not leader, targeted modes only corrupt `PO_ACK` parts (about 12–41 per run). The honest replicas logged no error at all. Whether these wrong sequence numbers quietly affect their bookkeeping has not been checked.
+
+### Findings about the fault-injection methods
+
+7. **How a message is changed matters more than which messages are picked.** FI=2 and FI=3 pick messages the same way (1 in 20) but behave in opposite ways: FI=2 is caught and harmless, FI=3 is never caught and causes leader churn.
+8. **How messages are picked still matters.** FI=1 (every 10th sequence number) and FI=3 (random 1 in 20) make the same change, but FI=3 caused far more view changes (up to 12 vs up to 3).
+9. **Random-byte fuzzing mostly hits unimportant messages.** In one FI=2 run, about 79% of corrupted messages were timing measurements (`RTT_*`, `TAT_*`), which Prime sends constantly and which are designed to tolerate an outlier; only about 18% hit ordering messages.
+10. **The injection hook makes a lying leader crash itself.** The hook changes the message object spire1 also keeps for its own state. When spire1 is leader and corrupts its own `PRE_PREPARE`, it aborts (`assert: ord_slot N is null when creating pp for slot N+1`) in 3 of 10 FI=3 runs. A crashed leader is an easy case for Prime, so a leader that keeps lying is not yet tested; changing a copy of the message instead would fix this.
+
+### Findings about the test setup
+
+11. **"PASS" hides most of what happens.** The harness only checks for a timeout or a crash string. Runs marked PASS still had hundreds of rejected messages, and before the fixes below, missing replies and crashed clients. Saving and analyzing every run was necessary to see this.
+12. **The benchmark must start after Prime is ready.** Without a wait, the first 8–17 updates of every run went unanswered because Prime was still starting up. A 15 s wait fixed this (at most updates #1–2 are missed now, when start-up lands in view 2).
+13. **Clock jumps inside Docker crashed the benchmark client.** A backwards clock step gave a negative latency and an out-of-bounds histogram write. A one-line bounds check fixed it.
+14. **The earliest failures have not come back.** The first runs (`runs/old_sept`, no start-up wait, FI=1 before its fixes) all ended in a view-change livelock (FI=2) or a silent freeze (FI=1). On the current setup, 0 of 50+ fault runs did. Whether faults during start-up caused those failures is still open.
+15. **One unexplained loss.** In one FI=2 run, updates #26 and #86 never got a reply, while one corrupted `PO_REQUEST` from spire1 was rejected again about every 2 s until the end. Not yet traced.
+
+---
+
+## Open work
+
+- Small-scope mutations: `seq_num` +1 / −1 instead of `rand()`.
+- Mutate a copy of the message so a lying leader keeps running.
+- Check whether silently accepted corrupted `PO_ACK`s affect the honest replicas' state.
+
+---
+
+## Credits
+
+- Spire and Prime: JHU / University of Pittsburgh distributed systems labs ([jhu-dsn](https://github.com/jhu-dsn))
+- Fault-injection framework and random mode: Narek Boghosian
+- Targeted mutation (FI=1): Aren Alyahya
+- Process-tagged logging: Prof. Amy Babay
