@@ -173,13 +173,17 @@ Normal reply time in the baseline is 44–67 ms per update.
 14. **The earliest failures have not come back.** The first runs (`runs/old_sept`, no start-up wait, FI=1 before its fixes) all ended in a view-change livelock (FI=2) or a silent freeze (FI=1). On the current setup, 0 of 50+ fault runs did. Whether faults during start-up caused those failures is still open.
 15. **One unexplained loss.** In one FI=2 run, updates #26 and #86 never got a reply, while one corrupted `PO_REQUEST` from spire1 was rejected again about every 2 s until the end. Not yet traced.
 
+
+## Notion notes:
+https://app.notion.com/p/RUNS-41a3d8b5e2ea80e3a869f50ce561e8e1?source=copy_link
+https://docs.google.com/document/d/1jSJlh9KihdW0oyM-a1A03myI74tMttIuH6DRKBCXxos/edit?usp=sharing
+https://docs.google.com/document/d/1cWNxozIdBZpzgdvlhStcSlIpEmoQDU50YW5thKls-Gs/edit?usp=sharing
 ---
 
-## Open work
+## Open work 
 
 - Small-scope mutations: `seq_num` +1 / −1 instead of `rand()`.
 - Mutate a copy of the message so a lying leader keeps running.
-- Check whether silently accepted corrupted `PO_ACK`s affect the honest replicas' state.
 
 ---
 
