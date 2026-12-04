@@ -1,11 +1,12 @@
 # Fault Injection Testing of Prime (Spire)
 
-Spire is an intrusion-tolerant SCADA system for the power grid (www.dsn.jhu.edu/spire). Its component documentation is in `README_Spire.md`, `README_Confidential_Spire.md` and `README_Spire_Substation.md`.
 
 MS Project, University of Pittsburgh (MSCS), Fall 2026
 Supervisor: Prof. Amy Babay
 
 This repository tests how **Prime**, the Byzantine-fault-tolerant (BFT) replication engine inside the **Spire** intrusion-tolerant SCADA system, behaves when one of its four replicas lies.
+
+Spire is an intrusion-tolerant SCADA system for the power grid (www.dsn.jhu.edu/spire). Its component documentation is in `README_Spire.md`, `README_Confidential_Spire.md` and `README_Spire_Substation.md`.
 
 ---
 
@@ -187,4 +188,3 @@ Normal reply time in the baseline is 44–67 ms per update.
 - Spire and Prime: JHU / University of Pittsburgh distributed systems labs ([jhu-dsn](https://github.com/jhu-dsn))
 - Fault-injection framework and random mode: Narek Boghosian
 - Targeted mutation (FI=1): Aren Alyahya
-- Process-tagged logging: Prof. Amy Babay
