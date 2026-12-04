@@ -10,7 +10,7 @@ Spire is an intrusion-tolerant SCADA system for the power grid (www.dsn.jhu.edu/
 
 ---
 
-## The idea in one paragraph
+## The idea
 
 Prime runs 4 replicas and is designed to keep working correctly when 1 of them is malicious (f = 1, 3f + 1 = 4). We run all four in Docker. Replica **spire1** is the Byzantine (faulty) replica: just before it signs and sends a message, a fault-injection hook (`prime/src/fault_injection.c`, called from `SIG_Add_To_Pending_Messages` in `signature.c`) changes the message. Replicas **spire2–4** are honest. A benchmark client sends updates, and we check whether the honest replicas keep ordering them, whether they reject the bad messages, and whether anything crashes or hangs.
 
