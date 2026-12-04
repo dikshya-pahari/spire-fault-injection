@@ -1,0 +1,819 @@
+/===========================================================================\
+| spines                                                                    |
+| copyright (c) 2003 - 2024 johns hopkins university                        |
+| all rights reserved.                                                      |
+|                                                                           |
+| spines is licensed under the spines open-source license.                  |
+| you may only use this software in compliance with the license.            |
+| a copy of the license can be found at http://www.spines.org/license.txt   |
+|                                                                           |
+| creators:                                                                 |
+|    yair amir                 yairamir@cs.jhu.edu                          |
+|    claudiu danilov           claudiu@cs.jhu.edu                           |
+|    john lane schultz         jschultz@spreadconcepts.com                  |
+|    daniel obenshain          dano@cs.jhu.edu                              |
+|    thomas tantillo           tantillo@cs.jhu.edu                          |
+|    amy babay                 babay@cs.jhu.edu                             |
+|                                                                           |
+| major contributors:                                                       |
+|    john lane                 johnlane@cs.jhu.edu                          |
+|    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+|    nilo rivera                nrivera@cs.jhu.edu                           |
+|                                                                           |
+| contributors:                                                             |
+|    sahiti bommareddy         sahiti@jhu.edu                               |
+|                                                                           |
+|                                                                           |
+| www:     www.spines.org      www.dsn.jhu.edu                              |
+| contact: spines@spines.org                                                |
+|                                                                           |
+| version 5.7, built february 29, 2024                                      |
+|                                                                           |
+| this product uses software developed by spread concepts llc for use       |
+| in the spread toolkit. for more information about spread,                 |
+| see http://www.spread.org                                                 |
+\===========================================================================/
+
+09/25/26 06:30:04.385441 init_my_node: local identifier = 192.168.101.104
+09/25/26 06:30:04.386055 conf_load_conf_file: using file: spines_ext.conf
+09/25/26 06:30:04.386323 conf_set_it_crypto: changed crypto to true
+09/25/26 06:30:04.386513 conf_set_rr_crypto: changed crypto to false
+/===========================================================================\
+| spines                                                                    |
+| copyright (c) 2003 - 2024 johns hopkins university                        |
+| all rights reserved.                                                      |
+|                                                                           |
+| spines is licensed under the spines open-source license.                  |
+| you may only use this software in compliance with the license.            |
+| a copy of the license can be found at http://www.spines.org/license.txt   |
+|                                                                           |
+| creators:                                                                 |
+|    yair amir                 yairamir@cs.jhu.edu                          |
+|    claudiu danilov           claudiu@cs.jhu.edu                           |
+|    john lane schultz         jschultz@spreadconcepts.com                  |
+|    daniel obenshain          dano@cs.jhu.edu                              |
+|    thomas tantillo           tantillo@cs.jhu.edu                          |
+|    amy babay                 babay@cs.jhu.edu                             |
+|                                                                           |
+| major contributors:                                                       |
+|    john lane                 johnlane@cs.jhu.edu                          |
+|    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+|    nilo rivera                nrivera@cs.jhu.edu                           |
+|                                                                           |
+| contributors:                                                             |
+|    sahiti bommareddy         sahiti@jhu.edu                               |
+|                                                                           |
+|                                                                           |
+| www:     www.spines.org      www.dsn.jhu.edu                              |
+| contact: spines@spines.org                                                |
+|                                                                           |
+| version 5.7, built february 29, 2024                                      |
+|                                                                           |
+| this product uses software developed by spread concepts llc for use       |
+| in the spread toolkit. for more information about spread,                 |
+| see http://www.spread.org                                                 |
+\===========================================================================/
+
+09/25/26 06:30:04.395508 init_my_node: local identifier = 192.168.101.104
+09/25/26 06:30:04.395907 conf_load_conf_file: using file: spines_int.conf
+09/25/26 06:30:04.396172 conf_set_it_crypto: changed crypto to true
+09/25/26 06:30:04.396276 conf_set_rr_crypto: changed crypto to false
+degree = 3
+ngbr[1] = (1,192.168.101.101)
+ngbr[2] = (2,192.168.101.102)
+ngbr[3] = (3,192.168.101.103)
+init
+09/25/26 06:30:04.441496 create_node(): node 192.168.101.104 created
+09/25/26 06:30:04.445813 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+09/25/26 06:30:04.446074 create_node(): node 192.168.101.101 created
+09/25/26 06:30:04.446227 create_node(): node 192.168.101.102 created
+09/25/26 06:30:04.446334 create_node(): node 192.168.101.103 created
+09/25/26 06:30:04.446436 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+09/25/26 06:30:04.446556 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+09/25/26 06:30:04.446679 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+09/25/26 06:30:04.446890 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+09/25/26 06:30:04.447284 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+09/25/26 06:30:04.447738 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+09/25/26 06:30:04.448359 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+09/25/26 06:30:04.448636 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+ms2022:tpm id from cmd line4
+current fi value at launch 0
+receiving from itrc main on /tmp/config_agent_to_sm4 
+09/25/26 06:30:04.463428 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+09/25/26 06:30:04.463750 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+09/25/26 06:30:04.463934 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+09/25/26 06:30:04.464094 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+09/25/26 06:30:04.465665 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+09/25/26 06:30:04.466535 create_network_leg: edge = (192.168.101.104 -> 192.168.101.101); local iid = 192.168.101.104; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+09/25/26 06:30:04.468003 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+09/25/26 06:30:04.457034 /===========================================================================\
+09/25/26 06:30:04.467934 | prime                                                                     |
+09/25/26 06:30:04.467995 | copyright (c) 2010 - 2024 johns hopkins university                        |
+09/25/26 06:30:04.468009 | all rights reserved.                                                      |
+09/25/26 06:30:04.468020 |                                                                           |
+09/25/26 06:30:04.468032 | prime is licensed under the prime open-source license.                    |
+09/25/26 06:30:04.468045 | you may only use this software in compliance with the license.            |
+09/25/26 06:30:04.468057 | a copy of the license can be found at http://www.prime.org/license.txt    |
+09/25/26 06:30:04.468069 |                                                                           |
+09/25/26 06:30:04.468080 | creators:                                                                 |
+09/25/26 06:30:04.468091 |    yair amir                 yairamir@cs.jhu.edu                          |
+09/25/26 06:30:04.468102 |    jonathan kirsch           jak@cs.jhu.edu                               |
+09/25/26 06:30:04.468113 |    john lane                 johnlane@cs.jhu.edu                          |
+09/25/26 06:30:04.468126 |    marco platania            platania@cs.jhu.edu                          |
+09/25/26 06:30:04.468151 |    amy babay                 babay@pitt.edu                               |
+09/25/26 06:30:04.468165 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+09/25/26 06:30:04.468177 |                                                                           |
+09/25/26 06:30:04.468189 | major contributors:                                                       |
+09/25/26 06:30:04.468201 |    brian coan                design of the prime algorithm                |
+09/25/26 06:30:04.468213 |    jeff seibert              view change protocol                         |
+09/25/26 06:30:04.468225 |    sahiti bommareddy         reconfiguration                              |
+09/25/26 06:30:04.468236 |    maher khan                reconfiguration                              |
+09/25/26 06:30:04.468248 |                                                                           |
+09/25/26 06:30:04.468259 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+09/25/26 06:30:04.468270 | contact: prime@dsn.jhu.edu                                                |
+09/25/26 06:30:04.468282 |                                                                           |
+09/25/26 06:30:04.468293 | version 4.0, built february 29, 2024                                      |
+09/25/26 06:30:04.468305 |                                                                           |
+09/25/26 06:30:04.468316 | this product uses software developed by spread concepts llc for use       |
+09/25/26 06:30:04.468327 | in the spread toolkit. for more information about spread,                 |
+09/25/26 06:30:04.468339 | see http://www.spread.org                                                 |
+09/25/26 06:30:04.468352 \===========================================================================/
+
+09/25/26 06:30:04.468386 running server local id 4  and tpm id 4
+09/25/26 06:30:04.468416 reading server addrs from ./address.config
+degree = 5
+ngbr[1] = (1,192.168.101.101)
+ngbr[2] = (2,192.168.101.102)
+ngbr[3] = (3,192.168.101.103)
+ngbr[4] = (5,192.168.101.107)
+ngbr[5] = (6,192.168.101.108)
+09/25/26 06:30:04.481199 create_network_leg: edge = (192.168.101.104 -> 192.168.101.102); local iid = 192.168.101.104; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+09/25/26 06:30:04.484631 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+09/25/26 06:30:04.485279 create_network_leg: edge = (192.168.101.104 -> 192.168.101.103); local iid = 192.168.101.104; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+09/25/26 06:30:04.485632 routes: f-w compute time was 110 (us)
+
+09/25/26 06:30:04.485951 192.168.101.104 local node
+09/25/26 06:30:04.486120 192.168.101.103 no route!!!
+09/25/26 06:30:04.486361 192.168.101.101 no route!!!
+09/25/26 06:30:04.486603 192.168.101.102 no route!!!
+09/25/26 06:30:04.486911 
+
+09/25/26 06:30:04.487902 create_node(): node 192.168.101.104 created
+09/25/26 06:30:04.490850 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+09/25/26 06:30:04.491139 create_node(): node 192.168.101.101 created
+09/25/26 06:30:04.491190 create_node(): node 192.168.101.102 created
+09/25/26 06:30:04.491245 create_node(): node 192.168.101.103 created
+09/25/26 06:30:04.491267 create_node(): node 192.168.101.107 created
+09/25/26 06:30:04.491289 create_node(): node 192.168.101.108 created
+09/25/26 06:30:04.491353 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+09/25/26 06:30:04.491381 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+09/25/26 06:30:04.491405 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+09/25/26 06:30:04.491430 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+09/25/26 06:30:04.491451 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+09/25/26 06:30:04.491475 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+09/25/26 06:30:04.491498 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+09/25/26 06:30:04.491521 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+09/25/26 06:30:04.491544 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+09/25/26 06:30:04.491580 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+09/25/26 06:30:04.491606 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+09/25/26 06:30:04.491632 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+09/25/26 06:30:04.491656 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+09/25/26 06:30:04.491680 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+09/25/26 06:30:04.491703 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+09/25/26 06:30:04.491728 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+09/25/26 06:30:04.491750 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+09/25/26 06:30:04.491772 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+09/25/26 06:30:04.491793 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+09/25/26 06:30:04.491824 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+09/25/26 06:30:04.491847 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+09/25/26 06:30:04.491871 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+09/25/26 06:30:04.491895 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+09/25/26 06:30:04.491919 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+09/25/26 06:30:04.491945 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+09/25/26 06:30:04.491968 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+09/25/26 06:30:04.491992 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+09/25/26 06:30:04.492017 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+09/25/26 06:30:04.492489 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+09/25/26 06:30:04.492614 create_network_leg: edge = (192.168.101.104 -> 192.168.101.101); local iid = 192.168.101.104; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+09/25/26 06:30:04.492893 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+09/25/26 06:30:04.499933 create_network_leg: edge = (192.168.101.104 -> 192.168.101.102); local iid = 192.168.101.104; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+09/25/26 06:30:04.500828 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+09/25/26 06:30:04.503909 create_network_leg: edge = (192.168.101.104 -> 192.168.101.103); local iid = 192.168.101.104; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+09/25/26 06:30:04.504672 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+09/25/26 06:30:04.504863 create_network_leg: edge = (192.168.101.104 -> 192.168.101.107); local iid = 192.168.101.104; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+09/25/26 06:30:04.505299 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+09/25/26 06:30:04.505636 create_network_leg: edge = (192.168.101.104 -> 192.168.101.108); local iid = 192.168.101.104; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+09/25/26 06:30:04.505999 routes: f-w compute time was 166 (us)
+
+09/25/26 06:30:04.506262 192.168.101.104 local node
+09/25/26 06:30:04.506385 192.168.101.103 no route!!!
+09/25/26 06:30:04.506511 192.168.101.101 no route!!!
+09/25/26 06:30:04.506721 192.168.101.107 no route!!!
+09/25/26 06:30:04.506824 192.168.101.102 no route!!!
+09/25/26 06:30:04.506935 192.168.101.108 no route!!!
+09/25/26 06:30:04.507032 
+
+09/25/26 06:30:04.518636 key exchange!! lk = 17f6aa60
+09/25/26 06:30:04.518376 key exchange!! lk = 2ee85ca0
+09/25/26 06:30:04.555685 key exchange!! lk = 2ef5f190
+09/25/26 06:30:04.560853 key exchange!! lk = 1800a670
+09/25/26 06:30:04.568587 initialized ipc to and from client
+09/25/26 06:30:04.570819 key exchange!! lk = 1800a9d0
+09/25/26 06:30:04.576275 key exchange!! lk = 2ef5f460
+09/25/26 06:30:04.582353 key exchange!! lk = 2ef5ead0
+09/25/26 06:30:04.587285 key exchange!! lk = 2ef5f4f0
+09/25/26 06:30:04.657916 spines ip: 192.168.101.104, my ip: 192.168.101.104 my_server_id=4
+09/25/26 06:30:04.658048 spines unix socket to /tmp/spines8100!
+09/25/26 06:30:04.661599 spines_socket: connecting!
+09/25/26 06:30:04.708008 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+09/25/26 06:30:04.728968 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+reading ../scada_master/sm_keys/share3_1.pem ... done reading
+initiating spines connection: 192.168.101.104:8100
+creating default spines_socket
+spines_socket: connecting!
+09/25/26 06:30:07.489911 updating incarnation stored for 192.168.101.102
+09/25/26 06:30:07.490604 *** initiating state transfer to 192.168.101.102 ***
+09/25/26 06:30:07.497357 new session...24
+09/25/26 06:30:07.497834 new session...25
+09/25/26 06:30:07.498041 linked spines socket channel 24 with control channel 22
+09/25/26 06:30:07.498138 linked spines socket channel 25 with control channel 23
+09/25/26 06:30:07.500962 successfully connected to spines!
+09/25/26 06:30:07.523132 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:07.523278 send_it_data_msg: it_link_send returned an error for seq 1
+09/25/26 06:30:07.523482 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.103
+09/25/26 06:30:07.523517 send_it_data_msg: it_link_send returned an error for seq 1
+09/25/26 06:30:07.523573 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:07.523589 send_it_data_msg: it_link_send returned an error for seq 2
+09/25/26 06:30:07.523642 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.103
+09/25/26 06:30:07.523660 send_it_data_msg: it_link_send returned an error for seq 2
+		kpaths = 1
+completed handshake with 2
+09/25/26 06:30:07.523870 accepted bind for port: 7354
+initiating spines connection: 192.168.101.104:8120
+creating default spines_socket
+spines_socket: connecting!
+		kpaths = 1
+09/25/26 06:30:07.537656 accepted bind for port: 8564
+reading ./keys/share3_1.pem ... done reading
+09/25/26 06:30:07.587264 finished reading keys.
+09/25/26 06:30:07.587786 klat = 2.500000
+09/25/26 06:30:07.588100 initialized data structures.
+09/25/26 06:30:07.588374 ms2022: client_system_reset
+09/25/26 06:30:07.588854 respond to client failed, ret = -1
+09/25/26 06:30:07.589170   eother
+09/25/26 06:30:07.606072 computing [4,1] for k = 1
+09/25/26 06:30:07.606254 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+09/25/26 06:30:07.606452 computing [4,2] for k = 1
+09/25/26 06:30:07.606500 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+09/25/26 06:30:07.606585 computing [4,3] for k = 1
+09/25/26 06:30:07.606615 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+09/25/26 06:30:07.606686 computing [4,4] for k = 1
+09/25/26 06:30:07.673759 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:07.673857 send_it_data_msg: it_link_send returned an error for seq 3
+09/25/26 06:30:07.673927 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.103
+09/25/26 06:30:07.673945 send_it_data_msg: it_link_send returned an error for seq 3
+09/25/26 06:30:07.690600 generate_link_status_change for [4,2], status = 2
+09/25/26 06:30:07.690780 apply_link_status_change: [4,2] --> cost = 10100
+09/25/26 06:30:07.690892 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:07.690914 send_it_data_msg: it_link_send returned an error for seq 4
+09/25/26 06:30:07.691222 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.103
+09/25/26 06:30:07.691276 send_it_data_msg: it_link_send returned an error for seq 4
+09/25/26 06:30:07.715453 apply_link_status_change: [2,4] --> cost = 10100
+09/25/26 06:30:07.715786 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:07.715832 send_it_data_msg: it_link_send returned an error for seq 5
+09/25/26 06:30:07.715902 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.103
+09/25/26 06:30:07.715918 send_it_data_msg: it_link_send returned an error for seq 5
+09/25/26 06:30:08.463957 updating incarnation stored for 192.168.101.103
+09/25/26 06:30:08.464365 *** initiating state transfer to 192.168.101.103 ***
+09/25/26 06:30:08.467432 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.468567 send_it_data_msg: it_link_send returned an error for seq 6
+09/25/26 06:30:08.469685 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.470278 send_it_data_msg: it_link_send returned an error for seq 7
+09/25/26 06:30:08.477037 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.477093 send_it_data_msg: it_link_send returned an error for seq 8
+completed handshake with 3
+09/25/26 06:30:08.606045 computing [4,2] for k = 1
+09/25/26 06:30:08.618726 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.621694 send_it_data_msg: it_link_send returned an error for seq 9
+09/25/26 06:30:08.644635 apply_link_status_change: [3,4] --> cost = 10100
+09/25/26 06:30:08.645338 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.646957 send_it_data_msg: it_link_send returned an error for seq 10
+09/25/26 06:30:08.667231 generate_link_status_change for [4,3], status = 2
+09/25/26 06:30:08.667502 apply_link_status_change: [4,3] --> cost = 10100
+09/25/26 06:30:08.667582 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.667606 send_it_data_msg: it_link_send returned an error for seq 11
+09/25/26 06:30:08.674643 apply_link_status_change: [2,3] --> cost = 10100
+09/25/26 06:30:08.675407 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.676638 send_it_data_msg: it_link_send returned an error for seq 12
+09/25/26 06:30:08.795065 apply_link_status_change: [3,2] --> cost = 10100
+09/25/26 06:30:08.795431 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:08.795491 send_it_data_msg: it_link_send returned an error for seq 13
+09/25/26 06:30:09.319976 updating incarnation stored for 192.168.101.102
+09/25/26 06:30:09.320181 *** initiating state transfer to 192.168.101.102 ***
+09/25/26 06:30:09.323084 updating incarnation stored for 192.168.101.103
+09/25/26 06:30:09.323238 *** initiating state transfer to 192.168.101.103 ***
+09/25/26 06:30:09.334638 new session...29
+09/25/26 06:30:09.336114 linked spines socket channel 29 with control channel 28
+		kpaths = 1
+initiating spines connection: 192.168.101.104:8120
+creating default spines_socket
+spines_socket: connecting!
+09/25/26 06:30:09.385450 new session...31
+09/25/26 06:30:09.385691 linked spines socket channel 31 with control channel 30
+		kpaths = 1
+09/25/26 06:30:09.386197 accepted bind for port: 8504
+ms2022:connecting to /tmp/prime_replica4
+09/25/26 06:30:09.408866 apply_link_status_change: [3,2] --> cost = 10100
+09/25/26 06:30:09.409122 apply_link_status_change: [2,3] --> cost = 10100
+completed handshake with 3
+09/25/26 06:30:09.409294 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.409327 send_it_data_msg: it_link_send returned an error for seq 1
+09/25/26 06:30:09.409651 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.409844 send_it_data_msg: it_link_send returned an error for seq 1
+09/25/26 06:30:09.410172 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.410212 send_it_data_msg: it_link_send returned an error for seq 1
+09/25/26 06:30:09.410286 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.410316 send_it_data_msg: it_link_send returned an error for seq 2
+09/25/26 06:30:09.410905 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.411037 send_it_data_msg: it_link_send returned an error for seq 2
+09/25/26 06:30:09.411143 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.411166 send_it_data_msg: it_link_send returned an error for seq 2
+09/25/26 06:30:09.411256 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.411294 send_it_data_msg: it_link_send returned an error for seq 3
+09/25/26 06:30:09.411487 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.411612 send_it_data_msg: it_link_send returned an error for seq 3
+09/25/26 06:30:09.411689 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.411708 send_it_data_msg: it_link_send returned an error for seq 3
+09/25/26 06:30:09.411759 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.411777 send_it_data_msg: it_link_send returned an error for seq 4
+09/25/26 06:30:09.411983 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.412019 send_it_data_msg: it_link_send returned an error for seq 4
+09/25/26 06:30:09.412076 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.412095 send_it_data_msg: it_link_send returned an error for seq 4
+09/25/26 06:30:09.412148 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.412166 send_it_data_msg: it_link_send returned an error for seq 5
+09/25/26 06:30:09.412459 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.412775 send_it_data_msg: it_link_send returned an error for seq 5
+09/25/26 06:30:09.412905 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.413059 send_it_data_msg: it_link_send returned an error for seq 5
+completed handshake with 2
+09/25/26 06:30:09.490170 generate_link_status_change for [4,2], status = 1
+09/25/26 06:30:09.490314 apply_link_status_change: [4,2] --> cost = 100
+09/25/26 06:30:09.490385 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.490404 send_it_data_msg: it_link_send returned an error for seq 14
+09/25/26 06:30:09.505907 apply_link_status_change: [2,4] --> cost = 100
+09/25/26 06:30:09.506376 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.506508 send_it_data_msg: it_link_send returned an error for seq 15
+09/25/26 06:30:09.520729 generate_link_status_change for [4,2], status = 2
+09/25/26 06:30:09.520927 apply_link_status_change: [4,2] --> cost = 10100
+09/25/26 06:30:09.521170 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.521209 send_it_data_msg: it_link_send returned an error for seq 6
+09/25/26 06:30:09.521560 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.521816 send_it_data_msg: it_link_send returned an error for seq 6
+09/25/26 06:30:09.521906 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.522008 send_it_data_msg: it_link_send returned an error for seq 6
+09/25/26 06:30:09.524118 generate_link_status_change for [4,3], status = 2
+09/25/26 06:30:09.524283 apply_link_status_change: [4,3] --> cost = 10100
+09/25/26 06:30:09.539018 apply_link_status_change: [3,4] --> cost = 10100
+09/25/26 06:30:09.542487 apply_link_status_change: [2,4] --> cost = 10100
+09/25/26 06:30:09.572450 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.572599 send_it_data_msg: it_link_send returned an error for seq 7
+09/25/26 06:30:09.572658 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.572686 send_it_data_msg: it_link_send returned an error for seq 7
+09/25/26 06:30:09.572711 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.572726 send_it_data_msg: it_link_send returned an error for seq 7
+09/25/26 06:30:09.572962 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.573319 send_it_data_msg: it_link_send returned an error for seq 8
+09/25/26 06:30:09.573435 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.573484 send_it_data_msg: it_link_send returned an error for seq 8
+09/25/26 06:30:09.573550 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.573625 send_it_data_msg: it_link_send returned an error for seq 8
+09/25/26 06:30:09.573710 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.573826 send_it_data_msg: it_link_send returned an error for seq 9
+09/25/26 06:30:09.573903 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.573924 send_it_data_msg: it_link_send returned an error for seq 9
+09/25/26 06:30:09.574137 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.574175 send_it_data_msg: it_link_send returned an error for seq 9
+09/25/26 06:30:09.589225 computing [4,1] for k = 1
+09/25/26 06:30:09.589417 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+09/25/26 06:30:09.589557 computing [4,2] for k = 1
+09/25/26 06:30:09.589967 computing [4,3] for k = 1
+09/25/26 06:30:09.590626 computing [4,4] for k = 1
+09/25/26 06:30:09.671361 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.671613 send_it_data_msg: it_link_send returned an error for seq 10
+09/25/26 06:30:09.672054 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+09/25/26 06:30:09.672111 send_it_data_msg: it_link_send returned an error for seq 10
+09/25/26 06:30:09.672168 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.672185 send_it_data_msg: it_link_send returned an error for seq 10
+09/25/26 06:30:09.981936 updating incarnation stored for 192.168.101.107
+09/25/26 06:30:09.982117 *** initiating state transfer to 192.168.101.107 ***
+09/25/26 06:30:09.985047 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:09.985244 send_it_data_msg: it_link_send returned an error for seq 11
+09/25/26 06:30:09.985850 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:09.995764 send_it_data_msg: it_link_send returned an error for seq 11
+09/25/26 06:30:10.012194 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.012387 send_it_data_msg: it_link_send returned an error for seq 12
+09/25/26 06:30:10.012959 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.013922 send_it_data_msg: it_link_send returned an error for seq 12
+09/25/26 06:30:10.014271 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.014320 send_it_data_msg: it_link_send returned an error for seq 13
+09/25/26 06:30:10.014728 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.014769 send_it_data_msg: it_link_send returned an error for seq 13
+09/25/26 06:30:10.015102 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.015155 send_it_data_msg: it_link_send returned an error for seq 14
+09/25/26 06:30:10.015395 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.015433 send_it_data_msg: it_link_send returned an error for seq 14
+completed handshake with 5
+09/25/26 06:30:10.135336 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.135605 send_it_data_msg: it_link_send returned an error for seq 15
+09/25/26 06:30:10.135978 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.136037 send_it_data_msg: it_link_send returned an error for seq 15
+09/25/26 06:30:10.169714 apply_link_status_change: [5,2] --> cost = 10100
+09/25/26 06:30:10.170057 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.175716 send_it_data_msg: it_link_send returned an error for seq 16
+09/25/26 06:30:10.190960 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.207584 send_it_data_msg: it_link_send returned an error for seq 16
+09/25/26 06:30:10.208706 apply_link_status_change: [2,5] --> cost = 10100
+09/25/26 06:30:10.209083 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.209140 send_it_data_msg: it_link_send returned an error for seq 17
+09/25/26 06:30:10.209886 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.210011 send_it_data_msg: it_link_send returned an error for seq 17
+09/25/26 06:30:10.210158 apply_link_status_change: [3,5] --> cost = 10100
+09/25/26 06:30:10.210321 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.210385 send_it_data_msg: it_link_send returned an error for seq 18
+09/25/26 06:30:10.210613 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.210655 send_it_data_msg: it_link_send returned an error for seq 18
+09/25/26 06:30:10.210747 generate_link_status_change for [4,5], status = 2
+09/25/26 06:30:10.210772 apply_link_status_change: [4,5] --> cost = 10100
+09/25/26 06:30:10.210813 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+09/25/26 06:30:10.210839 send_it_data_msg: it_link_send returned an error for seq 19
+09/25/26 06:30:10.211233 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.211272 send_it_data_msg: it_link_send returned an error for seq 19
+09/25/26 06:30:10.267258 updating incarnation stored for 192.168.101.101
+09/25/26 06:30:10.267384 *** initiating state transfer to 192.168.101.101 ***
+09/25/26 06:30:10.281272 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.281408 send_it_data_msg: it_link_send returned an error for seq 20
+09/25/26 06:30:10.281724 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.281779 send_it_data_msg: it_link_send returned an error for seq 21
+09/25/26 06:30:10.282233 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.282370 send_it_data_msg: it_link_send returned an error for seq 22
+09/25/26 06:30:10.282822 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.282946 send_it_data_msg: it_link_send returned an error for seq 23
+09/25/26 06:30:10.286228 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.286386 send_it_data_msg: it_link_send returned an error for seq 24
+09/25/26 06:30:10.320641 apply_link_status_change: [5,3] --> cost = 10100
+09/25/26 06:30:10.320878 apply_link_status_change: [5,4] --> cost = 10100
+completed handshake with 1
+09/25/26 06:30:10.370627 updating incarnation stored for 192.168.101.101
+09/25/26 06:30:10.370727 *** initiating state transfer to 192.168.101.101 ***
+09/25/26 06:30:10.378413 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.378659 send_it_data_msg: it_link_send returned an error for seq 25
+completed handshake with 1
+09/25/26 06:30:10.445780 apply_link_status_change: [3,4] --> cost = 100
+09/25/26 06:30:10.458231 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.458868 send_it_data_msg: it_link_send returned an error for seq 26
+09/25/26 06:30:10.460627 apply_link_status_change: [1,3] --> cost = 10100
+09/25/26 06:30:10.461523 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.461588 send_it_data_msg: it_link_send returned an error for seq 27
+09/25/26 06:30:10.462731 apply_link_status_change: [2,3] --> cost = 100
+09/25/26 06:30:10.464160 generate_link_status_change for [4,3], status = 1
+09/25/26 06:30:10.464237 apply_link_status_change: [4,3] --> cost = 100
+09/25/26 06:30:10.494629 generate_link_status_change for [4,1], status = 2
+09/25/26 06:30:10.494777 apply_link_status_change: [4,1] --> cost = 10100
+09/25/26 06:30:10.495290 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.495387 send_it_data_msg: it_link_send returned an error for seq 28
+09/25/26 06:30:10.495471 apply_link_status_change: [3,1] --> cost = 10100
+09/25/26 06:30:10.495758 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.495809 send_it_data_msg: it_link_send returned an error for seq 29
+09/25/26 06:30:10.495901 apply_link_status_change: [5,1] --> cost = 10100
+09/25/26 06:30:10.510588 computing [4,3] for k = 1
+09/25/26 06:30:10.510942 apply_link_status_change: [2,1] --> cost = 10100
+09/25/26 06:30:10.511337 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.511623 send_it_data_msg: it_link_send returned an error for seq 30
+09/25/26 06:30:10.524858 apply_link_status_change: [1,4] --> cost = 10100
+09/25/26 06:30:10.528984 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.529293 send_it_data_msg: it_link_send returned an error for seq 31
+09/25/26 06:30:10.547617 computing [4,1] for k = 1
+09/25/26 06:30:10.547747 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+09/25/26 06:30:10.572333 generate_link_status_change for [4,1], status = 2
+09/25/26 06:30:10.572626 apply_link_status_change: [4,1] --> cost = 10100
+09/25/26 06:30:10.595585 apply_link_status_change: [3,1] --> cost = 10100
+09/25/26 06:30:10.595739 apply_link_status_change: [3,2] --> cost = 100
+09/25/26 06:30:10.625851 apply_link_status_change: [2,1] --> cost = 10100
+09/25/26 06:30:10.627455 apply_link_status_change: [1,2] --> cost = 10100
+09/25/26 06:30:10.627622 apply_link_status_change: [1,4] --> cost = 10100
+09/25/26 06:30:10.627657 apply_link_status_change: [1,5] --> cost = 10100
+09/25/26 06:30:10.628042 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.628098 send_it_data_msg: it_link_send returned an error for seq 32
+09/25/26 06:30:10.634624 computing [4,1] for k = 1
+09/25/26 06:30:10.644431 apply_link_status_change: [3,2] --> cost = 100
+09/25/26 06:30:10.646145 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.646216 send_it_data_msg: it_link_send returned an error for seq 33
+09/25/26 06:30:10.675429 apply_link_status_change: [1,2] --> cost = 10100
+09/25/26 06:30:10.675510 apply_link_status_change: [1,3] --> cost = 10100
+09/25/26 06:30:10.691563 apply_link_status_change: [2,3] --> cost = 100
+09/25/26 06:30:10.691898 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:10.692024 send_it_data_msg: it_link_send returned an error for seq 34
+09/25/26 06:30:11.320058 generate_link_status_change for [4,2], status = 1
+09/25/26 06:30:11.320278 apply_link_status_change: [4,2] --> cost = 100
+09/25/26 06:30:11.321153 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.321209 send_it_data_msg: it_link_send returned an error for seq 35
+09/25/26 06:30:11.323254 generate_link_status_change for [4,3], status = 1
+09/25/26 06:30:11.323559 apply_link_status_change: [4,3] --> cost = 100
+09/25/26 06:30:11.338696 apply_link_status_change: [3,4] --> cost = 100
+09/25/26 06:30:11.339267 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.339357 send_it_data_msg: it_link_send returned an error for seq 36
+09/25/26 06:30:11.342500 apply_link_status_change: [2,4] --> cost = 100
+09/25/26 06:30:11.343142 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.343427 send_it_data_msg: it_link_send returned an error for seq 37
+09/25/26 06:30:11.471283 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.471359 send_it_data_msg: it_link_send returned an error for seq 38
+09/25/26 06:30:11.593906 computing [4,1] for k = 1
+09/25/26 06:30:11.594413 computing [4,2] for k = 1
+09/25/26 06:30:11.594807 computing [4,3] for k = 1
+09/25/26 06:30:11.595114 computing [4,4] for k = 1
+09/25/26 06:30:11.957456 apply_link_status_change: [5,2] --> cost = 100
+09/25/26 06:30:11.958032 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.958070 send_it_data_msg: it_link_send returned an error for seq 39
+09/25/26 06:30:11.972567 apply_link_status_change: [2,5] --> cost = 100
+09/25/26 06:30:11.973254 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.973601 send_it_data_msg: it_link_send returned an error for seq 40
+09/25/26 06:30:11.981974 generate_link_status_change for [4,5], status = 1
+09/25/26 06:30:11.990871 apply_link_status_change: [4,5] --> cost = 100
+09/25/26 06:30:11.991948 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.992070 send_it_data_msg: it_link_send returned an error for seq 41
+09/25/26 06:30:11.992191 apply_link_status_change: [3,5] --> cost = 100
+09/25/26 06:30:11.992490 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:11.992565 send_it_data_msg: it_link_send returned an error for seq 42
+09/25/26 06:30:12.112278 apply_link_status_change: [5,3] --> cost = 100
+09/25/26 06:30:12.112389 apply_link_status_change: [5,4] --> cost = 100
+09/25/26 06:30:12.112800 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:12.112837 send_it_data_msg: it_link_send returned an error for seq 43
+09/25/26 06:30:12.232639 apply_link_status_change: [1,2] --> cost = 100
+09/25/26 06:30:12.233262 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:12.233325 send_it_data_msg: it_link_send returned an error for seq 44
+09/25/26 06:30:12.271202 apply_link_status_change: [3,1] --> cost = 100
+09/25/26 06:30:12.271383 generate_link_status_change for [4,1], status = 1
+09/25/26 06:30:12.271423 apply_link_status_change: [4,1] --> cost = 100
+09/25/26 06:30:12.271792 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:12.271887 send_it_data_msg: it_link_send returned an error for seq 45
+09/25/26 06:30:12.272332 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:12.272448 send_it_data_msg: it_link_send returned an error for seq 46
+09/25/26 06:30:12.272620 apply_link_status_change: [5,1] --> cost = 100
+09/25/26 06:30:12.272849 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:12.272881 send_it_data_msg: it_link_send returned an error for seq 47
+09/25/26 06:30:12.273107 apply_link_status_change: [2,1] --> cost = 100
+09/25/26 06:30:12.273318 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:12.273635 send_it_data_msg: it_link_send returned an error for seq 48
+09/25/26 06:30:12.320184 apply_link_status_change: [1,3] --> cost = 100
+09/25/26 06:30:12.320261 apply_link_status_change: [1,4] --> cost = 100
+09/25/26 06:30:12.350677 apply_link_status_change: [3,1] --> cost = 100
+09/25/26 06:30:12.356066 computing [4,1] for k = 1
+09/25/26 06:30:12.370943 generate_link_status_change for [4,1], status = 1
+09/25/26 06:30:12.371146 apply_link_status_change: [4,1] --> cost = 100
+09/25/26 06:30:12.381889 apply_link_status_change: [2,1] --> cost = 100
+09/25/26 06:30:12.382032 computing [4,1] for k = 1
+09/25/26 06:30:12.386283 apply_link_status_change: [1,3] --> cost = 100
+09/25/26 06:30:12.386436 apply_link_status_change: [1,4] --> cost = 100
+09/25/26 06:30:12.386499 apply_link_status_change: [1,5] --> cost = 100
+09/25/26 06:30:12.389845 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/25/26 06:30:12.390286 send_it_data_msg: it_link_send returned an error for seq 49
+09/25/26 06:30:12.469586 apply_link_status_change: [1,2] --> cost = 100
+09/25/26 06:30:12.615155 computing [4,2] for k = 1
+09/25/26 06:30:12.641604 pr_post_shares_delay: executing
+09/25/26 06:30:12.641833   setting 1 to pr_reset
+09/25/26 06:30:12.641878   setting 2 to pr_reset
+09/25/26 06:30:12.641909   setting 3 to pr_reset
+09/25/26 06:30:12.641941   setting 4 to pr_reset
+09/25/26 06:30:13.596903 computing [4,1] for k = 1
+09/25/26 06:30:13.597758 computing [4,3] for k = 1
+09/25/26 06:30:13.598200 computing [4,4] for k = 1
+09/25/26 06:30:20.566840 pr_rotate_reset_leader: leader didn't get proposal executed fast enough
+09/25/26 06:30:20.621872 pr_process_reset_newview message for view 2
+09/25/26 06:30:20.621967 collected complete reset viewchange state
+09/25/26 06:30:20.621984 no carry over, forwarding shares to 2
+09/25/26 06:30:22.630377 pr_process_reset_proposal: ready to process proposal originally from 2
+1 finished recovery. incarnation = 1790317807
+2 finished recovery. incarnation = 1790317806
+3 finished recovery. incarnation = 1790317808
+4 finished recovery. incarnation = 1790317807
+09/25/26 06:30:22.662666 pr_process_reset_commit: finished reset!! view = 2
+09/25/26 06:30:22.663202 called pr_resume_normal_operations
+09/25/26 06:30:23.267187 computing [4,5] for k = 1
+09/25/26 06:30:23.774597 leader suspicious: tat_leader 0.066843 > tat_acceptable 0.045798
+09/25/26 06:30:23.774765 timestamp sec=1790317823
+09/25/26 06:30:23.778640 ready for view change: 2f+k+1 new_leader view=3
+09/25/26 06:30:23.778704 timestamp sec=1790317823
+09/25/26 06:30:23.836732 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 3, 0, 4, 0]
+09/25/26 06:30:23.837140 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 3, 0, 4, 0]
+09/25/26 06:30:23.838575 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 3, 0, 4, 0]
+09/25/26 06:30:23.840550 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 3, 0, 4, 0]
+09/25/26 06:30:23.917969     finished view change - now in view 3
+09/25/26 06:30:23.918151 view_process_replay_commit. from 3. correct view (3), but done with vc
+09/25/26 06:30:25.261191 leader suspicious: tat_leader 0.044366 > tat_acceptable 0.040000
+09/25/26 06:30:25.261360 timestamp sec=1790317825
+09/25/26 06:30:25.280190 ready for view change: 2f+k+1 new_leader view=4
+09/25/26 06:30:25.280437 timestamp sec=1790317825
+09/25/26 06:30:25.332413 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 4, 0, 13, 0]
+09/25/26 06:30:25.332828 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 4, 0, 13, 0]
+09/25/26 06:30:25.333011 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 4, 0, 12, 1]
+09/25/26 06:30:25.382398 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 4, 0, 13, 0]
+09/25/26 06:30:25.398475 i'm the leader! view = 4
+09/25/26 06:30:25.398811     finished view change - now in view 4
+09/25/26 06:30:25.400385 view_process_replay_commit. from 4. correct view (4), but done with vc
+09/25/26 06:30:27.252318 leader suspicious: tat_leader 0.051583 > tat_acceptable 0.040000
+09/25/26 06:30:27.252947 timestamp sec=1790317827
+09/25/26 06:30:27.253832 ready for view change: 2f+k+1 new_leader view=5
+09/25/26 06:30:27.253870 timestamp sec=1790317827
+09/25/26 06:30:27.255133 process_prepare: prepare from view 4 while installing 5
+09/25/26 06:30:27.255367 process_prepare: prepare from view 4 while installing 5
+09/25/26 06:30:27.255588 process_commit: commit from view 4 while installing 5
+09/25/26 06:30:27.268370 process_commit: commit from view 4 while installing 5
+09/25/26 06:30:27.268557 process_commit: commit from view 4 while installing 5
+09/25/26 06:30:27.285155 process_pre_prepare: accept pp 21 from machine_id 4 in view 4 while installing 5
+09/25/26 06:30:27.285341 process_pre_prepare: accept pp 22 from machine_id 4 in view 4 while installing 5
+09/25/26 06:30:27.296336 process_prepare: prepare from view 4 while installing 5
+09/25/26 06:30:27.328885 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 5, 0, 21, 1]
+09/25/26 06:30:27.329409 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 5, 0, 20, 1]
+09/25/26 06:30:27.340518 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 5, 0, 20, 1]
+09/25/26 06:30:27.341007 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 5, 0, 21, 1]
+09/25/26 06:30:27.440146 processing slot: 22, startseq: 23
+09/25/26 06:30:27.440293   executing type 2 for slot 22 after vc
+09/25/26 06:30:27.440368     finished view change - now in view 5
+09/25/26 06:30:27.440435 view_process_replay_commit. from 2. correct view (5), but done with vc
+09/25/26 06:30:29.209912 order_process_pre_prepare: don't have valid pp to calculate delta for 312320062
+09/25/26 06:30:29.210278 leader suspicious: tat_leader 0.058425 > tat_acceptable 0.040000
+09/25/26 06:30:29.210327 timestamp sec=1790317829
+09/25/26 06:30:29.218870 ready for view change: 2f+k+1 new_leader view=6
+09/25/26 06:30:29.219197 timestamp sec=1790317829
+09/25/26 06:30:29.291191 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 6, 0, 29, 0]
+09/25/26 06:30:29.292927 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 6, 0, 29, 0]
+09/25/26 06:30:29.293063 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 6, 0, 29, 0]
+09/25/26 06:30:29.390065 got pre-prepare before finishing view change! seq = 30, aru = 29
+09/25/26 06:30:29.390689     finished view change - now in view 6
+09/25/26 06:30:30.220739 order_process_pre_prepare: don't have valid pp to calculate delta for 31
+09/25/26 06:30:30.279751 order_process_pre_prepare: don't have valid pp to calculate delta for 32
+09/25/26 06:30:31.141594 order_process_pre_prepare: don't have valid pp to calculate delta for 33
+09/25/26 06:30:31.219799 view: resending replay
+09/25/26 06:30:31.254403 order_process_pre_prepare: don't have valid pp to calculate delta for 34
+09/25/26 06:30:31.256878 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:31.257302 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:32.183834 order_process_pre_prepare: don't have valid pp to calculate delta for 35
+09/25/26 06:30:32.262940 order_process_pre_prepare: don't have valid pp to calculate delta for 36
+09/25/26 06:30:32.282685 order_process_pre_prepare: don't have valid pp to calculate delta for 37
+09/25/26 06:30:32.314386 order_process_pre_prepare: don't have valid pp to calculate delta for 38
+09/25/26 06:30:33.129659 order_process_pre_prepare: don't have valid pp to calculate delta for 39
+09/25/26 06:30:33.220283 view: resending replay
+09/25/26 06:30:33.227331 order_process_pre_prepare: don't have valid pp to calculate delta for 40
+09/25/26 06:30:33.254691 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:33.265141 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:34.191748 order_process_pre_prepare: don't have valid pp to calculate delta for 41
+09/25/26 06:30:34.213238 order_process_pre_prepare: don't have valid pp to calculate delta for 42
+09/25/26 06:30:35.143154 order_process_pre_prepare: don't have valid pp to calculate delta for 43
+09/25/26 06:30:35.196886 order_process_pre_prepare: don't have valid pp to calculate delta for 44
+09/25/26 06:30:35.226735 view: resending replay
+09/25/26 06:30:35.243764 order_process_pre_prepare: don't have valid pp to calculate delta for 45
+09/25/26 06:30:35.261892 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:35.262497 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:36.144865 order_process_pre_prepare: don't have valid pp to calculate delta for 46
+09/25/26 06:30:36.183293 order_process_pre_prepare: don't have valid pp to calculate delta for 47
+09/25/26 06:30:36.231113 order_process_pre_prepare: don't have valid pp to calculate delta for 48
+09/25/26 06:30:37.137315 order_process_pre_prepare: don't have valid pp to calculate delta for 49
+09/25/26 06:30:37.218770 order_process_pre_prepare: don't have valid pp to calculate delta for 50
+09/25/26 06:30:37.230274 view: resending replay
+09/25/26 06:30:37.253589 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:37.253871 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:38.142207 order_process_pre_prepare: don't have valid pp to calculate delta for 51
+09/25/26 06:30:38.228584 order_process_pre_prepare: don't have valid pp to calculate delta for 52
+09/25/26 06:30:39.147740 order_process_pre_prepare: don't have valid pp to calculate delta for 53
+09/25/26 06:30:39.161529 order_process_pre_prepare: don't have valid pp to calculate delta for 54
+09/25/26 06:30:39.230847 view: resending replay
+09/25/26 06:30:39.287779 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:39.290571 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:41.231632 view: resending replay
+09/25/26 06:30:41.257802 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:41.307483 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:43.231938 view: resending replay
+09/25/26 06:30:43.263777 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:43.274235 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:45.251967 view: resending replay
+09/25/26 06:30:45.312916 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:45.317733 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:47.255862 view: resending replay
+09/25/26 06:30:47.280794 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:47.298018 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:49.191819 view: resending replay
+09/25/26 06:30:49.222768 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:49.243486 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:51.192339 view: resending replay
+09/25/26 06:30:51.229130 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:51.229387 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:53.193010 view: resending replay
+09/25/26 06:30:53.211384 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:53.228776 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:55.193771 view: resending replay
+09/25/26 06:30:55.246513 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:55.255006 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:57.196090 view: resending replay
+09/25/26 06:30:57.229454 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:57.265782 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:59.198077 view: resending replay
+09/25/26 06:30:59.223982 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:30:59.235013 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:01.198527 view: resending replay
+09/25/26 06:31:01.238134 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:01.253942 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:03.199188 view: resending replay
+09/25/26 06:31:03.213556 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:03.241543 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:05.199844 view: resending replay
+09/25/26 06:31:05.214012 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:05.263647 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:07.200625 view: resending replay
+09/25/26 06:31:07.217840 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:07.238646 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:09.201301 view: resending replay
+09/25/26 06:31:09.214816 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:09.235447 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:11.201733 view: resending replay
+09/25/26 06:31:11.233390 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:11.242621 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:13.204050 view: resending replay
+09/25/26 06:31:13.220176 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:13.258192 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:15.216910 view: resending replay
+09/25/26 06:31:15.254384 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:15.255114 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:17.219682 view: resending replay
+09/25/26 06:31:17.245971 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:17.263489 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:19.134775 view: resending replay
+09/25/26 06:31:19.149043 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:19.159748 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:21.148946 view: resending replay
+09/25/26 06:31:21.150671 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:21.158033 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:23.149264 view: resending replay
+09/25/26 06:31:23.153199 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:23.163600 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:25.151488 view: resending replay
+09/25/26 06:31:25.151830 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:25.155956 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:27.152081 view: resending replay
+09/25/26 06:31:27.153124 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:27.153822 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:29.152555 view: resending replay
+09/25/26 06:31:29.156751 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:29.169126 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:31.156206 view: resending replay
+09/25/26 06:31:31.160685 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:31.169299 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:33.158390 view: resending replay
+09/25/26 06:31:33.190093 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:33.197565 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:35.159287 view: resending replay
+09/25/26 06:31:35.160942 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:35.170849 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:37.159776 view: resending replay
+09/25/26 06:31:37.162399 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:37.167785 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:39.160165 view: resending replay
+09/25/26 06:31:39.177491 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:39.177840 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:41.160768 view: resending replay
+09/25/26 06:31:41.164285 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:41.170565 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:43.165505 view: resending replay
+09/25/26 06:31:43.169507 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:43.191652 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:45.165943 view: resending replay
+09/25/26 06:31:45.198811 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:45.199323 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:47.166747 view: resending replay
+09/25/26 06:31:47.181578 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:47.189876 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:49.077651 view: resending replay
+09/25/26 06:31:49.088841 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:49.101632 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:51.078357 view: resending replay
+09/25/26 06:31:51.116061 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:51.116531 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:53.079848 view: resending replay
+09/25/26 06:31:53.131150 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:53.137996 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:55.080643 view: resending replay
+09/25/26 06:31:55.090527 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:55.124520 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:57.081613 view: resending replay
+09/25/26 06:31:57.099721 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:57.125207 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:59.083789 view: resending replay
+09/25/26 06:31:59.106720 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:31:59.129197 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:32:01.084665 view: resending replay
+09/25/26 06:32:01.112797 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:32:01.131615 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:32:03.093732 view: resending replay
+09/25/26 06:32:03.142862 view_process_replay. from 2. correct view (6), but done with vc
+09/25/26 06:32:03.143110 view_process_replay. from 2. correct view (6), but done with vc
+

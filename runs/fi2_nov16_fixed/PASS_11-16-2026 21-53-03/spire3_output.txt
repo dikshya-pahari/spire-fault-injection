@@ -1,0 +1,2175 @@
+[spines_ext_3] /===========================================================================\
+[spines_ext_3] | spines                                                                    |
+[spines_ext_3] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_ext_3] | all rights reserved.                                                      |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | spines is licensed under the spines open-source license.                  |
+[spines_ext_3] | you may only use this software in compliance with the license.            |
+[spines_ext_3] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | creators:                                                                 |
+[spines_ext_3] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_ext_3] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_ext_3] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_ext_3] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_ext_3] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_ext_3] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | major contributors:                                                       |
+[spines_ext_3] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_ext_3] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_ext_3] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | contributors:                                                             |
+[spines_ext_3] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_3] | contact: spines@spines.org                                                |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | version 5.7, built february 29, 2024                                      |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | this product uses software developed by spread concepts llc for use       |
+[spines_ext_3] | in the spread toolkit. for more information about spread,                 |
+[spines_ext_3] | see http://www.spread.org                                                 |
+[spines_ext_3] \===========================================================================/
+[spines_ext_3] 
+[spines_ext_3] 11/17/26 02:51:09.878433 init_my_node: local identifier = 192.168.101.103
+[spines_ext_3] 11/17/26 02:51:09.878783 conf_load_conf_file: using file: spines_ext.conf
+[spines_ext_3] 11/17/26 02:51:09.878989 conf_set_it_crypto: changed crypto to true
+[spines_ext_3] 11/17/26 02:51:09.879066 conf_set_rr_crypto: changed crypto to false
+[spines_ext_3] degree = 5
+[spines_ext_3] ngbr[1] = (1,192.168.101.101)
+[spines_ext_3] ngbr[2] = (2,192.168.101.102)
+[spines_ext_3] ngbr[3] = (4,192.168.101.104)
+[spines_ext_3] ngbr[4] = (5,192.168.101.107)
+[spines_ext_3] ngbr[5] = (6,192.168.101.108)
+[spines_ext_3] 11/17/26 02:51:09.909149 create_node(): node 192.168.101.103 created
+[spines_ext_3] 11/17/26 02:51:09.911053 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_ext_3] 11/17/26 02:51:09.912049 create_node(): node 192.168.101.101 created
+[spines_ext_3] 11/17/26 02:51:09.912102 create_node(): node 192.168.101.102 created
+[spines_ext_3] 11/17/26 02:51:09.912114 create_node(): node 192.168.101.104 created
+[spines_ext_3] 11/17/26 02:51:09.912124 create_node(): node 192.168.101.107 created
+[spines_ext_3] 11/17/26 02:51:09.912134 create_node(): node 192.168.101.108 created
+[spines_ext_3] 11/17/26 02:51:09.912158 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_ext_3] 11/17/26 02:51:09.912170 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_ext_3] 11/17/26 02:51:09.912180 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_ext_3] 11/17/26 02:51:09.912200 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_ext_3] 11/17/26 02:51:09.912212 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_ext_3] 11/17/26 02:51:09.912223 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_ext_3] 11/17/26 02:51:09.912242 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+[spines_ext_3] 11/17/26 02:51:09.912254 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+[spines_ext_3] 11/17/26 02:51:09.912275 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+[spines_ext_3] 11/17/26 02:51:09.912304 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+[spines_ext_3] 11/17/26 02:51:09.912322 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_ext_3] 11/17/26 02:51:09.912346 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_ext_3] 11/17/26 02:51:09.912363 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_ext_3] 11/17/26 02:51:09.912374 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_ext_3] 11/17/26 02:51:09.912385 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+[spines_ext_3] 11/17/26 02:51:09.912395 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+[spines_ext_3] 11/17/26 02:51:09.912411 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+[spines_ext_3] 11/17/26 02:51:09.912426 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+[spines_ext_3] 11/17/26 02:51:09.912443 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_ext_3] 11/17/26 02:51:09.912457 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_ext_3] 11/17/26 02:51:09.912468 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+[spines_ext_3] 11/17/26 02:51:09.912478 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+[spines_ext_3] 11/17/26 02:51:09.912496 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+[spines_ext_3] 11/17/26 02:51:09.912509 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+[spines_ext_3] 11/17/26 02:51:09.912521 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+[spines_ext_3] 11/17/26 02:51:09.912542 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+[spines_ext_3] 11/17/26 02:51:09.912552 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+[spines_ext_3] 11/17/26 02:51:09.912564 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+[spines_ext_3] 11/17/26 02:51:09.912810 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:09.912895 create_network_leg: edge = (192.168.101.103 -> 192.168.101.101); local iid = 192.168.101.103; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:09.913025 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:09.913040 create_network_leg: edge = (192.168.101.103 -> 192.168.101.102); local iid = 192.168.101.103; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:09.913162 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_ext_3] 11/17/26 02:51:09.913183 create_network_leg: edge = (192.168.101.103 -> 192.168.101.104); local iid = 192.168.101.103; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_ext_3] 11/17/26 02:51:09.913330 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+[spines_ext_3] 11/17/26 02:51:09.913357 create_network_leg: edge = (192.168.101.103 -> 192.168.101.107); local iid = 192.168.101.103; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+[spines_ext_3] 11/17/26 02:51:09.913488 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:09.913554 create_network_leg: edge = (192.168.101.103 -> 192.168.101.108); local iid = 192.168.101.103; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:09.913639 routes: f-w compute time was 24 (us)
+[spines_ext_3] 
+[spines_ext_3] 11/17/26 02:51:09.913655 192.168.101.104 no route!!!
+[spines_ext_3] 11/17/26 02:51:09.913665 192.168.101.103 local node
+[spines_ext_3] 11/17/26 02:51:09.913674 192.168.101.101 no route!!!
+[spines_ext_3] 11/17/26 02:51:09.913683 192.168.101.107 no route!!!
+[spines_ext_3] 11/17/26 02:51:09.913692 192.168.101.102 no route!!!
+[spines_ext_3] 11/17/26 02:51:09.913701 192.168.101.108 no route!!!
+[spines_ext_3] 11/17/26 02:51:09.913711 
+[spines_ext_3] 
+[spines_ext_3] 11/17/26 02:51:09.913965 key exchange!! lk = 31f7bb40
+[spines_ext_3] 11/17/26 02:51:09.916466 key exchange!! lk = 32055090
+[spines_ext_3] 11/17/26 02:51:09.917967 key exchange!! lk = 320553f0
+[spines_int_3] /===========================================================================\
+[spines_int_3] | spines                                                                    |
+[spines_int_3] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_3] | all rights reserved.                                                      |
+[spines_int_3] |                                                                           |
+[spines_int_3] | spines is licensed under the spines open-source license.                  |
+[spines_int_3] | you may only use this software in compliance with the license.            |
+[spines_int_3] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_int_3] |                                                                           |
+[spines_int_3] | creators:                                                                 |
+[spines_int_3] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_int_3] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_int_3] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_int_3] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_int_3] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_3] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_int_3] |                                                                           |
+[spines_int_3] | major contributors:                                                       |
+[spines_int_3] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_int_3] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_int_3] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_int_3] |                                                                           |
+[spines_int_3] | contributors:                                                             |
+[spines_int_3] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_int_3] |                                                                           |
+[spines_int_3] |                                                                           |
+[spines_int_3] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_int_3] | contact: spines@spines.org                                                |
+[spines_int_3] |                                                                           |
+[spines_int_3] | version 5.7, built february 29, 2024                                      |
+[spines_int_3] |                                                                           |
+[spines_int_3] | this product uses software developed by spread concepts llc for use       |
+[spines_int_3] | in the spread toolkit. for more information about spread,                 |
+[spines_int_3] | see http://www.spread.org                                                 |
+[spines_int_3] \===========================================================================/
+[spines_int_3] 
+[spines_int_3] 11/17/26 02:51:09.864979 init_my_node: local identifier = 192.168.101.103
+[spines_int_3] 11/17/26 02:51:09.865151 conf_load_conf_file: using file: spines_int.conf
+[spines_int_3] 11/17/26 02:51:09.865229 conf_set_it_crypto: changed crypto to true
+[spines_int_3] 11/17/26 02:51:09.865285 conf_set_rr_crypto: changed crypto to false
+[spines_int_3] degree = 3
+[spines_int_3] ngbr[1] = (1,192.168.101.101)
+[spines_int_3] ngbr[2] = (2,192.168.101.102)
+[spines_int_3] ngbr[3] = (4,192.168.101.104)
+[spines_int_3] 11/17/26 02:51:09.895069 create_node(): node 192.168.101.103 created
+[spines_int_3] 11/17/26 02:51:09.896430 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_int_3] 11/17/26 02:51:09.896747 create_node(): node 192.168.101.101 created
+[spines_int_3] 11/17/26 02:51:09.896805 create_node(): node 192.168.101.102 created
+[spines_int_3] 11/17/26 02:51:09.896817 create_node(): node 192.168.101.104 created
+[spines_int_3] 11/17/26 02:51:09.896829 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_int_3] 11/17/26 02:51:09.896842 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_int_3] 11/17/26 02:51:09.896851 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_int_3] 11/17/26 02:51:09.896872 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_int_3] 11/17/26 02:51:09.896882 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_int_3] 11/17/26 02:51:09.896892 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_int_3] 11/17/26 02:51:09.896901 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_int_3] 11/17/26 02:51:09.896910 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_int_3] 11/17/26 02:51:09.896920 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_int_3] 11/17/26 02:51:09.896929 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_int_3] 11/17/26 02:51:09.896939 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_int_3] 11/17/26 02:51:09.896948 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_int_3] 11/17/26 02:51:09.897086 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_int_3] 11/17/26 02:51:09.897124 create_network_leg: edge = (192.168.101.103 -> 192.168.101.101); local iid = 192.168.101.103; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_int_3] 11/17/26 02:51:09.897259 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_int_3] 11/17/26 02:51:09.897279 create_network_leg: edge = (192.168.101.103 -> 192.168.101.102); local iid = 192.168.101.103; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_int_3] 11/17/26 02:51:09.897398 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_int_3] 11/17/26 02:51:09.897417 create_network_leg: edge = (192.168.101.103 -> 192.168.101.104); local iid = 192.168.101.103; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_int_3] 11/17/26 02:51:09.897451 routes: f-w compute time was 21 (us)
+[spines_int_3] 
+[spines_int_3] 11/17/26 02:51:09.897461 192.168.101.104 no route!!!
+[spines_int_3] 11/17/26 02:51:09.897469 192.168.101.103 local node
+[spines_int_3] 11/17/26 02:51:09.897478 192.168.101.101 no route!!!
+[spines_int_3] 11/17/26 02:51:09.897486 192.168.101.102 no route!!!
+[spines_int_3] 11/17/26 02:51:09.897494 
+[spines_int_3] 
+[spines_int_3] 11/17/26 02:51:09.897764 key exchange!! lk = 153bc980
+[spines_int_3] 11/17/26 02:51:09.900512 key exchange!! lk = 1545c680
+[spines_int_3] 11/17/26 02:51:09.902330 key exchange!! lk = 1545c9e0
+[spines_int_3] 11/17/26 02:51:09.913245 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_ext_3] 11/17/26 02:51:09.929845 key exchange!! lk = 320549d0
+[spines_ext_3] 11/17/26 02:51:09.931607 key exchange!! lk = 320552d0
+[spines_ext_3] 11/17/26 02:51:09.934814 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_int_3] 11/17/26 02:51:11.329786 updating incarnation stored for 192.168.101.104
+[spines_int_3] 11/17/26 02:51:11.329872 *** initiating state transfer to 192.168.101.104 ***
+[spines_int_3] 11/17/26 02:51:11.331386 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 11/17/26 02:51:11.331466 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_int_3] 11/17/26 02:51:11.342051 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 11/17/26 02:51:11.342268 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_int_3] 11/17/26 02:51:11.347748 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 11/17/26 02:51:11.349559 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_int_3] 11/17/26 02:51:11.349880 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 11/17/26 02:51:11.350370 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_int_3] completed handshake with 4
+[spines_ext_3] 11/17/26 02:51:11.454127 updating incarnation stored for 192.168.101.107
+[spines_ext_3] 11/17/26 02:51:11.454526 *** initiating state transfer to 192.168.101.107 ***
+[spines_ext_3] 11/17/26 02:51:11.456345 updating incarnation stored for 192.168.101.104
+[spines_ext_3] 11/17/26 02:51:11.456389 *** initiating state transfer to 192.168.101.104 ***
+[spines_ext_3] 11/17/26 02:51:11.459831 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.460185 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 11/17/26 02:51:11.460610 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.460887 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 11/17/26 02:51:11.461466 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.461727 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 11/17/26 02:51:11.461980 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.462212 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 11/17/26 02:51:11.462588 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.462809 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 11/17/26 02:51:11.463327 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.463677 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 11/17/26 02:51:11.464131 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.464392 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 11/17/26 02:51:11.464665 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.464686 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 11/17/26 02:51:11.464845 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.464870 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_int_3] 11/17/26 02:51:11.481442 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 11/17/26 02:51:11.481731 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_int_3] 11/17/26 02:51:11.482218 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 11/17/26 02:51:11.482355 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_int_3] 11/17/26 02:51:11.527623 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:11.528456 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 11/17/26 02:51:11.528978 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_int_3] 11/17/26 02:51:11.529140 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] completed handshake with 5
+[spines_int_3] 11/17/26 02:51:11.529162 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] completed handshake with 4
+[spines_int_3] 11/17/26 02:51:11.533790 generate_link_status_change for [3,4], status = 2
+[spines_int_3] 11/17/26 02:51:11.533845 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:11.545422 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 11/17/26 02:51:11.545629 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_int_3] 11/17/26 02:51:11.545887 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 11/17/26 02:51:11.546116 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 11/17/26 02:51:11.561473 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:11.561665 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.561690 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 11/17/26 02:51:11.561707 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.561717 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 11/17/26 02:51:11.561827 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.561840 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 11/17/26 02:51:11.575245 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:11.575364 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.575383 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 11/17/26 02:51:11.575400 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.575409 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 11/17/26 02:51:11.575587 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.575612 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 11/17/26 02:51:11.610043 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.610252 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 11/17/26 02:51:11.610396 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.610426 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 11/17/26 02:51:11.610919 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.610949 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 11/17/26 02:51:11.611052 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.611076 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 11/17/26 02:51:11.611242 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.611267 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 11/17/26 02:51:11.613473 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.613534 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 11/17/26 02:51:11.625359 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.625445 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 11/17/26 02:51:11.626407 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.626761 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 11/17/26 02:51:11.626983 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.627003 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 11/17/26 02:51:11.658085 generate_link_status_change for [3,5], status = 2
+[spines_ext_3] 11/17/26 02:51:11.658371 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:11.658685 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.658709 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 11/17/26 02:51:11.659015 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.659031 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 11/17/26 02:51:11.661677 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.661760 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 11/17/26 02:51:11.661809 generate_link_status_change for [3,4], status = 2
+[spines_ext_3] 11/17/26 02:51:11.661823 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:11.714798 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:11.715210 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.715306 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 11/17/26 02:51:11.715346 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.715370 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 11/17/26 02:51:11.715569 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.715586 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 11/17/26 02:51:11.732780 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:11.732922 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.732946 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 11/17/26 02:51:11.734258 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.734307 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 11/17/26 02:51:11.734550 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.734577 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 11/17/26 02:51:11.809130 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:11.809748 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 11/17/26 02:51:11.810651 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:11.810685 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 11/17/26 02:51:11.811304 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:11.811330 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_int_3] 11/17/26 02:51:11.986324 updating incarnation stored for 192.168.101.101
+[spines_int_3] 11/17/26 02:51:11.986724 *** initiating state transfer to 192.168.101.101 ***
+[spines_int_3] 11/17/26 02:51:11.991207 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 11/17/26 02:51:11.991635 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_int_3] 11/17/26 02:51:11.992148 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 11/17/26 02:51:11.992586 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_int_3] 11/17/26 02:51:11.993317 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 11/17/26 02:51:11.993451 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_int_3] completed handshake with 1
+[spines_ext_3] 11/17/26 02:51:12.053010 updating incarnation stored for 192.168.101.102
+[spines_ext_3] 11/17/26 02:51:12.053107 *** initiating state transfer to 192.168.101.102 ***
+[spines_int_3] 11/17/26 02:51:12.049371 updating incarnation stored for 192.168.101.102
+[spines_int_3] 11/17/26 02:51:12.050046 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_3] 11/17/26 02:51:12.055908 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:12.055957 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 11/17/26 02:51:12.056460 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.056498 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 11/17/26 02:51:12.056620 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:12.056640 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 11/17/26 02:51:12.057423 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.057454 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 11/17/26 02:51:12.064467 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:12.064515 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_3] 11/17/26 02:51:12.064728 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.064809 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_3] 11/17/26 02:51:12.064979 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:12.065004 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_3] 11/17/26 02:51:12.065234 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.065261 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_3] completed handshake with 2
+[spines_ext_3] 11/17/26 02:51:12.095154 updating incarnation stored for 192.168.101.101
+[spines_ext_3] 11/17/26 02:51:12.095469 *** initiating state transfer to 192.168.101.101 ***
+[spines_ext_3] 11/17/26 02:51:12.107429 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.107780 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_ext_3] completed handshake with 1
+[spines_int_3] 11/17/26 02:51:12.183318 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:12.186469 generate_link_status_change for [3,1], status = 2
+[spines_int_3] 11/17/26 02:51:12.186712 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:12.189464 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_3] completed handshake with 2
+[spines_ext_3] 11/17/26 02:51:12.206115 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.206747 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_3] 11/17/26 02:51:12.207664 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.207707 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_ext_3] 11/17/26 02:51:12.215014 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.215185 send_it_data_msg: it_link_send returned an error for seq 20
+[spines_ext_3] 11/17/26 02:51:12.215937 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.215971 send_it_data_msg: it_link_send returned an error for seq 21
+[spines_int_3] 11/17/26 02:51:12.240869 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.246886 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.247336 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.247369 send_it_data_msg: it_link_send returned an error for seq 22
+[spines_int_3] 11/17/26 02:51:12.250000 generate_link_status_change for [3,2], status = 2
+[spines_int_3] 11/17/26 02:51:12.250097 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.251730 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.251929 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.251955 send_it_data_msg: it_link_send returned an error for seq 23
+[spines_ext_3] 11/17/26 02:51:12.252012 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.252131 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.252148 send_it_data_msg: it_link_send returned an error for seq 24
+[spines_ext_3] 11/17/26 02:51:12.254032 generate_link_status_change for [3,2], status = 2
+[spines_ext_3] 11/17/26 02:51:12.254339 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.254590 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.254615 send_it_data_msg: it_link_send returned an error for seq 25
+[spines_ext_3] 11/17/26 02:51:12.257836 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.257939 send_it_data_msg: it_link_send returned an error for seq 26
+[spines_ext_3] 11/17/26 02:51:12.292792 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.293023 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.293048 send_it_data_msg: it_link_send returned an error for seq 27
+[spines_ext_3] 11/17/26 02:51:12.295955 generate_link_status_change for [3,1], status = 2
+[spines_ext_3] 11/17/26 02:51:12.296073 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:12.333629 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:12.333704 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:12.340550 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.358095 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.358171 send_it_data_msg: it_link_send returned an error for seq 28
+[spines_int_3] 11/17/26 02:51:12.390976 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:12.391181 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.395145 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.395189 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.395206 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.397887 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.397931 send_it_data_msg: it_link_send returned an error for seq 29
+[spines_ext_3] 11/17/26 02:51:12.401749 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.402071 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.402101 send_it_data_msg: it_link_send returned an error for seq 30
+[spines_ext_3] 11/17/26 02:51:12.402157 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.402307 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.402374 send_it_data_msg: it_link_send returned an error for seq 31
+[spines_ext_3] 11/17/26 02:51:12.409657 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.410127 send_it_data_msg: it_link_send returned an error for seq 32
+[spines_ext_3] 11/17/26 02:51:12.443478 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.443567 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.443587 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:12.443864 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:12.443943 send_it_data_msg: it_link_send returned an error for seq 33
+[spines_int_3] 11/17/26 02:51:13.328473 apply_link_status_change: [4,3] --> cost = 100
+[spines_int_3] 11/17/26 02:51:13.329752 generate_link_status_change for [3,4], status = 1
+[spines_int_3] 11/17/26 02:51:13.329811 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:13.358130 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:13.358839 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:13.359153 send_it_data_msg: it_link_send returned an error for seq 34
+[spines_ext_3] 11/17/26 02:51:13.372179 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:13.372554 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:13.372596 send_it_data_msg: it_link_send returned an error for seq 35
+[spines_ext_3] 11/17/26 02:51:13.454670 generate_link_status_change for [3,5], status = 1
+[spines_ext_3] 11/17/26 02:51:13.454899 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:13.455288 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:13.455374 send_it_data_msg: it_link_send returned an error for seq 36
+[spines_ext_3] 11/17/26 02:51:13.457746 generate_link_status_change for [3,4], status = 1
+[spines_ext_3] 11/17/26 02:51:13.457849 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:13.508560 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:13.510816 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:13.510986 send_it_data_msg: it_link_send returned an error for seq 37
+[spines_ext_3] 11/17/26 02:51:13.522235 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:13.525906 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:13.526176 send_it_data_msg: it_link_send returned an error for seq 38
+[spines_ext_3] 11/17/26 02:51:13.605690 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:13.605782 send_it_data_msg: it_link_send returned an error for seq 39
+[spines_int_3] 11/17/26 02:51:13.981883 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_3] 11/17/26 02:51:13.986395 generate_link_status_change for [3,1], status = 1
+[spines_int_3] 11/17/26 02:51:13.986534 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:13.989230 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:14.040330 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.045332 apply_link_status_change: [2,5] --> cost = 100
+[spines_int_3] 11/17/26 02:51:14.049537 generate_link_status_change for [3,2], status = 1
+[spines_int_3] 11/17/26 02:51:14.049648 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.050836 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.050869 send_it_data_msg: it_link_send returned an error for seq 40
+[spines_ext_3] 11/17/26 02:51:14.051046 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.051153 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.051165 send_it_data_msg: it_link_send returned an error for seq 41
+[spines_ext_3] 11/17/26 02:51:14.052474 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.052655 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.052678 send_it_data_msg: it_link_send returned an error for seq 42
+[spines_ext_3] 11/17/26 02:51:14.056880 generate_link_status_change for [3,2], status = 1
+[spines_ext_3] 11/17/26 02:51:14.057077 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.057778 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.057830 send_it_data_msg: it_link_send returned an error for seq 43
+[spines_ext_3] 11/17/26 02:51:14.089923 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.090162 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.090184 send_it_data_msg: it_link_send returned an error for seq 44
+[spines_ext_3] 11/17/26 02:51:14.096747 generate_link_status_change for [3,1], status = 1
+[spines_ext_3] 11/17/26 02:51:14.096884 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:14.133302 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_3] 11/17/26 02:51:14.133363 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_3] 11/17/26 02:51:14.139420 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_3] 11/17/26 02:51:14.190319 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:14.190419 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.195518 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.195610 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.195635 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.201492 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.202572 send_it_data_msg: it_link_send returned an error for seq 45
+[spines_ext_3] 11/17/26 02:51:14.202647 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.202791 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.202805 send_it_data_msg: it_link_send returned an error for seq 46
+[spines_ext_3] 11/17/26 02:51:14.202868 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.203322 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.203354 send_it_data_msg: it_link_send returned an error for seq 47
+[spines_ext_3] 11/17/26 02:51:14.208125 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.208224 send_it_data_msg: it_link_send returned an error for seq 48
+[spines_ext_3] 11/17/26 02:51:14.240278 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.240358 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.240376 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:14.240643 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:14.240667 send_it_data_msg: it_link_send returned an error for seq 49
+[scada_master_3] init
+[prime_3] ms2022:tpm id from cmd line3
+[prime_3] current fi value at launch 0
+[scada_master_3] receiving from itrc main on /tmp/config_agent_to_sm3 
+[prime_3] 11/17/26 02:51:14.874543 /===========================================================================\
+[prime_3] 11/17/26 02:51:14.874807 | prime                                                                     |
+[prime_3] 11/17/26 02:51:14.874831 | copyright (c) 2010 - 2024 johns hopkins university                        |
+[prime_3] 11/17/26 02:51:14.874844 | all rights reserved.                                                      |
+[prime_3] 11/17/26 02:51:14.874850 |                                                                           |
+[prime_3] 11/17/26 02:51:14.874857 | prime is licensed under the prime open-source license.                    |
+[prime_3] 11/17/26 02:51:14.874870 | you may only use this software in compliance with the license.            |
+[prime_3] 11/17/26 02:51:14.874879 | a copy of the license can be found at http://www.prime.org/license.txt    |
+[prime_3] 11/17/26 02:51:14.874887 |                                                                           |
+[prime_3] 11/17/26 02:51:14.874894 | creators:                                                                 |
+[prime_3] 11/17/26 02:51:14.874900 |    yair amir                 yairamir@cs.jhu.edu                          |
+[prime_3] 11/17/26 02:51:14.874906 |    jonathan kirsch           jak@cs.jhu.edu                               |
+[prime_3] 11/17/26 02:51:14.874912 |    john lane                 johnlane@cs.jhu.edu                          |
+[prime_3] 11/17/26 02:51:14.874919 |    marco platania            platania@cs.jhu.edu                          |
+[prime_3] 11/17/26 02:51:14.874925 |    amy babay                 babay@pitt.edu                               |
+[prime_3] 11/17/26 02:51:14.874932 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[prime_3] 11/17/26 02:51:14.874939 |                                                                           |
+[prime_3] 11/17/26 02:51:14.874954 | major contributors:                                                       |
+[prime_3] 11/17/26 02:51:14.874961 |    brian coan                design of the prime algorithm                |
+[prime_3] 11/17/26 02:51:14.874968 |    jeff seibert              view change protocol                         |
+[prime_3] 11/17/26 02:51:14.874977 |    sahiti bommareddy         reconfiguration                              |
+[prime_3] 11/17/26 02:51:14.874991 |    maher khan                reconfiguration                              |
+[prime_3] 11/17/26 02:51:14.874999 |                                                                           |
+[prime_3] 11/17/26 02:51:14.875007 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+[prime_3] 11/17/26 02:51:14.875061 | contact: prime@dsn.jhu.edu                                                |
+[prime_3] 11/17/26 02:51:14.875078 |                                                                           |
+[prime_3] 11/17/26 02:51:14.875085 | version 4.0, built february 29, 2024                                      |
+[prime_3] 11/17/26 02:51:14.875091 |                                                                           |
+[prime_3] 11/17/26 02:51:14.875099 | this product uses software developed by spread concepts llc for use       |
+[prime_3] 11/17/26 02:51:14.875155 | in the spread toolkit. for more information about spread,                 |
+[prime_3] 11/17/26 02:51:14.875171 | see http://www.spread.org                                                 |
+[prime_3] 11/17/26 02:51:14.875179 \===========================================================================/
+[prime_3] 
+[prime_3] 11/17/26 02:51:14.875187 running server local id 3  and tpm id 3
+[prime_3] 11/17/26 02:51:14.875206 reading server addrs from ./address.config
+[prime_3] 11/17/26 02:51:14.888642 initialized ipc to and from client
+[prime_3] 11/17/26 02:51:14.890874 spines ip: 192.168.101.103, my ip: 192.168.101.103 my_server_id=3
+[prime_3] 11/17/26 02:51:14.890928 spines unix socket to /tmp/spines8100!
+[prime_3] 11/17/26 02:51:14.891734 spines_socket: connecting!
+[spines_int_3] 11/17/26 02:51:14.892048 new session...23
+[spines_int_3] 11/17/26 02:51:14.892124 linked spines socket channel 23 with control channel 22
+[spines_int_3] 		kpaths = 1
+[spines_int_3] 11/17/26 02:51:14.892818 accepted bind for port: 7353
+[prime_3] 11/17/26 02:51:14.892777 successfully connected to spines!
+[scada_master_3] reading ../scada_master/sm_keys/share2_1.pem ... done reading
+[scada_master_3] initiating spines connection: 192.168.101.103:8100
+[scada_master_3] creating default spines_socket
+[prime_3] reading ./keys/share2_1.pem ... done reading
+[prime_3] 11/17/26 02:51:14.945015 finished reading keys.
+[prime_3] 11/17/26 02:51:14.945102 klat = 2.500000
+[prime_3] 11/17/26 02:51:14.945141 initialized data structures.
+[prime_3] 11/17/26 02:51:14.945148 ms2022: client_system_reset
+[scada_master_3] spines_socket: connecting!
+[prime_3] 11/17/26 02:51:14.945262 respond to client failed, ret = -1
+[prime_3] 11/17/26 02:51:14.945275   eother
+[spines_int_3] 11/17/26 02:51:14.945606 new session...25
+[spines_int_3] 11/17/26 02:51:14.945661 linked spines socket channel 25 with control channel 24
+[spines_int_3] 		kpaths = 1
+[scada_master_3] initiating spines connection: 192.168.101.103:8120
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_int_3] 11/17/26 02:51:14.945774 accepted bind for port: 8563
+[spines_ext_3] 11/17/26 02:51:14.945986 new session...29
+[spines_ext_3] 11/17/26 02:51:14.946066 linked spines socket channel 29 with control channel 28
+[spines_ext_3] 		kpaths = 1
+[spines_int_3] 11/17/26 02:51:14.947793 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:51:14.947982 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:51:14.948101 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:51:14.948150 computing [3,4] for k = 1
+[scada_master_3] initiating spines connection: 192.168.101.103:8120
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_ext_3] 11/17/26 02:51:14.948960 new session...31
+[spines_ext_3] 11/17/26 02:51:14.949028 linked spines socket channel 31 with control channel 30
+[spines_ext_3] 		kpaths = 1
+[spines_ext_3] 11/17/26 02:51:14.949075 accepted bind for port: 8503
+[scada_master_3] ms2022:connecting to /tmp/prime_replica3
+[prime_3] 11/17/26 02:51:18.950347 pr_post_shares_delay: executing
+[prime_3] 11/17/26 02:51:18.950484   setting 1 to pr_reset
+[prime_3] 11/17/26 02:51:18.950494   setting 2 to pr_reset
+[prime_3] 11/17/26 02:51:18.950496   setting 3 to pr_reset
+[prime_3] 11/17/26 02:51:18.950498   setting 4 to pr_reset
+[prime_3] 11/17/26 02:51:21.146210 pr_process_reset_proposal: ready to process proposal originally from 1
+[prime_3] 11/17/26 02:51:21.146245 too few shares in proposal (3) to cover my knowledge (4)
+[prime_3] 11/17/26 02:51:21.558428 recv two new_incarnation with non-matching key! malicious proof!
+[prime_3] 11/17/26 02:51:23.557341 recv two new_incarnation with non-matching key! malicious proof!
+[prime_3] 11/17/26 02:51:25.558097 recv two new_incarnation with non-matching key! malicious proof!
+[prime_3] 11/17/26 02:51:26.950428 pr_rotate_reset_leader: leader didn't get proposal executed fast enough
+[prime_3] 11/17/26 02:51:26.955072 rsa_openssl_verify: verification failed. machine number = 2. 
+[prime_3] 11/17/26 02:51:26.955121   sig server failed 41 2
+[prime_3] 11/17/26 02:51:26.955129 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:26.955135 validate signed message failed.
+[prime_3] 11/17/26 02:51:26.955140 validate failure: reset_newleaderproof: reset newleader did not pass val function
+[prime_3] 11/17/26 02:51:26.955145 validate failed for type reset_newleaderproof from 1
+[prime_3] 11/17/26 02:51:26.967581 pr_process_reset_newview message for view 2
+[prime_3] 11/17/26 02:51:26.967611 collected complete reset viewchange state
+[prime_3] 11/17/26 02:51:26.967618 no carry over, forwarding shares to 2
+[prime_3] 11/17/26 02:51:28.969506 pr_process_reset_proposal: ready to process proposal originally from 2
+[prime_3] 1 finished recovery. incarnation = 1794883875
+[prime_3] 2 finished recovery. incarnation = 1794883875
+[prime_3] 3 finished recovery. incarnation = 1794883874
+[prime_3] 4 finished recovery. incarnation = 1794883875
+[prime_3] 11/17/26 02:51:28.972701 pr_process_reset_commit: finished reset!! view = 2
+[prime_3] 11/17/26 02:51:28.972781 called pr_resume_normal_operations
+[spines_ext_3] 11/17/26 02:51:29.891545 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:51:30.852233 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:30.852263   sig client failed 46
+[prime_3] 11/17/26 02:51:30.852268 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:30.852272 validate signed message failed.
+[prime_3] 11/17/26 02:51:30.852276 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:30.852283 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:30.852289 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:30.973987 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:30.974021   sig client failed 46
+[prime_3] 11/17/26 02:51:30.974058 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:30.974064 validate signed message failed.
+[prime_3] 11/17/26 02:51:30.974068 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:30.974073 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:30.974077 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:32.856015 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:32.856132   sig client failed 46
+[prime_3] 11/17/26 02:51:32.856156 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:32.856172 validate signed message failed.
+[prime_3] 11/17/26 02:51:32.856186 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:32.856195 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:32.856205 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:32.974567 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:32.974625   sig client failed 46
+[prime_3] 11/17/26 02:51:32.974631 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:32.974636 validate signed message failed.
+[prime_3] 11/17/26 02:51:32.974641 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:32.974645 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:32.974651 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:32.975892 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:32.975946   sig client failed 46
+[prime_3] 11/17/26 02:51:32.975958 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:32.975963 validate signed message failed.
+[prime_3] 11/17/26 02:51:32.975967 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:32.975972 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:32.975978 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:34.975531 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:34.975588   sig client failed 46
+[prime_3] 11/17/26 02:51:34.975598 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:34.975604 validate signed message failed.
+[prime_3] 11/17/26 02:51:34.975619 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:34.975625 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:34.975629 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:34.978098 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:34.978155   sig client failed 46
+[prime_3] 11/17/26 02:51:34.978166 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:34.978171 validate signed message failed.
+[prime_3] 11/17/26 02:51:34.978175 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:34.978179 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:34.978183 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:35.856360 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:35.856420   sig client failed 46
+[prime_3] 11/17/26 02:51:35.856432 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:35.856437 validate signed message failed.
+[prime_3] 11/17/26 02:51:35.856441 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:35.856446 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:35.856450 validate failed for type po_request from 1
+[prime_3] 		mine = [1794883875, 1794883875, 1794883874, 1794883875, ]
+[prime_3] 11/17/26 02:51:36.875168 process_commit: mismatch preinstall vector from 1. snap=0:
+[prime_3] 		comm = [1794883875, 1794883875, 1794883874, 1794878499, ]
+[prime_3] 11/17/26 02:51:36.976116 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:36.976189   sig client failed 46
+[prime_3] 11/17/26 02:51:36.976202 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:36.976211 validate signed message failed.
+[prime_3] 11/17/26 02:51:36.976222 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:36.976227 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:36.976234 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:36.977031 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:36.977106   sig client failed 46
+[prime_3] 11/17/26 02:51:36.977121 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:36.977126 validate signed message failed.
+[prime_3] 11/17/26 02:51:36.977131 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:36.977226 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:36.977241 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:36.979797 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:36.979837   sig client failed 46
+[prime_3] 11/17/26 02:51:36.979846 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:36.979851 validate signed message failed.
+[prime_3] 11/17/26 02:51:36.979857 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:36.979863 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:36.979868 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:38.976726 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:38.976775   sig client failed 46
+[prime_3] 11/17/26 02:51:38.976786 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:38.976791 validate signed message failed.
+[prime_3] 11/17/26 02:51:38.976796 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:38.976800 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:38.976825 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:38.980652 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:38.980695   sig client failed 46
+[prime_3] 11/17/26 02:51:38.980703 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:38.980706 validate signed message failed.
+[prime_3] 11/17/26 02:51:38.980709 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:38.980711 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:38.980714 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:38.980842 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:38.980869   sig client failed 46
+[prime_3] 11/17/26 02:51:38.980877 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:38.980880 validate signed message failed.
+[prime_3] 11/17/26 02:51:38.980882 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:38.980885 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:38.980887 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:38.177958 process_rtt_pong: bad dest of pong 141
+[prime_3] 11/17/26 02:51:39.174048 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:39.174082   sig client failed 46
+[prime_3] 11/17/26 02:51:39.174092 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:39.174097 validate signed message failed.
+[prime_3] 11/17/26 02:51:39.174101 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:39.174105 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:39.174109 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:39.177131 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:39.177217   sig client failed 46
+[prime_3] 11/17/26 02:51:39.177231 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:39.177235 validate signed message failed.
+[prime_3] 11/17/26 02:51:39.177239 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:39.177243 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:39.177247 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:39.177479 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:39.177496   sig client failed 46
+[prime_3] 11/17/26 02:51:39.177501 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:39.177505 validate signed message failed.
+[prime_3] 11/17/26 02:51:39.177509 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:39.177544 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:39.177554 validate failed for type po_request from 1
+[spines_ext_3] 11/17/26 02:51:39.619239 apply_link_status_change: [5,4] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.618972 apply_link_status_change: [1,3] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.619012 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.619499 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.619655 send_it_data_msg: it_link_send returned an error for seq 50
+[spines_int_3] 11/17/26 02:51:39.631540 generate_link_status_change for [3,1], status = 0
+[spines_int_3] 11/17/26 02:51:39.631610 apply_link_status_change: [3,1] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.631751 generate_link_status_change for [3,1], status = 2
+[spines_int_3] 11/17/26 02:51:39.631803 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.634543 apply_link_status_change: [4,1] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.674510 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:51:39.674748 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:51:39.674872 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:51:39.674911 computing [3,4] for k = 1
+[spines_int_3] 11/17/26 02:51:39.679990 apply_link_status_change: [2,1] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.680027 apply_link_status_change: [2,3] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.679823 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.680084 apply_link_status_change: [2,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.680245 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.680262 send_it_data_msg: it_link_send returned an error for seq 51
+[spines_int_3] 11/17/26 02:51:39.680049 apply_link_status_change: [2,4] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.680231 computing [3,4] for k = 1
+[spines_int_3] 11/17/26 02:51:39.680316 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:51:39.680380 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:51:39.681357 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:51:39.682040 generate_link_status_change for [3,2], status = 0
+[spines_int_3] 11/17/26 02:51:39.682102 apply_link_status_change: [3,2] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.682136 generate_link_status_change for [3,2], status = 2
+[spines_int_3] 11/17/26 02:51:39.682145 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.685155 generate_link_status_change for [3,2], status = 0
+[spines_ext_3] 11/17/26 02:51:39.685213 apply_link_status_change: [3,2] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.685465 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.685483 send_it_data_msg: it_link_send returned an error for seq 52
+[spines_ext_3] 11/17/26 02:51:39.685503 generate_link_status_change for [3,2], status = 2
+[spines_ext_3] 11/17/26 02:51:39.685527 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.687899 apply_link_status_change: [4,2] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.688336 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.688354 send_it_data_msg: it_link_send returned an error for seq 53
+[spines_ext_3] 11/17/26 02:51:39.704272 generate_link_status_change for [3,5], status = 0
+[spines_ext_3] 11/17/26 02:51:39.704325 apply_link_status_change: [3,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.704387 generate_link_status_change for [3,4], status = 0
+[spines_ext_3] 11/17/26 02:51:39.704398 apply_link_status_change: [3,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.704412 generate_link_status_change for [3,5], status = 2
+[spines_ext_3] 11/17/26 02:51:39.704417 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.704500 generate_link_status_change for [3,4], status = 2
+[spines_ext_3] 11/17/26 02:51:39.704513 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.744927 generate_link_status_change for [3,1], status = 0
+[spines_ext_3] 11/17/26 02:51:39.745025 apply_link_status_change: [3,1] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.745873 apply_link_status_change: [1,2] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.745996 apply_link_status_change: [1,3] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.746018 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.746029 apply_link_status_change: [1,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:51:39.746216 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.746235 send_it_data_msg: it_link_send returned an error for seq 54
+[spines_ext_3] 11/17/26 02:51:39.746309 generate_link_status_change for [3,1], status = 2
+[spines_ext_3] 11/17/26 02:51:39.746327 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.769116 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.769165 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.769179 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.769197 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.769238 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.769249 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.769258 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.769979 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.770034 send_it_data_msg: it_link_send returned an error for seq 55
+[spines_int_3] 11/17/26 02:51:39.770934 generate_link_status_change for [3,4], status = 0
+[spines_int_3] 11/17/26 02:51:39.771000 apply_link_status_change: [3,4] --> cost = -1
+[spines_int_3] 11/17/26 02:51:39.771036 generate_link_status_change for [3,4], status = 2
+[spines_int_3] 11/17/26 02:51:39.771042 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.784788 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.784866 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.784892 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.830131 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.830188 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:51:39.830201 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.830670 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.830720 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.830733 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.830742 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.830999 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.831025 send_it_data_msg: it_link_send returned an error for seq 56
+[spines_ext_3] 11/17/26 02:51:39.835844 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.835880 send_it_data_msg: it_link_send returned an error for seq 57
+[spines_ext_3] 11/17/26 02:51:39.838181 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.838220 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.838231 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.838241 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.838899 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.838927 send_it_data_msg: it_link_send returned an error for seq 58
+[spines_ext_3] 11/17/26 02:51:39.895797 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.895889 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.895916 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.895926 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:51:39.896653 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:39.896737 send_it_data_msg: it_link_send returned an error for seq 59
+[spines_int_3] 11/17/26 02:51:39.933983 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:51:39.934358 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:51:39.934549 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:51:39.934594 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:51:40.091464 computing [3,5] for k = 1
+[spines_int_3] 11/17/26 02:51:40.179894 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.181216 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:51:40.181305 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:51:40.181404 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:51:40.181449 computing [3,4] for k = 1
+[spines_int_3] 11/17/26 02:51:40.185592 generate_link_status_change for [3,1], status = 1
+[spines_int_3] 11/17/26 02:51:40.185629 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.187379 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.239215 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.243636 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.243791 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.243810 send_it_data_msg: it_link_send returned an error for seq 60
+[spines_int_3] 11/17/26 02:51:40.248271 generate_link_status_change for [3,2], status = 1
+[spines_int_3] 11/17/26 02:51:40.248357 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.248897 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.249025 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.249039 send_it_data_msg: it_link_send returned an error for seq 61
+[spines_ext_3] 11/17/26 02:51:40.250527 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.250694 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.250749 send_it_data_msg: it_link_send returned an error for seq 62
+[spines_ext_3] 11/17/26 02:51:40.256106 generate_link_status_change for [3,2], status = 1
+[spines_ext_3] 11/17/26 02:51:40.256162 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.256658 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.256683 send_it_data_msg: it_link_send returned an error for seq 63
+[spines_ext_3] 11/17/26 02:51:40.288682 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.288848 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.288862 send_it_data_msg: it_link_send returned an error for seq 64
+[spines_ext_3] 11/17/26 02:51:40.295082 generate_link_status_change for [3,1], status = 1
+[spines_ext_3] 11/17/26 02:51:40.295138 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.330208 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.330278 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.337508 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.389473 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_3] 11/17/26 02:51:40.389517 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.394007 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.394066 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.394076 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.394210 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.394226 send_it_data_msg: it_link_send returned an error for seq 65
+[spines_ext_3] 11/17/26 02:51:40.399038 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.399346 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.399369 send_it_data_msg: it_link_send returned an error for seq 66
+[spines_ext_3] 11/17/26 02:51:40.400707 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.400990 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.401381 send_it_data_msg: it_link_send returned an error for seq 67
+[spines_ext_3] 11/17/26 02:51:40.407059 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.407096 send_it_data_msg: it_link_send returned an error for seq 68
+[spines_ext_3] 11/17/26 02:51:40.438761 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.438908 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.438934 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:40.439095 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:40.439111 send_it_data_msg: it_link_send returned an error for seq 69
+[spines_int_3] 11/17/26 02:51:40.599674 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:51:40.599967 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:51:40.600091 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:51:40.600124 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:51:41.080673 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:51:41.174976 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:41.175025   sig client failed 46
+[prime_3] 11/17/26 02:51:41.175033 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:41.175039 validate signed message failed.
+[prime_3] 11/17/26 02:51:41.175045 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:41.175051 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:41.175056 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:41.176097 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:41.176122   sig client failed 46
+[prime_3] 11/17/26 02:51:41.176126 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:41.176129 validate signed message failed.
+[prime_3] 11/17/26 02:51:41.176133 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:41.176136 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:41.176139 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:41.178813 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:41.178881   sig client failed 46
+[prime_3] 11/17/26 02:51:41.178894 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:41.178900 validate signed message failed.
+[prime_3] 11/17/26 02:51:41.178906 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:41.178912 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:41.178923 validate failed for type po_request from 1
+[spines_int_3] 11/17/26 02:51:41.525242 apply_link_status_change: [4,3] --> cost = 100
+[spines_int_3] 11/17/26 02:51:41.528083 generate_link_status_change for [3,4], status = 1
+[spines_int_3] 11/17/26 02:51:41.528138 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:41.556628 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:41.556810 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:41.556831 send_it_data_msg: it_link_send returned an error for seq 70
+[spines_int_3] 11/17/26 02:51:41.606720 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:51:41.606907 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:51:41.607080 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:51:41.607144 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:51:41.653661 generate_link_status_change for [3,5], status = 1
+[spines_ext_3] 11/17/26 02:51:41.653753 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:41.654087 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:41.654108 send_it_data_msg: it_link_send returned an error for seq 71
+[spines_ext_3] 11/17/26 02:51:42.089252 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:51:43.175507 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:43.175583   sig client failed 46
+[prime_3] 11/17/26 02:51:43.175635 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:43.175643 validate signed message failed.
+[prime_3] 11/17/26 02:51:43.175649 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:43.175656 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:43.175661 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:43.176521 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:43.176556   sig client failed 46
+[prime_3] 11/17/26 02:51:43.176568 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:43.176573 validate signed message failed.
+[prime_3] 11/17/26 02:51:43.176577 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:43.176581 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:43.176585 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:43.178073 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:43.178115   sig client failed 46
+[prime_3] 11/17/26 02:51:43.178126 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:43.178133 validate signed message failed.
+[prime_3] 11/17/26 02:51:43.178137 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:43.178142 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:43.178146 validate failed for type po_request from 1
+[spines_ext_3] 11/17/26 02:51:43.570635 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:43.570907 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:43.571128 send_it_data_msg: it_link_send returned an error for seq 72
+[spines_ext_3] 11/17/26 02:51:43.656557 generate_link_status_change for [3,4], status = 1
+[spines_ext_3] 11/17/26 02:51:43.656669 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:43.657073 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:43.657097 send_it_data_msg: it_link_send returned an error for seq 73
+[spines_ext_3] 11/17/26 02:51:43.660592 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:43.660811 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:43.660839 send_it_data_msg: it_link_send returned an error for seq 74
+[spines_ext_3] 11/17/26 02:51:43.720788 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:51:43.720972 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:51:43.720989 send_it_data_msg: it_link_send returned an error for seq 75
+[spines_ext_3] 11/17/26 02:51:44.081431 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:51:45.177150 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:45.177274   sig client failed 46
+[prime_3] 11/17/26 02:51:45.177297 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:45.177321 validate signed message failed.
+[prime_3] 11/17/26 02:51:45.177329 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:45.177340 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:45.177350 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:45.180371 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:45.180417   sig client failed 46
+[prime_3] 11/17/26 02:51:45.180431 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:45.180444 validate signed message failed.
+[prime_3] 11/17/26 02:51:45.180452 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:45.180459 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:45.180561 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:45.183116 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:45.183190   sig client failed 46
+[prime_3] 11/17/26 02:51:45.183245 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:45.183255 validate signed message failed.
+[prime_3] 11/17/26 02:51:45.183269 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:45.183952 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:45.183976 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:47.178874 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:47.178934   sig client failed 46
+[prime_3] 11/17/26 02:51:47.178953 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:47.178962 validate signed message failed.
+[prime_3] 11/17/26 02:51:47.178969 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:47.178978 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:47.178987 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:47.180674 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:47.180780   sig client failed 46
+[prime_3] 11/17/26 02:51:47.180808 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:47.180825 validate signed message failed.
+[prime_3] 11/17/26 02:51:47.180834 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:47.180843 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:47.180850 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:47.187454 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:47.187510   sig client failed 46
+[prime_3] 11/17/26 02:51:47.187521 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:47.187525 validate signed message failed.
+[prime_3] 11/17/26 02:51:47.187529 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:47.187532 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:47.187536 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:49.179317 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:49.179435   sig client failed 46
+[prime_3] 11/17/26 02:51:49.179451 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:49.179457 validate signed message failed.
+[prime_3] 11/17/26 02:51:49.179463 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:49.179469 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:49.179475 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:49.180656 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:49.180752   sig client failed 46
+[prime_3] 11/17/26 02:51:49.180763 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:49.180768 validate signed message failed.
+[prime_3] 11/17/26 02:51:49.180772 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:49.180825 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:49.180835 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:49.184123 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:49.184155   sig client failed 46
+[prime_3] 11/17/26 02:51:49.184162 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:49.184169 validate signed message failed.
+[prime_3] 11/17/26 02:51:49.184174 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:49.184181 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:49.184190 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:51.180001 process_rtt_pong: pong (9699377) for ping that expired from 1.
+[prime_3] 11/17/26 02:51:51.181897 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:51.181939   sig client failed 46
+[prime_3] 11/17/26 02:51:51.181952 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:51.182029 validate signed message failed.
+[prime_3] 11/17/26 02:51:51.182042 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:51.182047 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:51.182053 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:51.182904 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:51.182963   sig client failed 46
+[prime_3] 11/17/26 02:51:51.182974 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:51.182980 validate signed message failed.
+[prime_3] 11/17/26 02:51:51.182985 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:51.182990 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:51.182995 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:51.184618 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:51.184682   sig client failed 46
+[prime_3] 11/17/26 02:51:51.184694 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:51.184700 validate signed message failed.
+[prime_3] 11/17/26 02:51:51.184708 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:51.184716 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:51.184721 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:52.180489 process_rtt_pong: bad dest of pong 29443
+[prime_3] 11/17/26 02:51:53.182288 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:53.182325   sig client failed 46
+[prime_3] 11/17/26 02:51:53.182331 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:53.182337 validate signed message failed.
+[prime_3] 11/17/26 02:51:53.182343 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:53.182348 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:53.182353 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:53.183363 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:53.183419   sig client failed 46
+[prime_3] 11/17/26 02:51:53.183430 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:53.183435 validate signed message failed.
+[prime_3] 11/17/26 02:51:53.183445 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:53.183453 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:53.183458 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:53.185117 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:53.185168   sig client failed 46
+[prime_3] 11/17/26 02:51:53.185183 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:53.185191 validate signed message failed.
+[prime_3] 11/17/26 02:51:53.185196 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:53.185200 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:53.185210 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:55.183349 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:55.183409   sig client failed 46
+[prime_3] 11/17/26 02:51:55.183420 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:55.183425 validate signed message failed.
+[prime_3] 11/17/26 02:51:55.183429 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:55.183433 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:55.183438 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:55.187712 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:55.187774   sig client failed 46
+[prime_3] 11/17/26 02:51:55.187785 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:55.187789 validate signed message failed.
+[prime_3] 11/17/26 02:51:55.187793 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:55.187797 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:55.187801 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:55.188177 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:55.188199   sig client failed 46
+[prime_3] 11/17/26 02:51:55.188205 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:55.188210 validate signed message failed.
+[prime_3] 11/17/26 02:51:55.188214 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:55.188222 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:55.188228 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:57.183883 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:57.183934   sig client failed 46
+[prime_3] 11/17/26 02:51:57.183996 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:57.184004 validate signed message failed.
+[prime_3] 11/17/26 02:51:57.184007 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:57.184010 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:57.184014 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:57.186349 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:57.186415   sig client failed 46
+[prime_3] 11/17/26 02:51:57.186426 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:57.186431 validate signed message failed.
+[prime_3] 11/17/26 02:51:57.186435 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:57.186438 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:57.186442 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:57.186804 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:57.186847   sig client failed 46
+[prime_3] 11/17/26 02:51:57.186857 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:57.186861 validate signed message failed.
+[prime_3] 11/17/26 02:51:57.186866 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:57.186872 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:57.186878 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:57.681705 process_rtt_pong: pong (2818110) for ping that expired from 1.
+[prime_3] 11/17/26 02:51:59.185229 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:59.185307   sig client failed 46
+[prime_3] 11/17/26 02:51:59.185321 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:59.185327 validate signed message failed.
+[prime_3] 11/17/26 02:51:59.185331 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:59.185337 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:59.185343 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:59.186581 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:51:59.186655   sig client failed 46
+[prime_3] 11/17/26 02:51:59.186669 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:59.186675 validate signed message failed.
+[prime_3] 11/17/26 02:51:59.186681 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:59.186686 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:59.186692 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:51:59.188332 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:51:59.188401   sig client failed 46
+[prime_3] 11/17/26 02:51:59.188412 validate failure: invalid signature
+[prime_3] 11/17/26 02:51:59.188415 validate signed message failed.
+[prime_3] 11/17/26 02:51:59.188418 event 0 of po-request invalid
+[prime_3] 11/17/26 02:51:59.188422 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:51:59.188425 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:01.185711 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:01.185811   sig client failed 46
+[prime_3] 11/17/26 02:52:01.185830 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:01.185838 validate signed message failed.
+[prime_3] 11/17/26 02:52:01.185855 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:01.185864 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:01.185872 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:01.187712 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:01.187781   sig client failed 46
+[prime_3] 11/17/26 02:52:01.187796 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:01.187803 validate signed message failed.
+[prime_3] 11/17/26 02:52:01.187812 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:01.187819 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:01.187825 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:01.191612 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:01.191647   sig client failed 46
+[prime_3] 11/17/26 02:52:01.191655 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:01.191661 validate signed message failed.
+[prime_3] 11/17/26 02:52:01.191667 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:01.191677 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:01.191687 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:02.194743 process_rtt_measure: bad dest of pong 352321539
+[prime_3] 11/17/26 02:52:03.186662 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:03.186740   sig client failed 46
+[prime_3] 11/17/26 02:52:03.186749 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:03.186752 validate signed message failed.
+[prime_3] 11/17/26 02:52:03.186756 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:03.186761 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:03.186765 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:03.187579 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:03.187621   sig client failed 46
+[prime_3] 11/17/26 02:52:03.187630 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:03.187632 validate signed message failed.
+[prime_3] 11/17/26 02:52:03.187635 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:03.187638 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:03.187640 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:03.189184 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:03.189237   sig client failed 46
+[prime_3] 11/17/26 02:52:03.189248 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:03.189252 validate signed message failed.
+[prime_3] 11/17/26 02:52:03.189257 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:03.189261 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:03.189266 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:05.187203 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:05.187279   sig client failed 46
+[prime_3] 11/17/26 02:52:05.187290 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:05.187295 validate signed message failed.
+[prime_3] 11/17/26 02:52:05.187299 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:05.187303 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:05.187310 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:05.190604 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:05.190662   sig client failed 46
+[prime_3] 11/17/26 02:52:05.190673 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:05.190680 validate signed message failed.
+[prime_3] 11/17/26 02:52:05.190686 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:05.190690 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:05.190694 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:05.190902 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:05.190937   sig client failed 46
+[prime_3] 11/17/26 02:52:05.190948 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:05.190953 validate signed message failed.
+[prime_3] 11/17/26 02:52:05.190957 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:05.190965 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:05.190969 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:07.187831 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:07.187863   sig client failed 46
+[prime_3] 11/17/26 02:52:07.187870 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:07.187876 validate signed message failed.
+[prime_3] 11/17/26 02:52:07.187880 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:07.187884 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:07.187889 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:07.188645 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:07.188700   sig client failed 46
+[prime_3] 11/17/26 02:52:07.188723 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:07.188729 validate signed message failed.
+[prime_3] 11/17/26 02:52:07.188733 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:07.188738 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:07.188748 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:07.191809 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:07.191865   sig client failed 46
+[prime_3] 11/17/26 02:52:07.191876 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:07.191881 validate signed message failed.
+[prime_3] 11/17/26 02:52:07.191886 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:07.191891 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:07.191896 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:07.324881 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:07.324986   sig client failed 46
+[prime_3] 11/17/26 02:52:07.324999 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:07.325004 validate signed message failed.
+[prime_3] 11/17/26 02:52:07.325008 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:07.325012 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:07.325016 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:07.326994 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:07.327043   sig client failed 46
+[prime_3] 11/17/26 02:52:07.327051 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:07.327054 validate signed message failed.
+[prime_3] 11/17/26 02:52:07.327056 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:07.327059 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:07.327061 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:07.327377 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:07.327395   sig client failed 46
+[prime_3] 11/17/26 02:52:07.327401 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:07.327435 validate signed message failed.
+[prime_3] 11/17/26 02:52:07.327445 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:07.327449 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:07.327453 validate failed for type po_request from 1
+[spines_ext_3] 11/17/26 02:52:07.775805 apply_link_status_change: [4,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.776557 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:07.776586 send_it_data_msg: it_link_send returned an error for seq 76
+[spines_int_3] 11/17/26 02:52:07.794271 apply_link_status_change: [1,3] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.794375 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.794421 apply_link_status_change: [5,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.794620 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:07.794638 send_it_data_msg: it_link_send returned an error for seq 77
+[spines_int_3] 11/17/26 02:52:07.803498 generate_link_status_change for [3,1], status = 0
+[spines_int_3] 11/17/26 02:52:07.803539 apply_link_status_change: [3,1] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.803705 generate_link_status_change for [3,1], status = 2
+[spines_int_3] 11/17/26 02:52:07.803725 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.803751 apply_link_status_change: [4,1] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.820324 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:07.820485 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:07.820548 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:07.820593 computing [3,4] for k = 1
+[prime_3] 11/17/26 02:52:07.822845 process_rtt_pong: pong (39254) for ping that expired from 1.
+[spines_int_3] 11/17/26 02:52:07.848453 generate_link_status_change for [3,2], status = 0
+[spines_int_3] 11/17/26 02:52:07.848496 apply_link_status_change: [3,2] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.848690 apply_link_status_change: [2,1] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.848708 apply_link_status_change: [2,3] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.849187 apply_link_status_change: [2,5] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.848715 apply_link_status_change: [2,4] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.848856 generate_link_status_change for [3,2], status = 2
+[spines_int_3] 11/17/26 02:52:07.848869 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.851549 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:07.851614 send_it_data_msg: it_link_send returned an error for seq 78
+[spines_ext_3] 11/17/26 02:52:07.853275 generate_link_status_change for [3,2], status = 0
+[spines_ext_3] 11/17/26 02:52:07.853350 apply_link_status_change: [3,2] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.853709 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:07.853735 send_it_data_msg: it_link_send returned an error for seq 79
+[spines_ext_3] 11/17/26 02:52:07.853757 generate_link_status_change for [3,2], status = 2
+[spines_ext_3] 11/17/26 02:52:07.853764 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.872583 generate_link_status_change for [3,5], status = 0
+[spines_ext_3] 11/17/26 02:52:07.872672 apply_link_status_change: [3,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.872769 generate_link_status_change for [3,4], status = 0
+[spines_ext_3] 11/17/26 02:52:07.872791 apply_link_status_change: [3,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.872861 generate_link_status_change for [3,5], status = 2
+[spines_ext_3] 11/17/26 02:52:07.872876 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.873038 generate_link_status_change for [3,4], status = 2
+[spines_ext_3] 11/17/26 02:52:07.873062 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.915400 generate_link_status_change for [3,1], status = 0
+[spines_ext_3] 11/17/26 02:52:07.915483 apply_link_status_change: [3,1] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.915990 apply_link_status_change: [1,2] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.916031 apply_link_status_change: [1,3] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.916042 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.916048 apply_link_status_change: [1,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:07.916319 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:07.916344 send_it_data_msg: it_link_send returned an error for seq 80
+[spines_ext_3] 11/17/26 02:52:07.916378 generate_link_status_change for [3,1], status = 2
+[spines_ext_3] 11/17/26 02:52:07.916420 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.925994 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.926081 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.926099 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.926406 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:07.926426 send_it_data_msg: it_link_send returned an error for seq 81
+[spines_int_3] 11/17/26 02:52:07.940234 generate_link_status_change for [3,4], status = 0
+[spines_int_3] 11/17/26 02:52:07.940312 apply_link_status_change: [3,4] --> cost = -1
+[spines_int_3] 11/17/26 02:52:07.940344 generate_link_status_change for [3,4], status = 2
+[spines_int_3] 11/17/26 02:52:07.940349 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.944510 apply_link_status_change: [5,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.944575 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.944605 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.944613 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.944548 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.944558 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.944565 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:07.945478 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:07.945691 send_it_data_msg: it_link_send returned an error for seq 82
+[spines_int_3] 11/17/26 02:52:07.953894 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.953962 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.953978 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.998863 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.998971 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:07.998988 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.000191 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.000385 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.000508 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.000533 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.001990 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.002051 send_it_data_msg: it_link_send returned an error for seq 83
+[spines_ext_3] 11/17/26 02:52:08.004021 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.004050 send_it_data_msg: it_link_send returned an error for seq 84
+[spines_ext_3] 11/17/26 02:52:08.066123 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.066210 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.066227 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.066237 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.066397 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.066415 send_it_data_msg: it_link_send returned an error for seq 85
+[spines_ext_3] 11/17/26 02:52:08.076036 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:08.077302 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.077373 send_it_data_msg: it_link_send returned an error for seq 86
+[spines_int_3] 11/17/26 02:52:08.217384 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:08.217512 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:08.217610 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:08.217704 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:52:08.234697 computing [3,5] for k = 1
+[spines_int_3] 11/17/26 02:52:08.318559 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.320320 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:08.320439 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:08.320518 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:08.320546 computing [3,4] for k = 1
+[spines_int_3] 11/17/26 02:52:08.324000 generate_link_status_change for [3,1], status = 1
+[spines_int_3] 11/17/26 02:52:08.324043 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.324246 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:08.324338 computing [3,4] for k = 1
+[spines_int_3] 11/17/26 02:52:08.324411 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:08.325661 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.329034 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:08.329167 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:08.329246 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:08.329266 computing [3,4] for k = 1
+[prime_3] 11/17/26 02:52:08.331454 process_rtt_measure: bad dest of pong 89
+[spines_int_3] 11/17/26 02:52:08.378134 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.382158 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.382565 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.382596 send_it_data_msg: it_link_send returned an error for seq 87
+[spines_int_3] 11/17/26 02:52:08.386902 generate_link_status_change for [3,2], status = 1
+[spines_int_3] 11/17/26 02:52:08.386962 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.387955 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.388286 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.388550 send_it_data_msg: it_link_send returned an error for seq 88
+[spines_ext_3] 11/17/26 02:52:08.389313 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.389553 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.389575 send_it_data_msg: it_link_send returned an error for seq 89
+[spines_ext_3] 11/17/26 02:52:08.394690 generate_link_status_change for [3,2], status = 1
+[spines_ext_3] 11/17/26 02:52:08.394723 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.395039 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.395066 send_it_data_msg: it_link_send returned an error for seq 90
+[spines_ext_3] 11/17/26 02:52:08.427274 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.427455 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.427476 send_it_data_msg: it_link_send returned an error for seq 91
+[spines_ext_3] 11/17/26 02:52:08.433437 generate_link_status_change for [3,1], status = 1
+[spines_ext_3] 11/17/26 02:52:08.433478 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.468564 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.468646 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.475818 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.528035 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:08.528109 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.532255 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.532346 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.532361 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.532510 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.532533 send_it_data_msg: it_link_send returned an error for seq 92
+[spines_ext_3] 11/17/26 02:52:08.538091 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.538321 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.538563 send_it_data_msg: it_link_send returned an error for seq 93
+[spines_ext_3] 11/17/26 02:52:08.539448 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.539636 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.539687 send_it_data_msg: it_link_send returned an error for seq 94
+[spines_ext_3] 11/17/26 02:52:08.545343 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.545374 send_it_data_msg: it_link_send returned an error for seq 95
+[spines_ext_3] 11/17/26 02:52:08.577409 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.577461 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.577475 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:08.577626 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:08.577646 send_it_data_msg: it_link_send returned an error for seq 96
+[spines_int_3] 11/17/26 02:52:08.802870 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:08.803021 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:08.803206 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:08.803286 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:52:09.242865 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:52:09.325785 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:09.325828   sig client failed 46
+[prime_3] 11/17/26 02:52:09.325838 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:09.325845 validate signed message failed.
+[prime_3] 11/17/26 02:52:09.325855 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:09.325862 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:09.325868 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:09.328662 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:09.328704   sig client failed 46
+[prime_3] 11/17/26 02:52:09.328716 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:09.328726 validate signed message failed.
+[prime_3] 11/17/26 02:52:09.328732 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:09.328738 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:09.328749 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:09.332695 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:09.332733   sig client failed 46
+[prime_3] 11/17/26 02:52:09.332741 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:09.332747 validate signed message failed.
+[prime_3] 11/17/26 02:52:09.332758 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:09.332766 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:09.332772 validate failed for type po_request from 1
+[spines_int_3] 11/17/26 02:52:09.664090 apply_link_status_change: [4,3] --> cost = 100
+[spines_int_3] 11/17/26 02:52:09.666579 generate_link_status_change for [3,4], status = 1
+[spines_int_3] 11/17/26 02:52:09.666683 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:09.695678 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:09.696205 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:09.696383 send_it_data_msg: it_link_send returned an error for seq 97
+[spines_ext_3] 11/17/26 02:52:09.792143 generate_link_status_change for [3,5], status = 1
+[spines_ext_3] 11/17/26 02:52:09.792318 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:09.792860 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:09.792908 send_it_data_msg: it_link_send returned an error for seq 98
+[spines_int_3] 11/17/26 02:52:09.811183 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:09.811452 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:09.811680 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:09.811740 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:52:10.249417 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:52:11.326361 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:11.326397   sig client failed 46
+[prime_3] 11/17/26 02:52:11.326404 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:11.326412 validate signed message failed.
+[prime_3] 11/17/26 02:52:11.326420 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:11.326426 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:11.326431 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:11.327460 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:11.327492   sig client failed 46
+[prime_3] 11/17/26 02:52:11.327499 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:11.327504 validate signed message failed.
+[prime_3] 11/17/26 02:52:11.327514 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:11.327521 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:11.327526 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:11.329190 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:11.329247   sig client failed 46
+[prime_3] 11/17/26 02:52:11.329260 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:11.329265 validate signed message failed.
+[prime_3] 11/17/26 02:52:11.329270 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:11.329276 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:11.329280 validate failed for type po_request from 1
+[spines_ext_3] 11/17/26 02:52:11.709505 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:11.709628 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:11.709647 send_it_data_msg: it_link_send returned an error for seq 99
+[spines_ext_3] 11/17/26 02:52:11.794762 generate_link_status_change for [3,4], status = 1
+[spines_ext_3] 11/17/26 02:52:11.794864 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:11.795264 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:11.795292 send_it_data_msg: it_link_send returned an error for seq 100
+[spines_ext_3] 11/17/26 02:52:11.799374 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:11.799561 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:11.799577 send_it_data_msg: it_link_send returned an error for seq 101
+[spines_ext_3] 11/17/26 02:52:11.859590 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:11.859820 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:11.859844 send_it_data_msg: it_link_send returned an error for seq 102
+[spines_ext_3] 11/17/26 02:52:12.244403 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:52:13.327235 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:13.327273   sig client failed 46
+[prime_3] 11/17/26 02:52:13.327280 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:13.327285 validate signed message failed.
+[prime_3] 11/17/26 02:52:13.327289 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:13.327293 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:13.327298 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:13.328781 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:13.328818   sig client failed 46
+[prime_3] 11/17/26 02:52:13.328823 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:13.328827 validate signed message failed.
+[prime_3] 11/17/26 02:52:13.328832 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:13.328837 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:13.328841 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:13.331274 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:13.331302   sig client failed 46
+[prime_3] 11/17/26 02:52:13.331310 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:13.331315 validate signed message failed.
+[prime_3] 11/17/26 02:52:13.331320 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:13.331325 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:13.331329 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:15.327670 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:15.327842   sig client failed 46
+[prime_3] 11/17/26 02:52:15.327860 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:15.327867 validate signed message failed.
+[prime_3] 11/17/26 02:52:15.327875 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:15.327882 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:15.327895 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:15.331596 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:15.331627   sig client failed 46
+[prime_3] 11/17/26 02:52:15.331636 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:15.331642 validate signed message failed.
+[prime_3] 11/17/26 02:52:15.331647 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:15.331653 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:15.331663 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:15.332013 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:15.332028   sig client failed 46
+[prime_3] 11/17/26 02:52:15.332066 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:15.332072 validate signed message failed.
+[prime_3] 11/17/26 02:52:15.332077 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:15.332082 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:15.332087 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:17.328395 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:17.328453   sig client failed 46
+[prime_3] 11/17/26 02:52:17.328464 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:17.328468 validate signed message failed.
+[prime_3] 11/17/26 02:52:17.328472 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:17.328477 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:17.328481 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:17.329582 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:17.329632   sig client failed 46
+[prime_3] 11/17/26 02:52:17.329642 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:17.329647 validate signed message failed.
+[prime_3] 11/17/26 02:52:17.329651 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:17.329655 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:17.329659 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:17.331375 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:17.331437   sig client failed 46
+[prime_3] 11/17/26 02:52:17.331448 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:17.331531 validate signed message failed.
+[prime_3] 11/17/26 02:52:17.331571 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:17.331581 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:17.331586 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:19.332843 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:19.332929   sig client failed 46
+[prime_3] 11/17/26 02:52:19.332942 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:19.332947 validate signed message failed.
+[prime_3] 11/17/26 02:52:19.332952 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:19.332960 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:19.332966 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:19.333093 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:19.333108   sig client failed 46
+[prime_3] 11/17/26 02:52:19.333113 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:19.333117 validate signed message failed.
+[prime_3] 11/17/26 02:52:19.333121 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:19.333125 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:19.333129 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:19.333367 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:19.333415   sig client failed 46
+[prime_3] 11/17/26 02:52:19.333427 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:19.333460 validate signed message failed.
+[prime_3] 11/17/26 02:52:19.333470 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:19.333476 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:19.333484 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:20.326068 process_rtt_pong: pong (26) for ping that expired from 1.
+[prime_3] 11/17/26 02:52:20.826194 process_rtt_pong: pong (2080374896) for ping that expired from 1.
+[prime_3] 11/17/26 02:52:21.330250 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:21.330367   sig client failed 46
+[prime_3] 11/17/26 02:52:21.330391 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:21.330401 validate signed message failed.
+[prime_3] 11/17/26 02:52:21.330405 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:21.330408 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:21.330412 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:21.332088 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:21.332154   sig client failed 46
+[prime_3] 11/17/26 02:52:21.332171 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:21.332178 validate signed message failed.
+[prime_3] 11/17/26 02:52:21.332183 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:21.332189 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:21.332198 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:21.335262 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:21.335499   sig client failed 46
+[prime_3] 11/17/26 02:52:21.335514 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:21.335518 validate signed message failed.
+[prime_3] 11/17/26 02:52:21.335521 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:21.335525 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:21.335528 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:23.330796 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:23.330865   sig client failed 46
+[prime_3] 11/17/26 02:52:23.330889 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:23.330930 validate signed message failed.
+[prime_3] 11/17/26 02:52:23.331028 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:23.331042 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:23.331047 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:23.332478 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:23.332561   sig client failed 46
+[prime_3] 11/17/26 02:52:23.332570 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:23.332576 validate signed message failed.
+[prime_3] 11/17/26 02:52:23.332581 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:23.332587 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:23.332593 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:23.335648 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:23.335816   sig client failed 46
+[prime_3] 11/17/26 02:52:23.335835 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:23.335843 validate signed message failed.
+[prime_3] 11/17/26 02:52:23.335852 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:23.335857 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:23.335945 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:25.331475 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:25.331540   sig client failed 46
+[prime_3] 11/17/26 02:52:25.331553 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:25.331558 validate signed message failed.
+[prime_3] 11/17/26 02:52:25.331563 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:25.331568 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:25.331573 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:25.334113 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:25.334168   sig client failed 46
+[prime_3] 11/17/26 02:52:25.334177 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:25.334180 validate signed message failed.
+[prime_3] 11/17/26 02:52:25.334183 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:25.334186 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:25.334189 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:25.334373 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:25.334419   sig client failed 46
+[prime_3] 11/17/26 02:52:25.334430 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:25.334435 validate signed message failed.
+[prime_3] 11/17/26 02:52:25.334439 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:25.334444 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:25.334457 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:27.331973 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:27.332006   sig client failed 46
+[prime_3] 11/17/26 02:52:27.332012 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:27.332017 validate signed message failed.
+[prime_3] 11/17/26 02:52:27.332022 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:27.332027 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:27.332033 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:27.334059 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:27.334112   sig client failed 46
+[prime_3] 11/17/26 02:52:27.334124 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:27.334135 validate signed message failed.
+[prime_3] 11/17/26 02:52:27.334141 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:27.334146 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:27.334151 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:27.334389 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:27.334408   sig client failed 46
+[prime_3] 11/17/26 02:52:27.334414 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:27.334419 validate signed message failed.
+[prime_3] 11/17/26 02:52:27.334424 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:27.334428 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:27.334433 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:29.333068 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:29.333519   sig client failed 46
+[prime_3] 11/17/26 02:52:29.333584 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:29.333593 validate signed message failed.
+[prime_3] 11/17/26 02:52:29.333598 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:29.333604 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:29.333609 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:29.336899 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:29.336987   sig client failed 46
+[prime_3] 11/17/26 02:52:29.337000 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:29.337006 validate signed message failed.
+[prime_3] 11/17/26 02:52:29.337011 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:29.337017 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:29.337023 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:29.337299 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:29.337341   sig client failed 46
+[prime_3] 11/17/26 02:52:29.337363 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:29.337403 validate signed message failed.
+[prime_3] 11/17/26 02:52:29.337415 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:29.337421 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:29.337427 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:31.333392 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:31.333497   sig client failed 46
+[prime_3] 11/17/26 02:52:31.333511 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:31.333516 validate signed message failed.
+[prime_3] 11/17/26 02:52:31.333522 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:31.333527 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:31.333533 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:31.337522 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:31.337581   sig client failed 46
+[prime_3] 11/17/26 02:52:31.337593 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:31.337598 validate signed message failed.
+[prime_3] 11/17/26 02:52:31.337603 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:31.337614 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:31.337618 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:31.337881 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:31.337922   sig client failed 46
+[prime_3] 11/17/26 02:52:31.337932 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:31.337937 validate signed message failed.
+[prime_3] 11/17/26 02:52:31.337942 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:31.337947 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:31.337952 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:33.334328 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:33.334415   sig client failed 46
+[prime_3] 11/17/26 02:52:33.334428 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:33.334433 validate signed message failed.
+[prime_3] 11/17/26 02:52:33.334438 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:33.334443 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:33.334450 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:33.336086 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:33.336118   sig client failed 46
+[prime_3] 11/17/26 02:52:33.336124 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:33.336128 validate signed message failed.
+[prime_3] 11/17/26 02:52:33.336135 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:33.336143 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:33.336148 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:33.338394 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:33.338450   sig client failed 46
+[prime_3] 11/17/26 02:52:33.338463 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:33.338468 validate signed message failed.
+[prime_3] 11/17/26 02:52:33.338472 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:33.338477 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:33.338486 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:35.334953 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:35.335012   sig client failed 46
+[prime_3] 11/17/26 02:52:35.335024 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:35.335029 validate signed message failed.
+[prime_3] 11/17/26 02:52:35.335033 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:35.335038 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:35.335043 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:35.338728 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:35.338777   sig client failed 46
+[prime_3] 11/17/26 02:52:35.338786 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:35.338789 validate signed message failed.
+[prime_3] 11/17/26 02:52:35.338792 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:35.338795 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:35.338798 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:35.339014 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:35.339032   sig client failed 46
+[prime_3] 11/17/26 02:52:35.339038 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:35.339043 validate signed message failed.
+[prime_3] 11/17/26 02:52:35.339049 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:35.339054 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:35.339059 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:35.515498 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:35.515585   sig client failed 46
+[prime_3] 11/17/26 02:52:35.515600 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:35.515605 validate signed message failed.
+[prime_3] 11/17/26 02:52:35.515609 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:35.515614 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:35.515618 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:35.515873 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:35.515890   sig client failed 46
+[prime_3] 11/17/26 02:52:35.515898 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:35.515905 validate signed message failed.
+[prime_3] 11/17/26 02:52:35.515921 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:35.515929 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:35.515936 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:35.518386 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:35.518427   sig client failed 46
+[prime_3] 11/17/26 02:52:35.518437 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:35.518444 validate signed message failed.
+[prime_3] 11/17/26 02:52:35.518450 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:35.518456 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:35.518462 validate failed for type po_request from 1
+[spines_ext_3] 11/17/26 02:52:35.944030 apply_link_status_change: [4,1] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:35.944225 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:35.944249 send_it_data_msg: it_link_send returned an error for seq 103
+[spines_int_3] 11/17/26 02:52:35.945060 apply_link_status_change: [4,3] --> cost = -1
+[spines_int_3] 11/17/26 02:52:35.950131 generate_link_status_change for [3,4], status = 0
+[spines_int_3] 11/17/26 02:52:35.950247 apply_link_status_change: [3,4] --> cost = -1
+[spines_int_3] 11/17/26 02:52:35.950578 generate_link_status_change for [3,4], status = 2
+[spines_int_3] 11/17/26 02:52:35.950620 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.005475 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:36.005864 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:36.006108 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:36.006160 computing [3,4] for k = 1
+[spines_int_3] 11/17/26 02:52:36.008151 apply_link_status_change: [1,3] --> cost = -1
+[spines_int_3] 11/17/26 02:52:36.008212 apply_link_status_change: [1,4] --> cost = -1
+[spines_int_3] 11/17/26 02:52:36.008435 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:52:36.008125 apply_link_status_change: [5,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.008347 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.008363 send_it_data_msg: it_link_send returned an error for seq 104
+[spines_int_3] 11/17/26 02:52:36.010645 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:36.010791 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:36.012476 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:36.051047 generate_link_status_change for [3,1], status = 0
+[spines_int_3] 11/17/26 02:52:36.051137 apply_link_status_change: [3,1] --> cost = -1
+[spines_int_3] 11/17/26 02:52:36.051807 generate_link_status_change for [3,1], status = 2
+[spines_int_3] 11/17/26 02:52:36.051982 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.054697 generate_link_status_change for [3,2], status = 0
+[spines_int_3] 11/17/26 02:52:36.054785 apply_link_status_change: [3,2] --> cost = -1
+[spines_int_3] 11/17/26 02:52:36.054934 generate_link_status_change for [3,2], status = 2
+[spines_int_3] 11/17/26 02:52:36.055003 apply_link_status_change: [3,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.056942 apply_link_status_change: [2,1] --> cost = -1
+[spines_int_3] 11/17/26 02:52:36.056991 apply_link_status_change: [2,3] --> cost = -1
+[spines_int_3] 11/17/26 02:52:36.057004 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.058169 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.058217 apply_link_status_change: [2,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.058498 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.058536 send_it_data_msg: it_link_send returned an error for seq 105
+[spines_ext_3] 11/17/26 02:52:36.061633 generate_link_status_change for [3,2], status = 0
+[spines_ext_3] 11/17/26 02:52:36.061707 apply_link_status_change: [3,2] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.061947 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.061968 send_it_data_msg: it_link_send returned an error for seq 106
+[spines_ext_3] 11/17/26 02:52:36.061990 generate_link_status_change for [3,2], status = 2
+[spines_ext_3] 11/17/26 02:52:36.061998 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.080078 generate_link_status_change for [3,5], status = 0
+[spines_ext_3] 11/17/26 02:52:36.080111 apply_link_status_change: [3,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.080165 generate_link_status_change for [3,4], status = 0
+[spines_ext_3] 11/17/26 02:52:36.080179 apply_link_status_change: [3,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.080199 generate_link_status_change for [3,5], status = 2
+[spines_ext_3] 11/17/26 02:52:36.080212 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.080350 generate_link_status_change for [3,4], status = 2
+[spines_ext_3] 11/17/26 02:52:36.080382 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.094572 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.094652 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.094670 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.094805 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.094873 send_it_data_msg: it_link_send returned an error for seq 107
+[spines_int_3] 11/17/26 02:52:36.095106 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.095147 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.095160 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.124334 generate_link_status_change for [3,1], status = 0
+[spines_ext_3] 11/17/26 02:52:36.124393 apply_link_status_change: [3,1] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.124866 apply_link_status_change: [1,2] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.124946 apply_link_status_change: [1,3] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.124960 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.124967 apply_link_status_change: [1,5] --> cost = -1
+[spines_ext_3] 11/17/26 02:52:36.125227 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.125247 send_it_data_msg: it_link_send returned an error for seq 108
+[spines_ext_3] 11/17/26 02:52:36.125363 generate_link_status_change for [3,1], status = 2
+[spines_ext_3] 11/17/26 02:52:36.125379 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.157981 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.158085 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.158111 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.158124 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.158455 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.158493 send_it_data_msg: it_link_send returned an error for seq 109
+[spines_int_3] 11/17/26 02:52:36.158749 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.158802 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.158815 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.207409 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.207465 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_3] 11/17/26 02:52:36.207490 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.207529 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.207588 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.207603 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.207615 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.208917 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.209012 send_it_data_msg: it_link_send returned an error for seq 110
+[spines_ext_3] 11/17/26 02:52:36.212470 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.212517 send_it_data_msg: it_link_send returned an error for seq 111
+[spines_ext_3] 11/17/26 02:52:36.244786 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.245324 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.245364 send_it_data_msg: it_link_send returned an error for seq 112
+[spines_ext_3] 11/17/26 02:52:36.275163 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.275280 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.275311 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.275324 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_3] 11/17/26 02:52:36.275905 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.275948 send_it_data_msg: it_link_send returned an error for seq 113
+[spines_int_3] 11/17/26 02:52:36.323297 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:36.323615 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:36.323869 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:36.323927 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:52:36.442789 computing [3,5] for k = 1
+[spines_int_3] 11/17/26 02:52:36.496876 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.504242 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.504318 generate_link_status_change for [3,1], status = 1
+[spines_int_3] 11/17/26 02:52:36.504342 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.505902 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:36.506133 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:36.506374 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:36.506515 computing [3,4] for k = 1
+[spines_int_3] 11/17/26 02:52:36.556615 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.560198 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.560370 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.560386 send_it_data_msg: it_link_send returned an error for seq 114
+[spines_int_3] 11/17/26 02:52:36.565682 generate_link_status_change for [3,2], status = 1
+[spines_int_3] 11/17/26 02:52:36.565728 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.566333 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.566477 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.566490 send_it_data_msg: it_link_send returned an error for seq 115
+[spines_ext_3] 11/17/26 02:52:36.567680 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.567833 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.567845 send_it_data_msg: it_link_send returned an error for seq 116
+[spines_ext_3] 11/17/26 02:52:36.572969 generate_link_status_change for [3,2], status = 1
+[spines_ext_3] 11/17/26 02:52:36.573044 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.573353 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.573400 send_it_data_msg: it_link_send returned an error for seq 117
+[spines_ext_3] 11/17/26 02:52:36.605761 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.606004 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.606025 send_it_data_msg: it_link_send returned an error for seq 118
+[spines_ext_3] 11/17/26 02:52:36.612998 generate_link_status_change for [3,1], status = 1
+[spines_ext_3] 11/17/26 02:52:36.613064 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.646928 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.647032 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.654083 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.706690 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_3] 11/17/26 02:52:36.706759 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.710417 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.710478 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.710493 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.710627 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.710638 send_it_data_msg: it_link_send returned an error for seq 119
+[spines_ext_3] 11/17/26 02:52:36.716402 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.716537 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.716550 send_it_data_msg: it_link_send returned an error for seq 120
+[spines_ext_3] 11/17/26 02:52:36.717790 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.718063 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.718081 send_it_data_msg: it_link_send returned an error for seq 121
+[spines_ext_3] 11/17/26 02:52:36.723665 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.723703 send_it_data_msg: it_link_send returned an error for seq 122
+[spines_ext_3] 11/17/26 02:52:36.755802 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.755877 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.755890 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:36.756023 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:36.756041 send_it_data_msg: it_link_send returned an error for seq 123
+[spines_int_3] 11/17/26 02:52:36.826374 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:36.826555 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:36.826658 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:36.826686 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:52:37.428327 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:52:37.513506 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:37.513620   sig client failed 46
+[prime_3] 11/17/26 02:52:37.513633 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:37.513638 validate signed message failed.
+[prime_3] 11/17/26 02:52:37.513644 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:37.513648 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:37.513653 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:37.514711 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:37.514761   sig client failed 46
+[prime_3] 11/17/26 02:52:37.514805 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:37.514811 validate signed message failed.
+[prime_3] 11/17/26 02:52:37.514816 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:37.514821 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:37.514829 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:37.516822 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:37.516882   sig client failed 46
+[prime_3] 11/17/26 02:52:37.516894 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:37.516899 validate signed message failed.
+[prime_3] 11/17/26 02:52:37.516904 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:37.516912 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:37.516917 validate failed for type po_request from 1
+[spines_int_3] 11/17/26 02:52:37.842781 apply_link_status_change: [4,3] --> cost = 100
+[spines_int_3] 11/17/26 02:52:37.844966 generate_link_status_change for [3,4], status = 1
+[spines_int_3] 11/17/26 02:52:37.845110 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:37.873656 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:37.874048 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:37.874081 send_it_data_msg: it_link_send returned an error for seq 124
+[spines_ext_3] 11/17/26 02:52:37.970744 generate_link_status_change for [3,5], status = 1
+[spines_ext_3] 11/17/26 02:52:37.970864 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:37.971399 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:37.971447 send_it_data_msg: it_link_send returned an error for seq 125
+[spines_int_3] 11/17/26 02:52:38.006601 computing [3,1] for k = 1
+[spines_int_3] 11/17/26 02:52:38.007112 computing [3,2] for k = 1
+[spines_int_3] 11/17/26 02:52:38.007355 computing [3,3] for k = 1
+[spines_int_3] 11/17/26 02:52:38.007553 computing [3,4] for k = 1
+[spines_ext_3] 11/17/26 02:52:38.435641 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:52:39.514261 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:39.514350   sig client failed 46
+[prime_3] 11/17/26 02:52:39.514368 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:39.514376 validate signed message failed.
+[prime_3] 11/17/26 02:52:39.514385 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:39.514392 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:39.514400 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:39.515882 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:39.516041   sig client failed 46
+[prime_3] 11/17/26 02:52:39.516060 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:39.516072 validate signed message failed.
+[prime_3] 11/17/26 02:52:39.516084 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:39.516092 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:39.516099 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:39.519762 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:39.519828   sig client failed 46
+[prime_3] 11/17/26 02:52:39.519846 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:39.519922 validate signed message failed.
+[prime_3] 11/17/26 02:52:39.519936 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:39.519943 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:39.519953 validate failed for type po_request from 1
+[spines_ext_3] 11/17/26 02:52:39.887567 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:39.887758 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:39.887783 send_it_data_msg: it_link_send returned an error for seq 126
+[spines_ext_3] 11/17/26 02:52:39.973059 generate_link_status_change for [3,4], status = 1
+[spines_ext_3] 11/17/26 02:52:39.973186 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:39.974097 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:39.974154 send_it_data_msg: it_link_send returned an error for seq 127
+[spines_ext_3] 11/17/26 02:52:39.977651 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:39.977845 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:39.977894 send_it_data_msg: it_link_send returned an error for seq 128
+[spines_ext_3] 11/17/26 02:52:40.038066 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_3] 11/17/26 02:52:40.038336 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 11/17/26 02:52:40.038373 send_it_data_msg: it_link_send returned an error for seq 129
+[spines_ext_3] 11/17/26 02:52:40.430287 computing [3,5] for k = 1
+[prime_3] 11/17/26 02:52:41.515251 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:41.515298   sig client failed 46
+[prime_3] 11/17/26 02:52:41.515306 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:41.515311 validate signed message failed.
+[prime_3] 11/17/26 02:52:41.515317 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:41.515322 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:41.515327 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:41.516171 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:41.516250   sig client failed 46
+[prime_3] 11/17/26 02:52:41.516260 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:41.516266 validate signed message failed.
+[prime_3] 11/17/26 02:52:41.516271 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:41.516276 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:41.516282 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:41.518098 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:41.518223   sig client failed 46
+[prime_3] 11/17/26 02:52:41.518235 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:41.518239 validate signed message failed.
+[prime_3] 11/17/26 02:52:41.518242 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:41.518245 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:41.518249 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:41.524544 process_rtt_measure: bad dest of pong 84
+[prime_3] 11/17/26 02:52:43.515799 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:43.515942   sig client failed 46
+[prime_3] 11/17/26 02:52:43.515957 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:43.515963 validate signed message failed.
+[prime_3] 11/17/26 02:52:43.515968 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:43.515973 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:43.515978 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:43.516827 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:43.516886   sig client failed 46
+[prime_3] 11/17/26 02:52:43.516898 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:43.516904 validate signed message failed.
+[prime_3] 11/17/26 02:52:43.516909 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:43.516914 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:43.516920 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:43.518714 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:43.518773   sig client failed 46
+[prime_3] 11/17/26 02:52:43.518785 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:43.518790 validate signed message failed.
+[prime_3] 11/17/26 02:52:43.518795 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:43.518799 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:43.518804 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:44.009777 process_rtt_pong: bad dest of pong 1638403
+[prime_3] 11/17/26 02:52:45.516425 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:45.516547   sig client failed 46
+[prime_3] 11/17/26 02:52:45.516559 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:45.516564 validate signed message failed.
+[prime_3] 11/17/26 02:52:45.516568 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:45.516573 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:45.516577 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:45.517290 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:45.517331   sig client failed 46
+[prime_3] 11/17/26 02:52:45.517342 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:45.517346 validate signed message failed.
+[prime_3] 11/17/26 02:52:45.517350 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:45.517354 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:45.517358 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:45.519121 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:45.519182   sig client failed 46
+[prime_3] 11/17/26 02:52:45.519193 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:45.519198 validate signed message failed.
+[prime_3] 11/17/26 02:52:45.519206 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:45.519211 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:45.519216 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:47.517214 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:47.517297   sig client failed 46
+[prime_3] 11/17/26 02:52:47.517309 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:47.517314 validate signed message failed.
+[prime_3] 11/17/26 02:52:47.517319 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:47.517324 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:47.517330 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:47.521220 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:47.521288   sig client failed 46
+[prime_3] 11/17/26 02:52:47.521303 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:47.521310 validate signed message failed.
+[prime_3] 11/17/26 02:52:47.521315 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:47.521320 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:47.521325 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:47.523110 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:47.523171   sig client failed 46
+[prime_3] 11/17/26 02:52:47.523185 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:47.523191 validate signed message failed.
+[prime_3] 11/17/26 02:52:47.523196 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:47.523201 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:47.523207 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:49.518218 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:49.518251   sig client failed 46
+[prime_3] 11/17/26 02:52:49.518258 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:49.518263 validate signed message failed.
+[prime_3] 11/17/26 02:52:49.518269 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:49.518275 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:49.518281 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:49.518936 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:49.519105   sig client failed 46
+[prime_3] 11/17/26 02:52:49.519121 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:49.519128 validate signed message failed.
+[prime_3] 11/17/26 02:52:49.519133 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:49.519139 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:49.519149 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:49.521097 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:49.521118   sig client failed 46
+[prime_3] 11/17/26 02:52:49.521125 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:49.521128 validate signed message failed.
+[prime_3] 11/17/26 02:52:49.521131 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:49.521135 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:49.521141 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:51.518599 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:51.518651   sig client failed 46
+[prime_3] 11/17/26 02:52:51.518661 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:51.518667 validate signed message failed.
+[prime_3] 11/17/26 02:52:51.518672 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:51.518678 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:51.518735 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:51.522830 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:51.522901   sig client failed 46
+[prime_3] 11/17/26 02:52:51.522918 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:51.522925 validate signed message failed.
+[prime_3] 11/17/26 02:52:51.522928 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:51.522933 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:51.522939 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:51.523261 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:51.523282   sig client failed 46
+[prime_3] 11/17/26 02:52:51.523289 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:51.523300 validate signed message failed.
+[prime_3] 11/17/26 02:52:51.523308 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:51.523313 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:51.523320 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:53.519725 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:53.519788   sig client failed 46
+[prime_3] 11/17/26 02:52:53.519803 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:53.519811 validate signed message failed.
+[prime_3] 11/17/26 02:52:53.519822 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:53.519830 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:53.519836 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:53.520511 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:53.520576   sig client failed 46
+[prime_3] 11/17/26 02:52:53.520590 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:53.520597 validate signed message failed.
+[prime_3] 11/17/26 02:52:53.520602 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:53.520607 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:53.520612 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:53.523378 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:53.523442   sig client failed 46
+[prime_3] 11/17/26 02:52:53.523455 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:53.523461 validate signed message failed.
+[prime_3] 11/17/26 02:52:53.523466 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:53.523471 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:53.523476 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:55.520250 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:55.520302   sig client failed 46
+[prime_3] 11/17/26 02:52:55.520315 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:55.520319 validate signed message failed.
+[prime_3] 11/17/26 02:52:55.520324 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:55.520329 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:55.520335 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:55.521324 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:55.521371   sig client failed 46
+[prime_3] 11/17/26 02:52:55.521383 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:55.521389 validate signed message failed.
+[prime_3] 11/17/26 02:52:55.521394 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:55.521399 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:55.521409 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:55.524053 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:55.524117   sig client failed 46
+[prime_3] 11/17/26 02:52:55.524130 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:55.524136 validate signed message failed.
+[prime_3] 11/17/26 02:52:55.524141 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:55.524147 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:55.524152 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:57.520489 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:57.520534   sig client failed 46
+[prime_3] 11/17/26 02:52:57.520540 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:57.520544 validate signed message failed.
+[prime_3] 11/17/26 02:52:57.520548 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:57.520554 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:57.520558 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:57.521824 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:57.521864   sig client failed 46
+[prime_3] 11/17/26 02:52:57.521870 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:57.521875 validate signed message failed.
+[prime_3] 11/17/26 02:52:57.521878 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:57.521882 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:57.521886 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:57.523248 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:57.523304   sig client failed 46
+[prime_3] 11/17/26 02:52:57.523315 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:57.523321 validate signed message failed.
+[prime_3] 11/17/26 02:52:57.523325 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:57.523341 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:57.523346 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:59.521382 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:59.521456   sig client failed 46
+[prime_3] 11/17/26 02:52:59.521481 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:59.521491 validate signed message failed.
+[prime_3] 11/17/26 02:52:59.521505 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:59.521511 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:59.521516 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:59.525651 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:52:59.525703   sig client failed 46
+[prime_3] 11/17/26 02:52:59.525712 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:59.525716 validate signed message failed.
+[prime_3] 11/17/26 02:52:59.525719 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:59.525731 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:59.525735 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:52:59.525890 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:52:59.525925   sig client failed 46
+[prime_3] 11/17/26 02:52:59.525940 validate failure: invalid signature
+[prime_3] 11/17/26 02:52:59.525948 validate signed message failed.
+[prime_3] 11/17/26 02:52:59.525953 event 0 of po-request invalid
+[prime_3] 11/17/26 02:52:59.525959 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:52:59.525964 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:53:01.524394 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:53:01.524451   sig client failed 46
+[prime_3] 11/17/26 02:53:01.524460 validate failure: invalid signature
+[prime_3] 11/17/26 02:53:01.524463 validate signed message failed.
+[prime_3] 11/17/26 02:53:01.524465 event 0 of po-request invalid
+[prime_3] 11/17/26 02:53:01.524468 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:53:01.524471 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:53:01.524604 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 11/17/26 02:53:01.524645   sig client failed 46
+[prime_3] 11/17/26 02:53:01.524654 validate failure: invalid signature
+[prime_3] 11/17/26 02:53:01.524660 validate signed message failed.
+[prime_3] 11/17/26 02:53:01.524667 event 0 of po-request invalid
+[prime_3] 11/17/26 02:53:01.524703 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:53:01.524713 validate failed for type po_request from 1
+[prime_3] 11/17/26 02:53:01.524930 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 11/17/26 02:53:01.524975   sig client failed 46
+[prime_3] 11/17/26 02:53:01.524987 validate failure: invalid signature
+[prime_3] 11/17/26 02:53:01.524993 validate signed message failed.
+[prime_3] 11/17/26 02:53:01.524997 event 0 of po-request invalid
+[prime_3] 11/17/26 02:53:01.525001 validate failure: invalid update in po-request
+[prime_3] 11/17/26 02:53:01.525008 validate failed for type po_request from 1
+

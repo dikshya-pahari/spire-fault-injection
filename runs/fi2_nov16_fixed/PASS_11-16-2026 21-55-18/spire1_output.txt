@@ -1,0 +1,1398 @@
+[spines_ext_1] /===========================================================================\
+[spines_ext_1] | spines                                                                    |
+[spines_ext_1] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_ext_1] | all rights reserved.                                                      |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | spines is licensed under the spines open-source license.                  |
+[spines_ext_1] | you may only use this software in compliance with the license.            |
+[spines_ext_1] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | creators:                                                                 |
+[spines_ext_1] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_ext_1] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_ext_1] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_ext_1] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_ext_1] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_ext_1] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | major contributors:                                                       |
+[spines_ext_1] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_ext_1] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_ext_1] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | contributors:                                                             |
+[spines_ext_1] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_1] | contact: spines@spines.org                                                |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | version 5.7, built february 29, 2024                                      |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | this product uses software developed by spread concepts llc for use       |
+[spines_ext_1] | in the spread toolkit. for more information about spread,                 |
+[spines_ext_1] | see http://www.spread.org                                                 |
+[spines_ext_1] \===========================================================================/
+[spines_ext_1] 
+[spines_ext_1] 11/17/26 02:53:27.569696 init_my_node: local identifier = 192.168.101.101
+[spines_ext_1] 11/17/26 02:53:27.569854 conf_load_conf_file: using file: spines_ext.conf
+[spines_ext_1] 11/17/26 02:53:27.569931 conf_set_it_crypto: changed crypto to true
+[spines_ext_1] 11/17/26 02:53:27.569980 conf_set_rr_crypto: changed crypto to false
+[spines_ext_1] degree = 5
+[spines_ext_1] ngbr[1] = (2,192.168.101.102)
+[spines_ext_1] ngbr[2] = (3,192.168.101.103)
+[spines_ext_1] ngbr[3] = (4,192.168.101.104)
+[spines_ext_1] ngbr[4] = (5,192.168.101.107)
+[spines_ext_1] ngbr[5] = (6,192.168.101.108)
+[spines_ext_1] 11/17/26 02:53:27.617694 create_node(): node 192.168.101.101 created
+[spines_ext_1] 11/17/26 02:53:27.619498 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_ext_1] 11/17/26 02:53:27.619572 create_node(): node 192.168.101.102 created
+[spines_ext_1] 11/17/26 02:53:27.619588 create_node(): node 192.168.101.103 created
+[spines_ext_1] 11/17/26 02:53:27.619598 create_node(): node 192.168.101.104 created
+[spines_ext_1] 11/17/26 02:53:27.619610 create_node(): node 192.168.101.107 created
+[spines_ext_1] 11/17/26 02:53:27.619621 create_node(): node 192.168.101.108 created
+[spines_ext_1] 11/17/26 02:53:27.619647 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_ext_1] 11/17/26 02:53:27.619661 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_ext_1] 11/17/26 02:53:27.619672 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_ext_1] 11/17/26 02:53:27.619683 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_ext_1] 11/17/26 02:53:27.619694 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_ext_1] 11/17/26 02:53:27.619704 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_ext_1] 11/17/26 02:53:27.619716 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+[spines_ext_1] 11/17/26 02:53:27.619727 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+[spines_ext_1] 11/17/26 02:53:27.619737 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+[spines_ext_1] 11/17/26 02:53:27.619767 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+[spines_ext_1] 11/17/26 02:53:27.619781 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_ext_1] 11/17/26 02:53:27.619792 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_ext_1] 11/17/26 02:53:27.619803 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_ext_1] 11/17/26 02:53:27.619814 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_ext_1] 11/17/26 02:53:27.619824 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+[spines_ext_1] 11/17/26 02:53:27.619835 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+[spines_ext_1] 11/17/26 02:53:27.619846 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+[spines_ext_1] 11/17/26 02:53:27.619874 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+[spines_ext_1] 11/17/26 02:53:27.619885 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_ext_1] 11/17/26 02:53:27.619896 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_ext_1] 11/17/26 02:53:27.619906 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+[spines_ext_1] 11/17/26 02:53:27.619918 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+[spines_ext_1] 11/17/26 02:53:27.619930 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+[spines_ext_1] 11/17/26 02:53:27.619941 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+[spines_ext_1] 11/17/26 02:53:27.619953 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+[spines_int_1] /===========================================================================\
+[spines_int_1] | spines                                                                    |
+[spines_int_1] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_1] | all rights reserved.                                                      |
+[spines_int_1] |                                                                           |
+[spines_int_1] | spines is licensed under the spines open-source license.                  |
+[spines_int_1] | you may only use this software in compliance with the license.            |
+[spines_int_1] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_int_1] |                                                                           |
+[spines_int_1] | creators:                                                                 |
+[spines_int_1] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_int_1] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_int_1] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_int_1] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_int_1] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_1] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_int_1] |                                                                           |
+[spines_int_1] | major contributors:                                                       |
+[spines_int_1] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_int_1] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_int_1] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_int_1] |                                                                           |
+[spines_int_1] | contributors:                                                             |
+[spines_int_1] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_int_1] |                                                                           |
+[spines_int_1] |                                                                           |
+[spines_int_1] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_int_1] | contact: spines@spines.org                                                |
+[spines_int_1] |                                                                           |
+[spines_int_1] | version 5.7, built february 29, 2024                                      |
+[spines_int_1] |                                                                           |
+[spines_int_1] | this product uses software developed by spread concepts llc for use       |
+[spines_int_1] | in the spread toolkit. for more information about spread,                 |
+[spines_int_1] | see http://www.spread.org                                                 |
+[spines_int_1] \===========================================================================/
+[spines_int_1] 
+[spines_int_1] 11/17/26 02:53:27.568589 init_my_node: local identifier = 192.168.101.101
+[spines_int_1] 11/17/26 02:53:27.623801 conf_load_conf_file: using file: spines_int.conf
+[spines_int_1] 11/17/26 02:53:27.623930 conf_set_it_crypto: changed crypto to true
+[spines_int_1] 11/17/26 02:53:27.624011 conf_set_rr_crypto: changed crypto to false
+[spines_ext_1] 11/17/26 02:53:27.619964 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+[spines_ext_1] 11/17/26 02:53:27.619975 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+[spines_ext_1] 11/17/26 02:53:27.619987 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+[spines_ext_1] 11/17/26 02:53:27.625608 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_ext_1] 11/17/26 02:53:27.625737 create_network_leg: edge = (192.168.101.101 -> 192.168.101.102); local iid = 192.168.101.101; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_1] 11/17/26 02:53:27.626077 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_ext_1] 11/17/26 02:53:27.627241 create_network_leg: edge = (192.168.101.101 -> 192.168.101.103); local iid = 192.168.101.101; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+[spines_ext_1] 11/17/26 02:53:27.628146 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:27.628194 create_network_leg: edge = (192.168.101.101 -> 192.168.101.104); local iid = 192.168.101.101; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:27.628360 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+[spines_ext_1] 11/17/26 02:53:27.628398 create_network_leg: edge = (192.168.101.101 -> 192.168.101.107); local iid = 192.168.101.101; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+[spines_ext_1] 11/17/26 02:53:27.628582 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:27.628646 create_network_leg: edge = (192.168.101.101 -> 192.168.101.108); local iid = 192.168.101.101; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:27.628699 routes: f-w compute time was 33 (us)
+[spines_ext_1] 
+[spines_ext_1] 11/17/26 02:53:27.628716 192.168.101.104 no route!!!
+[spines_ext_1] 11/17/26 02:53:27.628729 192.168.101.103 no route!!!
+[spines_ext_1] 11/17/26 02:53:27.628742 192.168.101.101 local node
+[spines_ext_1] 11/17/26 02:53:27.628771 192.168.101.107 no route!!!
+[spines_ext_1] 11/17/26 02:53:27.628783 192.168.101.102 no route!!!
+[spines_ext_1] 11/17/26 02:53:27.628793 192.168.101.108 no route!!!
+[spines_ext_1] 11/17/26 02:53:27.628802 
+[spines_ext_1] 
+[spines_ext_1] 11/17/26 02:53:27.629055 key exchange!! lk = 3400db80
+[spines_ext_1] 11/17/26 02:53:27.631942 key exchange!! lk = 340e7070
+[spines_ext_1] 11/17/26 02:53:27.633768 key exchange!! lk = 340e73d0
+[spines_ext_1] 11/17/26 02:53:27.635486 key exchange!! lk = 340e69b0
+[spines_ext_1] 11/17/26 02:53:27.641629 key exchange!! lk = 340e72b0
+[spines_ext_1] 11/17/26 02:53:27.650699 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_int_1] degree = 3
+[spines_int_1] ngbr[1] = (2,192.168.101.102)
+[spines_int_1] ngbr[2] = (3,192.168.101.103)
+[spines_int_1] ngbr[3] = (4,192.168.101.104)
+[spines_int_1] 11/17/26 02:53:27.760323 create_node(): node 192.168.101.101 created
+[spines_int_1] 11/17/26 02:53:27.805769 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_int_1] 11/17/26 02:53:27.805900 create_node(): node 192.168.101.102 created
+[spines_int_1] 11/17/26 02:53:27.805929 create_node(): node 192.168.101.103 created
+[spines_int_1] 11/17/26 02:53:27.805942 create_node(): node 192.168.101.104 created
+[spines_int_1] 11/17/26 02:53:27.805956 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_int_1] 11/17/26 02:53:27.805969 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_int_1] 11/17/26 02:53:27.805981 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_int_1] 11/17/26 02:53:27.806005 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_int_1] 11/17/26 02:53:27.806017 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_int_1] 11/17/26 02:53:27.806028 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_int_1] 11/17/26 02:53:27.806039 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_int_1] 11/17/26 02:53:27.806050 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_int_1] 11/17/26 02:53:27.806060 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_int_1] 11/17/26 02:53:27.806071 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_int_1] 11/17/26 02:53:27.806083 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_int_1] 11/17/26 02:53:27.806094 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_int_1] 11/17/26 02:53:27.806361 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_int_1] 11/17/26 02:53:27.806407 create_network_leg: edge = (192.168.101.101 -> 192.168.101.102); local iid = 192.168.101.101; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_int_1] 11/17/26 02:53:27.806616 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_int_1] 11/17/26 02:53:27.806649 create_network_leg: edge = (192.168.101.101 -> 192.168.101.103); local iid = 192.168.101.101; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+[spines_int_1] 11/17/26 02:53:27.806871 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_int_1] 11/17/26 02:53:27.806901 create_network_leg: edge = (192.168.101.101 -> 192.168.101.104); local iid = 192.168.101.101; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_int_1] 11/17/26 02:53:27.806938 routes: f-w compute time was 21 (us)
+[spines_int_1] 
+[spines_int_1] 11/17/26 02:53:27.806951 192.168.101.104 no route!!!
+[spines_int_1] 11/17/26 02:53:27.806963 192.168.101.103 no route!!!
+[spines_int_1] 11/17/26 02:53:27.806974 192.168.101.101 local node
+[spines_int_1] 11/17/26 02:53:27.806984 192.168.101.102 no route!!!
+[spines_int_1] 11/17/26 02:53:27.806994 
+[spines_int_1] 
+[spines_int_1] 11/17/26 02:53:27.807302 key exchange!! lk = dc65990
+[spines_int_1] 11/17/26 02:53:27.826665 key exchange!! lk = dd055b0
+[spines_int_1] 11/17/26 02:53:27.832326 key exchange!! lk = dd05910
+[spines_int_1] 11/17/26 02:53:27.842124 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_ext_1] 11/17/26 02:53:28.568419 updating incarnation stored for 192.168.101.107
+[spines_ext_1] 11/17/26 02:53:28.568526 *** initiating state transfer to 192.168.101.107 ***
+[spines_ext_1] 11/17/26 02:53:28.572744 updating incarnation stored for 192.168.101.103
+[spines_ext_1] 11/17/26 02:53:28.572879 *** initiating state transfer to 192.168.101.103 ***
+[spines_ext_1] 11/17/26 02:53:28.578590 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_1] 11/17/26 02:53:28.578639 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_1] 11/17/26 02:53:28.578769 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:28.578793 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_1] 11/17/26 02:53:28.578918 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.578940 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_1] 11/17/26 02:53:28.579569 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_1] 11/17/26 02:53:28.579789 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_1] 11/17/26 02:53:28.579898 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:28.579919 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_1] 11/17/26 02:53:28.580067 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.580138 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_1] 11/17/26 02:53:28.581110 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_1] 11/17/26 02:53:28.581144 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_1] 11/17/26 02:53:28.581191 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:28.581203 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_1] 11/17/26 02:53:28.581354 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.581374 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_1] 11/17/26 02:53:28.614482 updating incarnation stored for 192.168.101.102
+[spines_ext_1] 11/17/26 02:53:28.615154 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_1] 11/17/26 02:53:28.616706 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:28.617092 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_1] 11/17/26 02:53:28.617193 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.617208 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_1] completed handshake with 3
+[spines_ext_1] completed handshake with 5
+[spines_ext_1] 11/17/26 02:53:28.654192 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.654509 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:28.654980 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_1] 11/17/26 02:53:28.665940 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.665978 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_1] 11/17/26 02:53:28.666266 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.666877 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:28.666906 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_1] 11/17/26 02:53:28.666945 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.666956 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_1] 11/17/26 02:53:28.676212 updating incarnation stored for 192.168.101.104
+[spines_ext_1] 11/17/26 02:53:28.676286 *** initiating state transfer to 192.168.101.104 ***
+[spines_ext_1] 11/17/26 02:53:28.679357 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.679479 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_1] 11/17/26 02:53:28.728986 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.729195 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_1] 11/17/26 02:53:28.729322 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.729347 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_1] 11/17/26 02:53:28.731655 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.731710 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_1] 11/17/26 02:53:28.775239 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.775309 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_1] completed handshake with 2
+[spines_ext_1] 11/17/26 02:53:28.776679 generate_link_status_change for [1,3], status = 2
+[spines_ext_1] 11/17/26 02:53:28.776855 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.778375 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.778416 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_1] 11/17/26 02:53:28.778559 generate_link_status_change for [1,5], status = 2
+[spines_ext_1] 11/17/26 02:53:28.778582 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.800756 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.803018 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.821742 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.822245 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_1] 11/17/26 02:53:28.823068 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.823382 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_1] 11/17/26 02:53:28.824689 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.825368 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.825746 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_1] 11/17/26 02:53:28.834228 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.835329 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_1] 11/17/26 02:53:28.836976 generate_link_status_change for [1,2], status = 2
+[spines_ext_1] 11/17/26 02:53:28.837650 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_1] completed handshake with 4
+[spines_ext_1] 11/17/26 02:53:28.865790 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.866537 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.866639 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_ext_1] 11/17/26 02:53:28.877408 generate_link_status_change for [1,4], status = 2
+[spines_ext_1] 11/17/26 02:53:28.877563 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.881027 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.881138 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_1] 11/17/26 02:53:28.882148 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.882196 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_int_1] 11/17/26 02:53:28.925197 updating incarnation stored for 192.168.101.103
+[spines_int_1] 11/17/26 02:53:28.925469 *** initiating state transfer to 192.168.101.103 ***
+[spines_ext_1] 11/17/26 02:53:28.925573 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.925619 send_it_data_msg: it_link_send returned an error for seq 20
+[spines_int_1] 11/17/26 02:53:28.927764 updating incarnation stored for 192.168.101.104
+[spines_int_1] 11/17/26 02:53:28.928705 *** initiating state transfer to 192.168.101.104 ***
+[spines_ext_1] 11/17/26 02:53:28.927400 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.927450 send_it_data_msg: it_link_send returned an error for seq 21
+[spines_int_1] 11/17/26 02:53:28.942820 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:28.942945 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_1] completed handshake with 4
+[spines_int_1] 11/17/26 02:53:28.942991 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_1] 11/17/26 02:53:28.943003 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_int_1] 11/17/26 02:53:28.943259 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_1] 11/17/26 02:53:28.943291 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_int_1] 11/17/26 02:53:28.943650 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_1] 11/17/26 02:53:28.943797 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_1] 11/17/26 02:53:28.945338 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.945393 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:28.943939 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_1] 11/17/26 02:53:28.943962 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_int_1] 11/17/26 02:53:28.944103 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_1] 11/17/26 02:53:28.944125 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_int_1] completed handshake with 3
+[spines_int_1] 11/17/26 02:53:28.952602 updating incarnation stored for 192.168.101.102
+[spines_int_1] 11/17/26 02:53:28.952666 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_1] 11/17/26 02:53:28.954264 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.954350 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.954371 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.972230 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.978278 send_it_data_msg: it_link_send returned an error for seq 22
+[spines_ext_1] 11/17/26 02:53:28.979387 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.979426 send_it_data_msg: it_link_send returned an error for seq 23
+[spines_ext_1] 11/17/26 02:53:28.979906 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.979942 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:28.980270 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.980299 send_it_data_msg: it_link_send returned an error for seq 24
+[spines_ext_1] 11/17/26 02:53:28.984260 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:28.984328 send_it_data_msg: it_link_send returned an error for seq 25
+[spines_ext_1] 11/17/26 02:53:29.016025 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:29.016088 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:29.016104 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:29.017104 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:29.017384 send_it_data_msg: it_link_send returned an error for seq 26
+[spines_int_1] completed handshake with 2
+[spines_int_1] 11/17/26 02:53:29.126350 generate_link_status_change for [1,3], status = 2
+[spines_int_1] 11/17/26 02:53:29.126464 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.128088 generate_link_status_change for [1,4], status = 2
+[spines_int_1] 11/17/26 02:53:29.128188 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.131926 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.134005 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.147580 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.153269 generate_link_status_change for [1,2], status = 2
+[spines_int_1] 11/17/26 02:53:29.153479 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.282130 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.283959 apply_link_status_change: [3,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.297820 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:29.297887 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:30.444520 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.445533 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.445580 send_it_data_msg: it_link_send returned an error for seq 27
+[spines_ext_1] 11/17/26 02:53:30.448660 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.452329 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.452375 send_it_data_msg: it_link_send returned an error for seq 28
+[spines_ext_1] 11/17/26 02:53:30.569218 generate_link_status_change for [1,5], status = 1
+[spines_ext_1] 11/17/26 02:53:30.569305 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.570145 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.570436 send_it_data_msg: it_link_send returned an error for seq 29
+[spines_ext_1] 11/17/26 02:53:30.572845 generate_link_status_change for [1,3], status = 1
+[spines_ext_1] 11/17/26 02:53:30.572963 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.593304 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.595751 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.595853 send_it_data_msg: it_link_send returned an error for seq 30
+[spines_ext_1] 11/17/26 02:53:30.598238 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.599980 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.600240 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.600357 send_it_data_msg: it_link_send returned an error for seq 31
+[spines_ext_1] 11/17/26 02:53:30.604817 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.604877 send_it_data_msg: it_link_send returned an error for seq 32
+[spines_ext_1] 11/17/26 02:53:30.614619 generate_link_status_change for [1,2], status = 1
+[spines_ext_1] 11/17/26 02:53:30.614735 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.662830 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.663326 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.663361 send_it_data_msg: it_link_send returned an error for seq 33
+[spines_ext_1] 11/17/26 02:53:30.676941 generate_link_status_change for [1,4], status = 1
+[spines_ext_1] 11/17/26 02:53:30.677115 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:53:30.718646 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.720065 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.722924 send_it_data_msg: it_link_send returned an error for seq 34
+[spines_int_1] 11/17/26 02:53:30.722607 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.745786 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.745880 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.746158 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.746189 send_it_data_msg: it_link_send returned an error for seq 35
+[spines_ext_1] 11/17/26 02:53:30.750066 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.750126 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.754447 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.754498 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.754508 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.754951 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.754987 send_it_data_msg: it_link_send returned an error for seq 36
+[spines_ext_1] 11/17/26 02:53:30.755097 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.755117 send_it_data_msg: it_link_send returned an error for seq 37
+[spines_ext_1] 11/17/26 02:53:30.813121 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.813450 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.813487 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:30.813795 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:30.813825 send_it_data_msg: it_link_send returned an error for seq 38
+[spines_int_1] 11/17/26 02:53:30.925283 generate_link_status_change for [1,3], status = 1
+[spines_int_1] 11/17/26 02:53:30.925582 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_1] 11/17/26 02:53:30.931541 generate_link_status_change for [1,4], status = 1
+[spines_int_1] 11/17/26 02:53:30.931629 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:53:30.933760 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_1] 11/17/26 02:53:30.935293 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_1] 11/17/26 02:53:30.947456 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_1] 11/17/26 02:53:30.947508 apply_link_status_change: [2,4] --> cost = 100
+[spines_int_1] 11/17/26 02:53:30.952866 generate_link_status_change for [1,2], status = 1
+[spines_int_1] 11/17/26 02:53:30.952982 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_1] 11/17/26 02:53:31.084357 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_1] 11/17/26 02:53:31.089361 apply_link_status_change: [3,2] --> cost = 100
+[spines_int_1] 11/17/26 02:53:31.097681 apply_link_status_change: [2,1] --> cost = 100
+[scada_master_1] init
+[prime_1] ms2022:tpm id from cmd line1
+[prime_1] current fi value at launch 2
+[prime_1] 11/17/26 02:53:30.756023 /===========================================================================\
+[prime_1] 11/17/26 02:53:30.756385 | prime                                                                     |
+[prime_1] 11/17/26 02:53:30.756410 | copyright (c) 2010 - 2024 johns hopkins university                        |
+[prime_1] 11/17/26 02:53:30.756418 | all rights reserved.                                                      |
+[prime_1] 11/17/26 02:53:30.756424 |                                                                           |
+[prime_1] 11/17/26 02:53:30.756430 | prime is licensed under the prime open-source license.                    |
+[prime_1] 11/17/26 02:53:30.756435 | you may only use this software in compliance with the license.            |
+[prime_1] 11/17/26 02:53:30.756441 | a copy of the license can be found at http://www.prime.org/license.txt    |
+[prime_1] 11/17/26 02:53:30.756448 |                                                                           |
+[prime_1] 11/17/26 02:53:30.756455 | creators:                                                                 |
+[prime_1] 11/17/26 02:53:30.756462 |    yair amir                 yairamir@cs.jhu.edu                          |
+[prime_1] 11/17/26 02:53:30.756468 |    jonathan kirsch           jak@cs.jhu.edu                               |
+[prime_1] 11/17/26 02:53:30.756475 |    john lane                 johnlane@cs.jhu.edu                          |
+[prime_1] 11/17/26 02:53:30.756482 |    marco platania            platania@cs.jhu.edu                          |
+[prime_1] 11/17/26 02:53:30.756488 |    amy babay                 babay@pitt.edu                               |
+[prime_1] 11/17/26 02:53:30.756501 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[prime_1] 11/17/26 02:53:30.756510 |                                                                           |
+[scada_master_1] receiving from itrc main on /tmp/config_agent_to_sm1 
+[prime_1] 11/17/26 02:53:30.756517 | major contributors:                                                       |
+[prime_1] 11/17/26 02:53:30.756524 |    brian coan                design of the prime algorithm                |
+[prime_1] 11/17/26 02:53:30.756531 |    jeff seibert              view change protocol                         |
+[prime_1] 11/17/26 02:53:30.756538 |    sahiti bommareddy         reconfiguration                              |
+[prime_1] 11/17/26 02:53:30.756544 |    maher khan                reconfiguration                              |
+[prime_1] 11/17/26 02:53:30.756549 |                                                                           |
+[prime_1] 11/17/26 02:53:30.756563 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+[prime_1] 11/17/26 02:53:30.756569 | contact: prime@dsn.jhu.edu                                                |
+[prime_1] 11/17/26 02:53:30.756576 |                                                                           |
+[prime_1] 11/17/26 02:53:30.756582 | version 4.0, built february 29, 2024                                      |
+[prime_1] 11/17/26 02:53:30.756590 |                                                                           |
+[prime_1] 11/17/26 02:53:30.756597 | this product uses software developed by spread concepts llc for use       |
+[prime_1] 11/17/26 02:53:30.756610 | in the spread toolkit. for more information about spread,                 |
+[prime_1] 11/17/26 02:53:30.756619 | see http://www.spread.org                                                 |
+[prime_1] 11/17/26 02:53:30.756624 \===========================================================================/
+[prime_1] 
+[prime_1] 11/17/26 02:53:30.756631 running server local id 1  and tpm id 1
+[prime_1] 11/17/26 02:53:30.756644 reading server addrs from ./address.config
+[prime_1] 11/17/26 02:53:30.764789 initialized ipc to and from client
+[scada_master_1] reading ../scada_master/sm_keys/share0_1.pem ... done reading
+[scada_master_1] initiating spines connection: 192.168.101.101:8100
+[scada_master_1] creating default spines_socket
+[scada_master_1] spines_socket: connecting!
+[spines_int_1] 11/17/26 02:53:30.770432 new session...23
+[spines_int_1] 11/17/26 02:53:30.770684 linked spines socket channel 23 with control channel 22
+[spines_int_1] 		kpaths = 1
+[spines_int_1] 11/17/26 02:53:30.771053 accepted bind for port: 8561
+[scada_master_1] initiating spines connection: 192.168.101.101:8120
+[scada_master_1] creating default spines_socket
+[scada_master_1] spines_socket: connecting!
+[spines_ext_1] 11/17/26 02:53:30.771652 new session...29
+[spines_ext_1] 11/17/26 02:53:30.771768 linked spines socket channel 29 with control channel 28
+[spines_ext_1] 		kpaths = 1
+[prime_1] 11/17/26 02:53:30.771157 spines ip: 192.168.101.101, my ip: 192.168.101.101 my_server_id=1
+[prime_1] 11/17/26 02:53:30.771213 spines unix socket to /tmp/spines8100!
+[prime_1] 11/17/26 02:53:30.771960 spines_socket: connecting!
+[spines_int_1] 11/17/26 02:53:30.772658 new session...25
+[spines_int_1] 11/17/26 02:53:30.772731 linked spines socket channel 25 with control channel 24
+[spines_int_1] 		kpaths = 1
+[spines_int_1] 11/17/26 02:53:30.774769 accepted bind for port: 7351
+[prime_1] 11/17/26 02:53:30.774685 successfully connected to spines!
+[scada_master_1] initiating spines connection: 192.168.101.101:8120
+[scada_master_1] creating default spines_socket
+[scada_master_1] spines_socket: connecting!
+[spines_ext_1] 11/17/26 02:53:30.778192 new session...31
+[spines_ext_1] 11/17/26 02:53:30.778268 linked spines socket channel 31 with control channel 30
+[spines_ext_1] 		kpaths = 1
+[spines_ext_1] 11/17/26 02:53:30.778463 accepted bind for port: 8501
+[prime_1] reading ./keys/share0_1.pem ... done reading
+[prime_1] 11/17/26 02:53:30.779945 finished reading keys.
+[prime_1] 11/17/26 02:53:30.780080 klat = 2.500000
+[prime_1] 11/17/26 02:53:30.780168 initialized data structures.
+[prime_1] 11/17/26 02:53:30.780186 ms2022: client_system_reset
+[scada_master_1] ms2022:connecting to /tmp/prime_replica1
+[scada_master_1] processed prime_system_reset @ itrc
+[scada_master_1] resetting state @ sm!!
+[spines_int_1] 11/17/26 02:53:30.785360 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:53:30.785543 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:53:30.785778 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:53:30.786073 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:53:32.277041 apply_link_status_change: [5,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.277311 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.277344 send_it_data_msg: it_link_send returned an error for seq 39
+[spines_ext_1] 11/17/26 02:53:32.277932 generate_link_status_change for [1,4], status = 0
+[spines_ext_1] 11/17/26 02:53:32.278009 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.278260 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.278344 send_it_data_msg: it_link_send returned an error for seq 40
+[spines_ext_1] 11/17/26 02:53:32.278388 generate_link_status_change for [1,4], status = 2
+[spines_ext_1] 11/17/26 02:53:32.278402 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.281561 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.281817 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.281852 send_it_data_msg: it_link_send returned an error for seq 41
+[spines_int_1] 11/17/26 02:53:32.310152 apply_link_status_change: [4,3] --> cost = -1
+[spines_int_1] 11/17/26 02:53:32.314610 generate_link_status_change for [1,3], status = 0
+[spines_int_1] 11/17/26 02:53:32.314673 apply_link_status_change: [1,3] --> cost = -1
+[spines_int_1] 11/17/26 02:53:32.314925 generate_link_status_change for [1,3], status = 2
+[spines_int_1] 11/17/26 02:53:32.314955 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.314996 generate_link_status_change for [1,4], status = 0
+[spines_int_1] 11/17/26 02:53:32.315008 apply_link_status_change: [1,4] --> cost = -1
+[spines_int_1] 11/17/26 02:53:32.315259 generate_link_status_change for [1,4], status = 2
+[spines_int_1] 11/17/26 02:53:32.315280 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.323837 apply_link_status_change: [3,1] --> cost = -1
+[spines_int_1] 11/17/26 02:53:32.323908 apply_link_status_change: [3,4] --> cost = -1
+[spines_int_1] 11/17/26 02:53:32.352159 generate_link_status_change for [1,2], status = 0
+[spines_int_1] 11/17/26 02:53:32.352239 apply_link_status_change: [1,2] --> cost = -1
+[spines_int_1] 11/17/26 02:53:32.352273 generate_link_status_change for [1,2], status = 2
+[spines_int_1] 11/17/26 02:53:32.352356 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.353440 apply_link_status_change: [2,3] --> cost = -1
+[spines_int_1] 11/17/26 02:53:32.353517 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.367994 apply_link_status_change: [3,1] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.368258 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.368294 send_it_data_msg: it_link_send returned an error for seq 42
+[spines_ext_1] 11/17/26 02:53:32.382424 generate_link_status_change for [1,5], status = 0
+[spines_ext_1] 11/17/26 02:53:32.382521 apply_link_status_change: [1,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.382605 generate_link_status_change for [1,3], status = 0
+[spines_ext_1] 11/17/26 02:53:32.382619 apply_link_status_change: [1,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.382664 generate_link_status_change for [1,5], status = 2
+[spines_ext_1] 11/17/26 02:53:32.382671 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.382717 generate_link_status_change for [1,3], status = 2
+[spines_ext_1] 11/17/26 02:53:32.382737 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.427222 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.427357 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.427577 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.427600 send_it_data_msg: it_link_send returned an error for seq 43
+[spines_ext_1] 11/17/26 02:53:32.428449 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.428509 send_it_data_msg: it_link_send returned an error for seq 44
+[spines_ext_1] 11/17/26 02:53:32.431719 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.431780 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.431791 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.431796 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.431997 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.432016 send_it_data_msg: it_link_send returned an error for seq 45
+[spines_ext_1] 11/17/26 02:53:32.443492 generate_link_status_change for [1,2], status = 0
+[spines_ext_1] 11/17/26 02:53:32.443560 apply_link_status_change: [1,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.443616 generate_link_status_change for [1,2], status = 2
+[spines_ext_1] 11/17/26 02:53:32.443626 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.460359 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.460506 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.460524 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.470492 apply_link_status_change: [4,1] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.470591 apply_link_status_change: [4,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.470608 apply_link_status_change: [4,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.470616 apply_link_status_change: [4,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:53:32.470767 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.470798 send_it_data_msg: it_link_send returned an error for seq 46
+[spines_int_1] 11/17/26 02:53:32.474121 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.474189 apply_link_status_change: [3,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.474209 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.503775 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.503923 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:53:32.503952 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.518097 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.518193 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.518210 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.518223 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.518392 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.518410 send_it_data_msg: it_link_send returned an error for seq 47
+[spines_int_1] 11/17/26 02:53:32.556555 computing [1,3] for k = 1
+[spines_ext_1] 11/17/26 02:53:32.577442 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.577583 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.578032 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.578101 send_it_data_msg: it_link_send returned an error for seq 48
+[spines_ext_1] 11/17/26 02:53:32.579255 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.579287 send_it_data_msg: it_link_send returned an error for seq 49
+[spines_ext_1] 11/17/26 02:53:32.620776 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.620882 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.620899 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.620908 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:53:32.621087 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:32.621105 send_it_data_msg: it_link_send returned an error for seq 50
+[spines_int_1] 11/17/26 02:53:32.780502 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:53:32.780648 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:53:32.781018 computing [1,4] for k = 1
+[prime_1] 11/17/26 02:53:36.559106 pr_post_shares_delay: executing
+[prime_1] 11/17/26 02:53:36.559320   setting 1 to pr_reset
+[prime_1] 11/17/26 02:53:36.559328   setting 2 to pr_reset
+[prime_1] 11/17/26 02:53:36.559341   setting 3 to pr_reset
+[prime_1] 11/17/26 02:53:36.559343   setting 4 to pr_reset
+[prime_1] 11/17/26 02:53:36.559349 i am leader, so sent reset proposal
+[prime_1] 11/17/26 02:53:36.560609 pr_process_reset_proposal: already stored valid proposal
+[prime_1] 1 finished recovery. incarnation = 1794884010
+[prime_1] 2 finished recovery. incarnation = 1794884011
+[prime_1] 3 finished recovery. incarnation = 1794884011
+[prime_1] 4 finished recovery. incarnation = 1794884011
+[prime_1] 11/17/26 02:53:36.564270 pr_process_reset_commit: finished reset!! view = 1
+[prime_1] 11/17/26 02:53:36.564319 called pr_resume_normal_operations
+[spines_int_1] 11/17/26 02:53:37.111711 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_1] 11/17/26 02:53:37.113088 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_1] 11/17/26 02:53:37.128135 apply_link_status_change: [2,1] --> cost = 100
+[prime_1] 11/17/26 02:53:37.566538 count: 34 - type: rtt_pong - len: 12 - modified byte: 1 from 0 to -57.
+[spines_int_1] 11/17/26 02:53:37.567373 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:53:37.567423 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:53:37.567627 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:53:37.567743 computing [1,4] for k = 1
+[prime_1] 11/17/26 02:53:37.569400 process_rtt_pong: bad dest of pong 50945
+[prime_1] 11/17/26 02:53:38.067268 count: 45 - type: rtt_pong - len: 12 - modified byte: 7 from 0 to 23.
+[spines_ext_1] 11/17/26 02:53:38.747463 generate_link_status_change for [1,5], status = 1
+[spines_ext_1] 11/17/26 02:53:38.747582 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.748247 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.748296 send_it_data_msg: it_link_send returned an error for seq 51
+[spines_ext_1] 11/17/26 02:53:38.751109 generate_link_status_change for [1,3], status = 1
+[spines_ext_1] 11/17/26 02:53:38.751197 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.754352 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.754682 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.754722 send_it_data_msg: it_link_send returned an error for seq 52
+[spines_ext_1] 11/17/26 02:53:38.756077 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.756468 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.756508 send_it_data_msg: it_link_send returned an error for seq 53
+[spines_ext_1] 11/17/26 02:53:38.777956 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.778236 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.778262 send_it_data_msg: it_link_send returned an error for seq 54
+[spines_ext_1] 11/17/26 02:53:38.792930 generate_link_status_change for [1,2], status = 1
+[spines_ext_1] 11/17/26 02:53:38.793008 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.840220 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.840602 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.840647 send_it_data_msg: it_link_send returned an error for seq 55
+[spines_ext_1] 11/17/26 02:53:38.855297 generate_link_status_change for [1,4], status = 1
+[spines_ext_1] 11/17/26 02:53:38.855369 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:53:38.896962 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.898344 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.898417 send_it_data_msg: it_link_send returned an error for seq 56
+[spines_int_1] 11/17/26 02:53:38.900508 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.904398 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.904455 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.904791 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.904849 send_it_data_msg: it_link_send returned an error for seq 57
+[spines_ext_1] 11/17/26 02:53:38.906131 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.906202 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.906550 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.906575 send_it_data_msg: it_link_send returned an error for seq 58
+[spines_ext_1] 11/17/26 02:53:38.928094 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.928175 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.928191 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.928365 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.928387 send_it_data_msg: it_link_send returned an error for seq 59
+[spines_ext_1] 11/17/26 02:53:38.990395 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.990560 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.990580 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:38.990952 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:38.990989 send_it_data_msg: it_link_send returned an error for seq 60
+[spines_int_1] 11/17/26 02:53:39.067676 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:53:39.068134 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:53:39.068399 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:53:39.068528 computing [1,4] for k = 1
+[spines_int_1] 11/17/26 02:53:39.103568 generate_link_status_change for [1,3], status = 1
+[spines_int_1] 11/17/26 02:53:39.103680 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_1] 11/17/26 02:53:39.109618 generate_link_status_change for [1,4], status = 1
+[spines_int_1] 11/17/26 02:53:39.109704 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:53:39.125715 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_1] 11/17/26 02:53:39.125761 apply_link_status_change: [2,4] --> cost = 100
+[spines_int_1] 11/17/26 02:53:39.131116 generate_link_status_change for [1,2], status = 1
+[spines_int_1] 11/17/26 02:53:39.131193 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_1] 11/17/26 02:53:39.132275 apply_link_status_change: [3,2] --> cost = 100
+[spines_int_1] 11/17/26 02:53:39.134859 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_1] 11/17/26 02:53:39.568683 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:53:39.568794 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:53:39.568887 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:53:39.569014 computing [1,4] for k = 1
+[prime_1] 11/17/26 02:53:40.067665 count: 90 - type: rtt_pong - len: 12 - modified byte: 3 from 0 to -1.
+[prime_1] 11/17/26 02:53:40.069951 count: 94 - type: rtt_measure - len: 16 - modified byte: 14 from 110 to 96.
+[spines_ext_1] 11/17/26 02:53:40.621268 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:40.621511 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:40.621663 send_it_data_msg: it_link_send returned an error for seq 61
+[spines_ext_1] 11/17/26 02:53:40.625350 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:53:40.625574 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:53:40.625594 send_it_data_msg: it_link_send returned an error for seq 62
+[prime_1] 11/17/26 02:53:41.070870 count: 116 - type: rtt_measure - len: 16 - modified byte: 5 from 0 to -111.
+[prime_1] 11/17/26 02:53:43.071898 count: 159 - type: tat_ub - len: 16 - modified byte: 12 from 101 to -102.
+[prime_1] 11/17/26 02:53:43.347042 count: 164 - type: po_request - len: 488 - modified byte: 169 from 0 to -10.
+[spines_ext_1] 11/17/26 02:53:43.387143 computing [1,5] for k = 1
+[prime_1] 11/17/26 02:53:44.636388 count: 209 - type: tat_measure - len: 16 - modified byte: 0 from 1 to 86.
+[prime_1] 11/17/26 02:53:46.148087 count: 247 - type: tat_measure - len: 16 - modified byte: 5 from 0 to -6.
+[prime_1] 11/17/26 02:53:46.347214 count: 249 - type: po_request - len: 488 - modified byte: 143 from 0 to 64.
+[prime_1] 11/17/26 02:53:48.359480 count: 308 - type: pre_prepare - len: 1892 - modified byte: 1194 from 100 to 84.
+[prime_1] 11/17/26 02:53:48.409362 leader suspicious: tat_leader 0.048359 > tat_acceptable 0.040000
+[prime_1] 11/17/26 02:53:48.409467 timestamp sec=1794884028
+[prime_1] 11/17/26 02:53:48.410441 ready for view change: 2f+k+1 new_leader view=2
+[prime_1] 11/17/26 02:53:48.410519 timestamp sec=1794884028
+[prime_1] 11/17/26 02:53:48.413631 count: 317 - type: rtt_pong - len: 12 - modified byte: 5 from 0 to -10.
+[prime_1] 11/17/26 02:53:48.416709 count: 324 - type: rb_ready - len: 180 - modified byte: 39 from 126 to 120.
+[prime_1] 11/17/26 02:53:48.419157 rb_process_echo: invalid digest - blacklist 4
+[prime_1] 11/17/26 02:53:48.419328 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 2, 0, 6, 0]
+[prime_1] 11/17/26 02:53:48.419445 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 2, 0, 6, 0]
+[prime_1] 11/17/26 02:53:48.419724 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 2, 0, 6, 0]
+[prime_1] 11/17/26 02:53:48.422263 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 2, 0, 6, 0]
+[prime_1] 11/17/26 02:53:48.427444 count: 333 - type: vc_proof - len: 140 - modified byte: 139 from 96 to 115.
+[prime_1] 11/17/26 02:53:48.435783     finished view change - now in view 2
+[prime_1] 11/17/26 02:53:48.436193 view_process_replay_commit. from 4. correct view (2), but done with vc
+[prime_1] 11/17/26 02:53:49.348785 count: 352 - type: po_request - len: 488 - modified byte: 276 from 0 to -88.
+[prime_1] 11/17/26 02:53:49.916986 count: 378 - type: rtt_measure - len: 16 - modified byte: 4 from 2 to 112.
+[prime_1] 11/17/26 02:53:51.351495 count: 410 - type: po_request - len: 488 - modified byte: 144 from 0 to 109.
+[prime_1] 11/17/26 02:53:51.888265 count: 426 - type: tat_measure - len: 16 - modified byte: 3 from 0 to 77.
+[prime_1] 11/17/26 02:53:51.913582 count: 429 - type: rtt_pong - len: 12 - modified byte: 3 from 0 to 1.
+[prime_1] 11/17/26 02:53:51.915848 count: 433 - type: rtt_measure - len: 16 - modified byte: 5 from 0 to -107.
+[prime_1] 11/17/26 02:53:54.914376 count: 511 - type: rtt_pong - len: 12 - modified byte: 3 from 0 to 21.
+[prime_1] 11/17/26 02:53:56.378906 count: 552 - type: commit - len: 148 - modified byte: 135 from 0 to 123.
+[prime_1] 11/17/26 02:53:56.917211 count: 573 - type: rtt_measure - len: 16 - modified byte: 3 from 0 to -71.
+[prime_1] 11/17/26 02:53:57.360157 count: 577 - type: po_ack - len: 188 - modified byte: 71 from 0 to -11.
+[prime_1] 11/17/26 02:53:57.413694 count: 582 - type: rtt_ping - len: 8 - modified byte: 6 from 0 to 59.
+[prime_1] 11/17/26 02:53:58.415596 count: 603 - type: rtt_pong - len: 12 - modified byte: 7 from 0 to 52.
+[prime_1] 11/17/26 02:53:58.417680 process_rtt_pong: pong (872415253) for ping that expired from 1.
+[prime_1] 11/17/26 02:53:58.418621 count: 607 - type: rtt_measure - len: 16 - modified byte: 14 from 113 to 120.
+[prime_1] 11/17/26 02:53:59.422337 count: 636 - type: rtt_measure - len: 16 - modified byte: 1 from 0 to -12.
+[prime_1] 11/17/26 02:53:59.917897 count: 642 - type: rtt_pong - len: 12 - modified byte: 7 from 0 to 114.
+[prime_1] 11/17/26 02:53:59.920209 process_rtt_pong: pong (1912602648) for ping that expired from 1.
+[prime_1] 11/17/26 02:53:59.086397 count: 667 - type: rtt_pong - len: 12 - modified byte: 0 from 1 to -125.
+[prime_1] 11/17/26 02:53:59.088264 process_rtt_pong: bad dest of pong 131
+[prime_1] 11/17/26 02:54:00.384854 count: 696 - type: proof_matrix - len: 1628 - modified byte: 218 from 0 to 53.
+[spines_ext_1] 11/17/26 02:54:00.450714 generate_link_status_change for [1,2], status = 0
+[spines_ext_1] 11/17/26 02:54:00.450788 apply_link_status_change: [1,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.451096 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.451123 send_it_data_msg: it_link_send returned an error for seq 63
+[spines_ext_1] 11/17/26 02:54:00.451149 generate_link_status_change for [1,2], status = 2
+[spines_ext_1] 11/17/26 02:54:00.451157 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.470518 apply_link_status_change: [5,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.470725 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.470773 send_it_data_msg: it_link_send returned an error for seq 64
+[spines_ext_1] 11/17/26 02:54:00.471309 apply_link_status_change: [3,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.471531 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.471549 send_it_data_msg: it_link_send returned an error for seq 65
+[spines_ext_1] 11/17/26 02:54:00.477424 apply_link_status_change: [4,1] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.477455 apply_link_status_change: [4,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.477467 apply_link_status_change: [4,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.477474 apply_link_status_change: [4,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.477652 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.477667 send_it_data_msg: it_link_send returned an error for seq 66
+[spines_ext_1] 11/17/26 02:54:00.483070 generate_link_status_change for [1,4], status = 0
+[spines_ext_1] 11/17/26 02:54:00.483148 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.483244 generate_link_status_change for [1,4], status = 2
+[spines_ext_1] 11/17/26 02:54:00.483313 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.488376 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.488510 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.488524 send_it_data_msg: it_link_send returned an error for seq 67
+[spines_int_1] 11/17/26 02:54:00.521158 apply_link_status_change: [4,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.530771 generate_link_status_change for [1,3], status = 0
+[spines_int_1] 11/17/26 02:54:00.530819 apply_link_status_change: [1,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.531065 apply_link_status_change: [3,1] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.531087 apply_link_status_change: [3,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.531151 generate_link_status_change for [1,3], status = 2
+[spines_int_1] 11/17/26 02:54:00.531162 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.532833 generate_link_status_change for [1,4], status = 0
+[spines_int_1] 11/17/26 02:54:00.532902 apply_link_status_change: [1,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.533089 generate_link_status_change for [1,4], status = 2
+[spines_int_1] 11/17/26 02:54:00.533141 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.536001 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:00.536075 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:00.536190 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:00.536300 computing [1,4] for k = 1
+[spines_int_1] 11/17/26 02:54:00.555661 generate_link_status_change for [1,2], status = 0
+[spines_int_1] 11/17/26 02:54:00.555719 apply_link_status_change: [1,2] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.555747 generate_link_status_change for [1,2], status = 2
+[spines_int_1] 11/17/26 02:54:00.555753 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.556054 apply_link_status_change: [2,1] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.556124 apply_link_status_change: [2,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.556134 apply_link_status_change: [2,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:00.556793 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:00.556865 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:00.556965 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:00.557038 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:00.562721 computing [1,5] for k = 1
+[prime_1] 11/17/26 02:54:00.589824 count: 711 - type: rtt_measure - len: 16 - modified byte: 10 from 76 to -26.
+[spines_ext_1] 11/17/26 02:54:00.593916 generate_link_status_change for [1,5], status = 0
+[spines_ext_1] 11/17/26 02:54:00.593972 apply_link_status_change: [1,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.594036 generate_link_status_change for [1,3], status = 0
+[spines_ext_1] 11/17/26 02:54:00.594048 apply_link_status_change: [1,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:00.594063 generate_link_status_change for [1,5], status = 2
+[spines_ext_1] 11/17/26 02:54:00.594067 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.594183 generate_link_status_change for [1,3], status = 2
+[spines_ext_1] 11/17/26 02:54:00.594197 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.601324 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.601358 send_it_data_msg: it_link_send returned an error for seq 68
+[spines_ext_1] 11/17/26 02:54:00.620755 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.620837 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.620854 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.621032 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.621081 send_it_data_msg: it_link_send returned an error for seq 69
+[spines_ext_1] 11/17/26 02:54:00.621355 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.621376 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.621789 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.621810 send_it_data_msg: it_link_send returned an error for seq 70
+[spines_ext_1] 11/17/26 02:54:00.627587 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.627657 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.627669 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.627673 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.627856 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.627873 send_it_data_msg: it_link_send returned an error for seq 71
+[spines_ext_1] 11/17/26 02:54:00.638659 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.638759 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.638775 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.638781 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.638935 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.638950 send_it_data_msg: it_link_send returned an error for seq 72
+[spines_int_1] 11/17/26 02:54:00.671279 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.671398 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.671419 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.681438 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.681476 apply_link_status_change: [3,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.681485 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.706291 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.706404 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.706419 apply_link_status_change: [2,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:00.743048 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:00.743128 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:00.743277 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:00.743463 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:00.770934 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.771223 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.771252 send_it_data_msg: it_link_send returned an error for seq 73
+[spines_ext_1] 11/17/26 02:54:00.771839 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.771908 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:00.772080 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.772102 send_it_data_msg: it_link_send returned an error for seq 74
+[spines_ext_1] 11/17/26 02:54:00.918642 generate_link_status_change for [1,5], status = 1
+[spines_ext_1] 11/17/26 02:54:00.918746 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:00.919835 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.919908 send_it_data_msg: it_link_send returned an error for seq 75
+[spines_ext_1] 11/17/26 02:54:00.921030 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:00.921319 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.921339 send_it_data_msg: it_link_send returned an error for seq 76
+[spines_ext_1] 11/17/26 02:54:00.921693 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:00.922199 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.922353 send_it_data_msg: it_link_send returned an error for seq 77
+[spines_ext_1] 11/17/26 02:54:00.922438 generate_link_status_change for [1,3], status = 1
+[spines_ext_1] 11/17/26 02:54:00.922459 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:00.949129 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:00.949510 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:00.949543 send_it_data_msg: it_link_send returned an error for seq 78
+[spines_ext_1] 11/17/26 02:54:00.964367 generate_link_status_change for [1,2], status = 1
+[spines_ext_1] 11/17/26 02:54:00.964460 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.011189 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.011517 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:01.011550 send_it_data_msg: it_link_send returned an error for seq 79
+[spines_ext_1] 11/17/26 02:54:01.026480 generate_link_status_change for [1,4], status = 1
+[spines_ext_1] 11/17/26 02:54:01.026599 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.068182 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.069350 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:01.069390 send_it_data_msg: it_link_send returned an error for seq 80
+[spines_ext_1] 11/17/26 02:54:01.071225 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.071313 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.071331 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.071562 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:01.071579 send_it_data_msg: it_link_send returned an error for seq 81
+[spines_int_1] 11/17/26 02:54:01.071913 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.072283 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.072303 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.072315 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.072521 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:01.072539 send_it_data_msg: it_link_send returned an error for seq 82
+[spines_int_1] 11/17/26 02:54:01.088589 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:01.088787 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:01.088942 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:01.089061 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:01.099221 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.099352 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.099425 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.099647 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:01.099666 send_it_data_msg: it_link_send returned an error for seq 83
+[spines_ext_1] 11/17/26 02:54:01.161348 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.161506 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.161530 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:01.161768 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:01.161791 send_it_data_msg: it_link_send returned an error for seq 84
+[spines_int_1] 11/17/26 02:54:01.274612 generate_link_status_change for [1,3], status = 1
+[spines_int_1] 11/17/26 02:54:01.274712 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.280752 generate_link_status_change for [1,4], status = 1
+[spines_int_1] 11/17/26 02:54:01.280881 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.283069 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.284459 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.296645 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.296835 apply_link_status_change: [2,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.302154 generate_link_status_change for [1,2], status = 1
+[spines_int_1] 11/17/26 02:54:01.302251 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.413889 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:01.413985 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:01.414191 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:01.414343 computing [1,4] for k = 1
+[spines_int_1] 11/17/26 02:54:01.433155 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.434549 apply_link_status_change: [3,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.446949 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:01.537572 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:01.537631 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:01.537736 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:01.537853 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:01.550892 computing [1,5] for k = 1
+[prime_1] 11/17/26 02:54:01.587159 count: 732 - type: rtt_pong - len: 12 - modified byte: 0 from 4 to -82.
+[prime_1] 11/17/26 02:54:02.086849 count: 743 - type: rtt_pong - len: 12 - modified byte: 9 from 0 to -104.
+[prime_1] 11/17/26 02:54:02.552948 count: 754 - type: commit - len: 148 - modified byte: 87 from 0 to -53.
+[prime_1] 11/17/26 02:54:02.590835 count: 761 - type: rtt_measure - len: 16 - modified byte: 1 from 0 to 6.
+[prime_1] 11/17/26 02:54:03.087159 count: 770 - type: rtt_pong - len: 12 - modified byte: 0 from 4 to 13.
+[prime_1] 11/17/26 02:54:03.542013 count: 782 - type: proof_matrix - len: 1628 - modified byte: 1513 from 0 to -1.
+[prime_1] 11/17/26 02:54:04.087310 count: 799 - type: rtt_pong - len: 12 - modified byte: 2 from 0 to -8.
+[prime_1] 11/17/26 02:54:04.535126 count: 808 - type: po_ack - len: 188 - modified byte: 148 from -112 to 86.
+[prime_1] 11/17/26 02:54:04.536422 digest error (update_cum_aru: 1794884011 47 1 2)
+[prime_1] 11/17/26 02:54:04.536466 digest error (update_cum_aru: 1794884011 47 1 2)
+[prime_1] 11/17/26 02:54:04.536774 digest error (update_cum_aru: 1794884011 47 1 2)
+[prime_1] 11/17/26 02:54:04.586339 count: 814 - type: rtt_ping - len: 8 - modified byte: 2 from 0 to -45.
+[prime_1] 11/17/26 02:54:04.590283 process_rtt_pong: pong (13828133) for ping that expired from 1.
+[prime_1] 11/17/26 02:54:04.590504 process_rtt_pong: pong (13828133) for ping that expired from 2.
+[prime_1] 11/17/26 02:54:04.590935 process_rtt_pong: pong (13828133) for ping that expired from 4.
+[prime_1] 11/17/26 02:54:04.591001 process_rtt_pong: pong (13828133) for ping that expired from 3.
+[prime_1] 11/17/26 02:54:04.597249 count: 819 - type: tat_ub - len: 16 - modified byte: 10 from -91 to 92.
+[prime_1] 11/17/26 02:54:05.588950 count: 844 - type: rtt_pong - len: 12 - modified byte: 4 from 39 to 53.
+[prime_1] 11/17/26 02:54:05.591705 count: 848 - type: rtt_measure - len: 16 - modified byte: 1 from 0 to 3.
+[prime_1] 11/17/26 02:54:06.590340 count: 873 - type: rtt_measure - len: 16 - modified byte: 14 from 107 to -10.
+[prime_1] 11/17/26 02:54:06.745131 count: 878 - type: po_ack - len: 764 - modified byte: 566 from 109 to -117.
+[prime_1] 11/17/26 02:54:07.092051 count: 887 - type: rtt_measure - len: 16 - modified byte: 12 from 80 to 124.
+[prime_1] 11/17/26 02:54:07.566721 count: 896 - type: prepare - len: 148 - modified byte: 2 from 0 to 27.
+[prime_1] 11/17/26 02:54:09.588346 count: 958 - type: rtt_pong - len: 12 - modified byte: 10 from 0 to 23.
+[prime_1] 11/17/26 02:54:10.091634 count: 973 - type: rtt_measure - len: 16 - modified byte: 13 from -103 to 47.
+[prime_1] 11/17/26 02:54:12.589770 count: 1045 - type: rtt_pong - len: 12 - modified byte: 2 from 0 to 46.
+[prime_1] 11/17/26 02:54:12.599958 count: 1051 - type: tat_ub - len: 16 - modified byte: 1 from 0 to 113.
+[prime_1] 11/17/26 02:54:13.090287 count: 1056 - type: rtt_pong - len: 12 - modified byte: 3 from 0 to -48.
+[prime_1] 11/17/26 02:54:13.090476 count: 1057 - type: rtt_pong - len: 12 - modified byte: 9 from 0 to 101.
+[prime_1] 11/17/26 02:54:13.538580 count: 1065 - type: po_ack - len: 156 - modified byte: 118 from 0 to -62.
+[prime_1] 11/17/26 02:54:13.570475 count: 1070 - type: prepare - len: 148 - modified byte: 89 from 0 to 114.
+[prime_1] 11/17/26 02:54:15.567387 count: 1128 - type: commit - len: 148 - modified byte: 17 from -55 to -90.
+[prime_1] 11/17/26 02:54:15.569084 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:15.569220 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:15.569314 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:15.569652 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:15.569754 commit didn't match pre-prepare while moving commit certificate.
+[prime_1] 11/17/26 02:54:16.093447 count: 1146 - type: rtt_measure - len: 16 - modified byte: 10 from -33 to 110.
+[prime_1] 11/17/26 02:54:17.594336 count: 1193 - type: rtt_measure - len: 16 - modified byte: 13 from 12 to -78.
+[prime_1] 11/17/26 02:54:18.093216 count: 1201 - type: rtt_pong - len: 12 - modified byte: 8 from 2 to -22.
+[prime_1] 11/17/26 02:54:18.591434 count: 1216 - type: rtt_pong - len: 12 - modified byte: 2 from 0 to 2.
+[prime_1] 11/17/26 02:54:19.576593 count: 1242 - type: commit - len: 148 - modified byte: 140 from 0 to -98.
+[prime_1] 11/17/26 02:54:20.591449 count: 1269 - type: rtt_ping - len: 8 - modified byte: 0 from 69 to -49.
+[prime_1] 11/17/26 02:54:20.595453 process_rtt_pong: pong (207) for ping that expired from 1.
+[prime_1] 11/17/26 02:54:20.595640 process_rtt_pong: pong (207) for ping that expired from 2.
+[prime_1] 11/17/26 02:54:20.596192 process_rtt_pong: pong (207) for ping that expired from 4.
+[prime_1] 11/17/26 02:54:20.596569 process_rtt_pong: pong (207) for ping that expired from 3.
+[prime_1] 11/17/26 02:54:21.092034 count: 1278 - type: rtt_pong - len: 12 - modified byte: 5 from 0 to 3.
+[prime_1] 11/17/26 02:54:21.571587 count: 1291 - type: commit - len: 148 - modified byte: 87 from 0 to -57.
+[prime_1] 11/17/26 02:54:22.544639 count: 1314 - type: po_ack - len: 156 - modified byte: 133 from 0 to -51.
+[prime_1] 11/17/26 02:54:22.557725 count: 1318 - type: commit - len: 148 - modified byte: 56 from 0 to 56.
+[prime_1] 11/17/26 02:54:23.096520 count: 1340 - type: rtt_measure - len: 16 - modified byte: 14 from 113 to 118.
+[prime_1] 11/17/26 02:54:24.593068 count: 1383 - type: rtt_pong - len: 12 - modified byte: 7 from 0 to -3.
+[prime_1] 11/17/26 02:54:24.751880 count: 1392 - type: po_ack - len: 764 - modified byte: 550 from 0 to -75.
+[prime_1] 11/17/26 02:54:25.558645 count: 1407 - type: proof_matrix - len: 1628 - modified byte: 1466 from 0 to -72.
+[prime_1] 11/17/26 02:54:27.289729 count: 1507 - type: rtt_pong - len: 12 - modified byte: 9 from 0 to 107.
+[prime_1] 11/17/26 02:54:27.297739 count: 1513 - type: tat_ub - len: 16 - modified byte: 15 from 63 to -49.
+[prime_1] 11/17/26 02:54:27.790227 count: 1517 - type: rtt_pong - len: 12 - modified byte: 1 from 0 to -5.
+[prime_1] 11/17/26 02:54:27.791616 count: 1519 - type: rtt_measure - len: 16 - modified byte: 3 from 0 to 27.
+[prime_1] 11/17/26 02:54:27.792232 count: 1521 - type: rtt_measure - len: 16 - modified byte: 12 from 55 to 79.
+[prime_1] 11/17/26 02:54:27.793569 process_rtt_measure: bad dest of pong 452984833
+[spines_ext_1] 11/17/26 02:54:28.674456 apply_link_status_change: [5,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.674746 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.675114 send_it_data_msg: it_link_send returned an error for seq 85
+[spines_ext_1] 11/17/26 02:54:28.675179 apply_link_status_change: [3,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.675195 apply_link_status_change: [3,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.675424 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.675440 send_it_data_msg: it_link_send returned an error for seq 86
+[spines_ext_1] 11/17/26 02:54:28.679108 generate_link_status_change for [1,2], status = 0
+[spines_ext_1] 11/17/26 02:54:28.679172 apply_link_status_change: [1,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.679493 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.679515 send_it_data_msg: it_link_send returned an error for seq 87
+[spines_ext_1] 11/17/26 02:54:28.679537 generate_link_status_change for [1,2], status = 2
+[spines_ext_1] 11/17/26 02:54:28.679545 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.707075 apply_link_status_change: [4,1] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.707109 apply_link_status_change: [4,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.707118 apply_link_status_change: [4,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.707125 apply_link_status_change: [4,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.707266 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.707281 send_it_data_msg: it_link_send returned an error for seq 88
+[spines_ext_1] 11/17/26 02:54:28.707857 generate_link_status_change for [1,4], status = 0
+[spines_ext_1] 11/17/26 02:54:28.707905 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.707940 generate_link_status_change for [1,4], status = 2
+[spines_ext_1] 11/17/26 02:54:28.707953 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.717314 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.717527 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.717623 send_it_data_msg: it_link_send returned an error for seq 89
+[spines_int_1] 11/17/26 02:54:28.755661 apply_link_status_change: [4,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.757241 generate_link_status_change for [1,3], status = 0
+[spines_int_1] 11/17/26 02:54:28.757290 apply_link_status_change: [1,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.757344 generate_link_status_change for [1,4], status = 0
+[spines_int_1] 11/17/26 02:54:28.757358 apply_link_status_change: [1,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.757477 generate_link_status_change for [1,3], status = 2
+[spines_int_1] 11/17/26 02:54:28.757493 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.757508 generate_link_status_change for [1,4], status = 2
+[spines_int_1] 11/17/26 02:54:28.757516 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.757905 apply_link_status_change: [3,1] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.757923 apply_link_status_change: [3,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.761249 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:28.769363 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:28.769674 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:28.769868 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:28.776529 computing [1,5] for k = 1
+[spines_int_1] 11/17/26 02:54:28.779906 generate_link_status_change for [1,2], status = 0
+[spines_int_1] 11/17/26 02:54:28.779975 apply_link_status_change: [1,2] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.780011 generate_link_status_change for [1,2], status = 2
+[spines_int_1] 11/17/26 02:54:28.780025 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.781159 apply_link_status_change: [2,1] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.781225 apply_link_status_change: [2,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.781244 apply_link_status_change: [2,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:28.790259 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:28.790324 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:28.790426 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:28.790571 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:28.823793 generate_link_status_change for [1,5], status = 0
+[spines_ext_1] 11/17/26 02:54:28.823884 apply_link_status_change: [1,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.823971 generate_link_status_change for [1,3], status = 0
+[spines_ext_1] 11/17/26 02:54:28.823985 apply_link_status_change: [1,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:28.824003 generate_link_status_change for [1,5], status = 2
+[spines_ext_1] 11/17/26 02:54:28.824008 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824156 generate_link_status_change for [1,3], status = 2
+[spines_ext_1] 11/17/26 02:54:28.824208 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824624 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824672 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824685 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824692 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824765 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824777 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824783 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824790 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.824901 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.824913 send_it_data_msg: it_link_send returned an error for seq 90
+[spines_ext_1] 11/17/26 02:54:28.825482 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.825504 send_it_data_msg: it_link_send returned an error for seq 91
+[spines_ext_1] 11/17/26 02:54:28.829771 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.829802 send_it_data_msg: it_link_send returned an error for seq 92
+[spines_ext_1] 11/17/26 02:54:28.856927 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.857007 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.857022 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.857029 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.857286 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.857308 send_it_data_msg: it_link_send returned an error for seq 93
+[spines_ext_1] 11/17/26 02:54:28.867415 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.867499 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.867514 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.867522 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:28.867733 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.867754 send_it_data_msg: it_link_send returned an error for seq 94
+[spines_int_1] 11/17/26 02:54:28.905902 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.905983 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.905995 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.907973 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.908013 apply_link_status_change: [3,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.908023 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.931254 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.931331 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.931343 apply_link_status_change: [2,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:28.947151 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:28.947265 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:28.947435 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:28.947712 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:28.988461 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:28.988725 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.988768 send_it_data_msg: it_link_send returned an error for seq 95
+[spines_ext_1] 11/17/26 02:54:28.992184 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:28.992387 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:28.992412 send_it_data_msg: it_link_send returned an error for seq 96
+[spines_ext_1] 11/17/26 02:54:29.114086 generate_link_status_change for [1,5], status = 1
+[spines_ext_1] 11/17/26 02:54:29.114181 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.114648 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.114677 send_it_data_msg: it_link_send returned an error for seq 97
+[spines_ext_1] 11/17/26 02:54:29.117386 generate_link_status_change for [1,3], status = 1
+[spines_ext_1] 11/17/26 02:54:29.117450 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.138563 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.138742 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.138765 send_it_data_msg: it_link_send returned an error for seq 98
+[spines_ext_1] 11/17/26 02:54:29.142258 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.142411 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.142428 send_it_data_msg: it_link_send returned an error for seq 99
+[spines_ext_1] 11/17/26 02:54:29.144439 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.144812 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.144840 send_it_data_msg: it_link_send returned an error for seq 100
+[spines_ext_1] 11/17/26 02:54:29.159743 generate_link_status_change for [1,2], status = 1
+[spines_ext_1] 11/17/26 02:54:29.159847 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.205914 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.206116 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.206144 send_it_data_msg: it_link_send returned an error for seq 101
+[spines_ext_1] 11/17/26 02:54:29.221695 generate_link_status_change for [1,4], status = 1
+[spines_ext_1] 11/17/26 02:54:29.221762 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.263780 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.264711 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.264743 send_it_data_msg: it_link_send returned an error for seq 102
+[spines_int_1] 11/17/26 02:54:29.266903 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.288742 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.288826 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.288985 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.289011 send_it_data_msg: it_link_send returned an error for seq 103
+[spines_int_1] 11/17/26 02:54:29.291211 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:29.291308 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:29.291417 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:29.291551 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:29.292398 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.292448 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.292595 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.292609 send_it_data_msg: it_link_send returned an error for seq 104
+[spines_ext_1] 11/17/26 02:54:29.294552 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.294603 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.294614 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.294754 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.294767 send_it_data_msg: it_link_send returned an error for seq 105
+[spines_ext_1] 11/17/26 02:54:29.356145 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.356223 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.356238 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:29.356369 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:29.356383 send_it_data_msg: it_link_send returned an error for seq 106
+[spines_int_1] 11/17/26 02:54:29.469461 generate_link_status_change for [1,3], status = 1
+[spines_int_1] 11/17/26 02:54:29.469573 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.476098 generate_link_status_change for [1,4], status = 1
+[spines_int_1] 11/17/26 02:54:29.476165 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.478345 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.479619 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.492506 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.492589 apply_link_status_change: [2,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.497509 generate_link_status_change for [1,2], status = 1
+[spines_int_1] 11/17/26 02:54:29.497605 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.628414 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.629724 apply_link_status_change: [3,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:29.642525 apply_link_status_change: [2,1] --> cost = 100
+[prime_1] 11/17/26 02:54:29.707539 count: 1565 - type: tat_measure - len: 16 - modified byte: 7 from 0 to -57.
+[spines_int_1] 11/17/26 02:54:29.709083 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:29.709178 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:29.709297 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:29.709440 computing [1,4] for k = 1
+[prime_1] 11/17/26 02:54:29.744224 count: 1566 - type: po_ack - len: 156 - modified byte: 70 from 0 to 61.
+[spines_ext_1] 11/17/26 02:54:29.763064 computing [1,5] for k = 1
+[prime_1] 11/17/26 02:54:29.793243 count: 1580 - type: rtt_measure - len: 16 - modified byte: 12 from -110 to 96.
+[prime_1] 11/17/26 02:54:30.290432 count: 1586 - type: rtt_pong - len: 12 - modified byte: 11 from 0 to 50.
+[prime_1] 11/17/26 02:54:30.290846 count: 1588 - type: rtt_pong - len: 12 - modified byte: 5 from 0 to -75.
+[prime_1] 11/17/26 02:54:30.292780 count: 1592 - type: rtt_measure - len: 16 - modified byte: 5 from 0 to -74.
+[prime_1] 11/17/26 02:54:30.792698 count: 1603 - type: rtt_measure - len: 16 - modified byte: 0 from 1 to 123.
+[prime_1] 11/17/26 02:54:30.794125 process_rtt_measure: bad dest of pong 123
+[prime_1] 11/17/26 02:54:31.290862 count: 1612 - type: rtt_pong - len: 12 - modified byte: 4 from 94 to -121.
+[prime_1] 11/17/26 02:54:31.293155 process_rtt_pong: pong (135) for ping that expired from 1.
+[prime_1] 11/17/26 02:54:32.291345 count: 1642 - type: rtt_pong - len: 12 - modified byte: 7 from 0 to -82.
+[prime_1] 11/17/26 02:54:32.793735 count: 1662 - type: rtt_measure - len: 16 - modified byte: 5 from 0 to -69.
+[prime_1] 11/17/26 02:54:33.288907 count: 1668 - type: rtt_ping - len: 8 - modified byte: 6 from 0 to -126.
+[prime_1] 11/17/26 02:54:33.752591 count: 1675 - type: po_ack - len: 156 - modified byte: 17 from -63 to 17.
+[prime_1] 11/17/26 02:54:34.753349 count: 1703 - type: po_ack - len: 156 - modified byte: 152 from -46 to 58.
+[prime_1] 11/17/26 02:54:34.754746 digest error (update_cum_aru: 1794884011 112 1 2)
+[prime_1] 11/17/26 02:54:34.754874 digest error (update_cum_aru: 1794884011 112 1 2)
+[prime_1] 11/17/26 02:54:34.793053 count: 1713 - type: rtt_measure - len: 16 - modified byte: 15 from 63 to -46.
+[prime_1] 11/17/26 02:54:36.292495 count: 1753 - type: rtt_pong - len: 12 - modified byte: 0 from 4 to -56.
+[prime_1] 11/17/26 02:54:36.294077 count: 1755 - type: rtt_measure - len: 16 - modified byte: 3 from 0 to 82.
+[prime_1] 11/17/26 02:54:36.790048 count: 1764 - type: rtt_ping - len: 8 - modified byte: 6 from 0 to 119.
+[prime_1] 11/17/26 02:54:38.294421 count: 1802 - type: rtt_measure - len: 16 - modified byte: 8 from -110 to -102.
+[prime_1] 11/17/26 02:54:38.756505 count: 1809 - type: po_ack - len: 156 - modified byte: 151 from -4 to -61.
+[prime_1] 11/17/26 02:54:39.795236 count: 1847 - type: rtt_pong - len: 12 - modified byte: 6 from 0 to -26.
+[prime_1] 11/17/26 02:54:40.294132 count: 1857 - type: rtt_pong - len: 12 - modified byte: 0 from 3 to -29.
+[prime_1] 11/17/26 02:54:40.756795 count: 1866 - type: po_ack - len: 156 - modified byte: 51 from 0 to -75.
+[prime_1] 11/17/26 02:54:41.291578 count: 1882 - type: rtt_ping - len: 8 - modified byte: 0 from 114 to 4.
+[prime_1] 11/17/26 02:54:41.295166 process_rtt_pong: pong (4) for ping that expired from 1.
+[prime_1] 11/17/26 02:54:41.295921 process_rtt_pong: pong (4) for ping that expired from 4.
+[prime_1] 11/17/26 02:54:41.296040 process_rtt_pong: pong (4) for ping that expired from 2.
+[prime_1] 11/17/26 02:54:41.296065 process_rtt_pong: pong (4) for ping that expired from 3.
+[prime_1] 11/17/26 02:54:41.763418 count: 1892 - type: commit - len: 148 - modified byte: 83 from 0 to -124.
+[prime_1] 11/17/26 02:54:42.769638 count: 1920 - type: commit - len: 148 - modified byte: 73 from 0 to 5.
+[prime_1] 11/17/26 02:54:43.294094 count: 1938 - type: rtt_pong - len: 12 - modified byte: 1 from 0 to -58.
+[prime_1] 11/17/26 02:54:43.796279 count: 1956 - type: rtt_measure - len: 16 - modified byte: 4 from 2 to -105.
+[prime_1] 11/17/26 02:54:43.796512 count: 1957 - type: rtt_measure - len: 16 - modified byte: 1 from 0 to 117.
+[prime_1] 11/17/26 02:54:44.296111 count: 1965 - type: rtt_pong - len: 12 - modified byte: 9 from 0 to -96.
+[prime_1] 11/17/26 02:54:44.297897 count: 1966 - type: rtt_measure - len: 16 - modified byte: 6 from 0 to -9.
+[prime_1] 11/17/26 02:54:44.952405 count: 1989 - type: po_ack - len: 764 - modified byte: 612 from 16 to -1.
+[prime_1] 11/17/26 02:54:45.773870 count: 2005 - type: commit - len: 148 - modified byte: 19 from 17 to -41.
+[prime_1] 11/17/26 02:54:45.775423 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:45.775741 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:45.775827 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:45.775918 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:45.776003 commit didn't match pre-prepare while moving commit certificate.
+[prime_1] 11/17/26 02:54:45.796942 count: 2012 - type: rtt_measure - len: 16 - modified byte: 4 from 2 to -122.
+[prime_1] 11/17/26 02:54:45.797706 count: 2014 - type: rtt_measure - len: 16 - modified byte: 6 from 0 to 34.
+[prime_1] 11/17/26 02:54:46.293239 count: 2017 - type: rtt_ping - len: 8 - modified byte: 2 from 0 to 47.
+[prime_1] 11/17/26 02:54:46.295138 count: 2020 - type: rtt_pong - len: 12 - modified byte: 6 from 0 to -74.
+[prime_1] 11/17/26 02:54:46.296560 process_rtt_pong: pong (3080316) for ping that expired from 1.
+[prime_1] 11/17/26 02:54:46.296977 process_rtt_pong: pong (3080316) for ping that expired from 3.
+[prime_1] 11/17/26 02:54:46.297046 process_rtt_pong: pong (3080316) for ping that expired from 4.
+[prime_1] 11/17/26 02:54:46.297080 process_rtt_pong: pong (3080316) for ping that expired from 2.
+[prime_1] 11/17/26 02:54:47.295296 count: 2045 - type: rtt_pong - len: 12 - modified byte: 4 from 126 to -111.
+[prime_1] 11/17/26 02:54:47.295781 count: 2047 - type: rtt_pong - len: 12 - modified byte: 3 from 0 to 2.
+[prime_1] 11/17/26 02:54:47.297214 process_rtt_pong: pong (145) for ping that expired from 1.
+[prime_1] 11/17/26 02:54:47.297807 count: 2050 - type: rtt_measure - len: 16 - modified byte: 12 from 39 to -29.
+[prime_1] 11/17/26 02:54:47.795117 count: 2061 - type: rtt_pong - len: 12 - modified byte: 6 from 0 to 85.
+[prime_1] 11/17/26 02:54:47.795378 count: 2062 - type: rtt_pong - len: 12 - modified byte: 7 from 0 to -50.
+[prime_1] 11/17/26 02:54:47.797146 process_rtt_pong: pong (5570687) for ping that expired from 1.
+[prime_1] 11/17/26 02:54:47.799007 count: 2066 - type: rtt_measure - len: 16 - modified byte: 15 from 63 to -103.
+[prime_1] 11/17/26 02:54:49.796158 count: 2114 - type: rtt_pong - len: 12 - modified byte: 9 from 0 to 106.
+[prime_1] 11/17/26 02:54:50.296098 count: 2126 - type: rtt_pong - len: 12 - modified byte: 0 from 4 to 3.
+[prime_1] 11/17/26 02:54:50.297410 count: 2127 - type: rtt_measure - len: 16 - modified byte: 14 from 103 to -97.
+[prime_1] 11/17/26 02:54:51.303949 count: 2158 - type: tat_ub - len: 16 - modified byte: 9 from -50 to -117.
+[prime_1] 11/17/26 02:54:51.796974 count: 2168 - type: rtt_pong - len: 12 - modified byte: 5 from 0 to 127.
+[prime_1] 11/17/26 02:54:52.783420 count: 2189 - type: commit - len: 148 - modified byte: 1 from 0 to -112.
+[prime_1] 11/17/26 02:54:52.956124 count: 2202 - type: tat_measure - len: 16 - modified byte: 1 from 0 to 106.
+[prime_1] 11/17/26 02:54:54.778259 count: 2245 - type: commit - len: 148 - modified byte: 12 from -3 to 24.
+[prime_1] 11/17/26 02:54:54.779584 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:54.779764 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:54.779889 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:54.779951 commit didn't match pre-prepare
+[prime_1] 11/17/26 02:54:54.779994 commit didn't match pre-prepare while moving commit certificate.
+[prime_1] 11/17/26 02:54:54.797422 count: 2249 - type: rtt_pong - len: 12 - modified byte: 3 from 0 to -123.
+[prime_1] 11/17/26 02:54:56.799676 count: 2304 - type: rtt_measure - len: 16 - modified byte: 15 from 63 to -80.
+[prime_1] 11/17/26 02:54:55.441840 count: 2318 - type: rtt_measure - len: 16 - modified byte: 11 from -72 to 0.
+[prime_1] 11/17/26 02:54:56.785955 count: 2342 - type: proof_matrix - len: 1628 - modified byte: 1195 from 0 to 107.
+[spines_ext_1] 11/17/26 02:54:56.802103 generate_link_status_change for [1,5], status = 0
+[spines_ext_1] 11/17/26 02:54:56.802175 apply_link_status_change: [1,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.802260 generate_link_status_change for [1,3], status = 0
+[spines_ext_1] 11/17/26 02:54:56.802272 apply_link_status_change: [1,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.802722 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:56.802743 send_it_data_msg: it_link_send returned an error for seq 107
+[spines_ext_1] 11/17/26 02:54:56.802764 generate_link_status_change for [1,5], status = 2
+[spines_ext_1] 11/17/26 02:54:56.802772 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.802785 generate_link_status_change for [1,3], status = 2
+[spines_ext_1] 11/17/26 02:54:56.802790 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.811455 computing [1,5] for k = 1
+[spines_ext_1] 11/17/26 02:54:56.812085 apply_link_status_change: [2,1] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.812174 apply_link_status_change: [2,3] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.812183 apply_link_status_change: [2,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.812344 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:56.812356 send_it_data_msg: it_link_send returned an error for seq 108
+[spines_ext_1] 11/17/26 02:54:56.849683 apply_link_status_change: [5,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.849865 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:56.849879 send_it_data_msg: it_link_send returned an error for seq 109
+[spines_ext_1] 11/17/26 02:54:56.849900 apply_link_status_change: [3,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.849906 apply_link_status_change: [3,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.850111 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:56.850125 send_it_data_msg: it_link_send returned an error for seq 110
+[spines_ext_1] 11/17/26 02:54:56.851750 generate_link_status_change for [1,2], status = 0
+[spines_ext_1] 11/17/26 02:54:56.851801 apply_link_status_change: [1,2] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.851863 generate_link_status_change for [1,2], status = 2
+[spines_ext_1] 11/17/26 02:54:56.851873 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.876031 generate_link_status_change for [1,4], status = 0
+[spines_ext_1] 11/17/26 02:54:56.876102 apply_link_status_change: [1,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.876137 generate_link_status_change for [1,4], status = 2
+[spines_ext_1] 11/17/26 02:54:56.876148 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.876714 apply_link_status_change: [4,5] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.876979 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:56.876998 send_it_data_msg: it_link_send returned an error for seq 111
+[prime_1] 11/17/26 02:54:56.903077 count: 2346 - type: po_ack - len: 156 - modified byte: 23 from 0 to -92.
+[spines_int_1] 11/17/26 02:54:56.927582 generate_link_status_change for [1,3], status = 0
+[spines_int_1] 11/17/26 02:54:56.927643 apply_link_status_change: [1,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:56.927687 generate_link_status_change for [1,4], status = 0
+[spines_int_1] 11/17/26 02:54:56.927698 apply_link_status_change: [1,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:56.927793 apply_link_status_change: [4,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:56.927876 apply_link_status_change: [3,4] --> cost = -1
+[spines_int_1] 11/17/26 02:54:56.927939 generate_link_status_change for [1,4], status = 2
+[spines_int_1] 11/17/26 02:54:56.927949 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:56.927991 generate_link_status_change for [1,3], status = 2
+[spines_int_1] 11/17/26 02:54:56.928002 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:56.928623 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:56.928684 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:56.928844 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:56.928931 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:56.931395 computing [1,5] for k = 1
+[prime_1] 11/17/26 02:54:56.936728 count: 2353 - type: rtt_pong - len: 12 - modified byte: 7 from 0 to 126.
+[spines_int_1] 11/17/26 02:54:56.948883 generate_link_status_change for [1,2], status = 0
+[spines_int_1] 11/17/26 02:54:56.948935 apply_link_status_change: [1,2] --> cost = -1
+[spines_int_1] 11/17/26 02:54:56.948966 generate_link_status_change for [1,2], status = 2
+[spines_int_1] 11/17/26 02:54:56.948976 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:56.949865 apply_link_status_change: [2,1] --> cost = -1
+[spines_int_1] 11/17/26 02:54:56.949905 apply_link_status_change: [2,3] --> cost = -1
+[spines_int_1] 11/17/26 02:54:56.949916 apply_link_status_change: [2,4] --> cost = -1
+[spines_ext_1] 11/17/26 02:54:56.952696 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:56.952727 send_it_data_msg: it_link_send returned an error for seq 112
+[spines_ext_1] 11/17/26 02:54:56.962385 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.962455 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.962468 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.962475 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.962610 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:56.962623 send_it_data_msg: it_link_send returned an error for seq 113
+[spines_int_1] 11/17/26 02:54:56.999923 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:56.999995 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:57.000106 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:57.000162 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:56.999957 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:56.999996 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.000005 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.000011 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.000606 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.000629 send_it_data_msg: it_link_send returned an error for seq 114
+[spines_ext_1] 11/17/26 02:54:57.000668 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.000682 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.000690 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.000695 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.000895 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.001296 send_it_data_msg: it_link_send returned an error for seq 115
+[spines_ext_1] 11/17/26 02:54:57.026464 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.026531 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.026545 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.026550 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_1] 11/17/26 02:54:57.027027 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.027098 send_it_data_msg: it_link_send returned an error for seq 116
+[spines_int_1] 11/17/26 02:54:57.077864 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.077946 apply_link_status_change: [3,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.077961 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.078120 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.078133 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.078139 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.096814 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:57.096896 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:57.097066 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:57.097158 computing [1,4] for k = 1
+[spines_int_1] 11/17/26 02:54:57.100100 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.100163 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.100251 apply_link_status_change: [2,4] --> cost = 10100
+[spines_int_1] 11/17/26 02:54:57.100366 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:57.100424 computing [1,4] for k = 1
+[spines_int_1] 11/17/26 02:54:57.100509 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:57.100532 computing [1,2] for k = 1
+[spines_ext_1] 11/17/26 02:54:57.149978 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.150156 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.150646 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.150735 send_it_data_msg: it_link_send returned an error for seq 117
+[spines_ext_1] 11/17/26 02:54:57.151059 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.151167 send_it_data_msg: it_link_send returned an error for seq 118
+[spines_ext_1] 11/17/26 02:54:57.255867 generate_link_status_change for [1,5], status = 1
+[spines_ext_1] 11/17/26 02:54:57.255951 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.256365 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.256386 send_it_data_msg: it_link_send returned an error for seq 119
+[spines_ext_1] 11/17/26 02:54:57.259004 generate_link_status_change for [1,3], status = 1
+[spines_ext_1] 11/17/26 02:54:57.259048 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.285999 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.286206 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.286247 send_it_data_msg: it_link_send returned an error for seq 120
+[spines_ext_1] 11/17/26 02:54:57.300080 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.300131 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.300233 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.300251 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.300699 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.300741 send_it_data_msg: it_link_send returned an error for seq 121
+[spines_ext_1] 11/17/26 02:54:57.301316 generate_link_status_change for [1,2], status = 1
+[spines_ext_1] 11/17/26 02:54:57.301383 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.301431 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.301444 send_it_data_msg: it_link_send returned an error for seq 122
+[spines_ext_1] 11/17/26 02:54:57.347344 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.347558 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.347588 send_it_data_msg: it_link_send returned an error for seq 123
+[spines_ext_1] 11/17/26 02:54:57.363399 generate_link_status_change for [1,4], status = 1
+[spines_ext_1] 11/17/26 02:54:57.363479 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.405436 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.406749 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.406780 send_it_data_msg: it_link_send returned an error for seq 124
+[spines_int_1] 11/17/26 02:54:57.408616 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.436252 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.436328 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.436339 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.436483 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.436503 send_it_data_msg: it_link_send returned an error for seq 125
+[spines_int_1] 11/17/26 02:54:57.438580 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:57.438666 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:57.438883 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:57.438988 computing [1,4] for k = 1
+[prime_1] 11/17/26 02:54:57.440240 count: 2369 - type: rtt_measure - len: 16 - modified byte: 13 from 58 to -16.
+[spines_ext_1] 11/17/26 02:54:57.450042 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.450158 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.450788 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.450812 send_it_data_msg: it_link_send returned an error for seq 126
+[spines_ext_1] 11/17/26 02:54:57.451503 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.451552 send_it_data_msg: it_link_send returned an error for seq 127
+[spines_ext_1] 11/17/26 02:54:57.497427 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.497519 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.497531 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 11/17/26 02:54:57.497746 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 11/17/26 02:54:57.497769 send_it_data_msg: it_link_send returned an error for seq 128
+[spines_int_1] 11/17/26 02:54:57.610808 generate_link_status_change for [1,3], status = 1
+[spines_int_1] 11/17/26 02:54:57.610924 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.617340 generate_link_status_change for [1,4], status = 1
+[spines_int_1] 11/17/26 02:54:57.617440 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.619842 apply_link_status_change: [4,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.621062 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.633842 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.633958 apply_link_status_change: [2,4] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.638830 generate_link_status_change for [1,2], status = 1
+[spines_int_1] 11/17/26 02:54:57.638926 apply_link_status_change: [1,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.769856 apply_link_status_change: [4,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.771132 apply_link_status_change: [3,2] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.783858 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_1] 11/17/26 02:54:57.906670 computing [1,1] for k = 1
+[spines_int_1] 11/17/26 02:54:57.906818 computing [1,2] for k = 1
+[spines_int_1] 11/17/26 02:54:57.906966 computing [1,3] for k = 1
+[spines_int_1] 11/17/26 02:54:57.907139 computing [1,4] for k = 1
+[spines_ext_1] 11/17/26 02:54:57.939989 computing [1,5] for k = 1
+[prime_1] 11/17/26 02:54:58.510406 count: 2402 - type: tat_measure - len: 16 - modified byte: 0 from 2 to 64.
+[prime_1] 11/17/26 02:54:59.439522 count: 2421 - type: rtt_pong - len: 12 - modified byte: 2 from 0 to -108.
+[prime_1] 11/17/26 02:54:59.442131 process_rtt_pong: bad dest of pong 9699329
+[prime_1] 11/17/26 02:54:59.517541 count: 2428 - type: tat_measure - len: 16 - modified byte: 8 from 67 to 63.
+[prime_1] 11/17/26 02:54:59.941413 count: 2442 - type: rtt_measure - len: 16 - modified byte: 14 from 112 to 84.
+[prime_1] 11/17/26 02:55:00.439334 count: 2447 - type: rtt_pong - len: 12 - modified byte: 1 from 0 to 123.
+[prime_1] 11/17/26 02:55:00.440848 process_rtt_pong: bad dest of pong 31489
+[prime_1] 11/17/26 02:55:00.936066 count: 2460 - type: prepare - len: 148 - modified byte: 40 from -85 to -126.
+[prime_1] 		mine = [1794884010, 1794884011, 1794884011, 1794884011, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]
+[prime_1] 		prep = [1794884010, 1794884011, 1794884011, 1794883970, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]
+[prime_1] 11/17/26 02:55:00.939609 count: 2466 - type: rtt_pong - len: 12 - modified byte: 4 from -99 to -125.
+[prime_1] 11/17/26 02:55:00.942925 count: 2470 - type: rtt_measure - len: 16 - modified byte: 2 from 0 to 42.
+[prime_1] 11/17/26 02:55:01.029024 count: 2472 - type: tat_measure - len: 16 - modified byte: 4 from 0 to 125.
+[prime_1] 11/17/26 02:55:01.439851 count: 2478 - type: rtt_pong - len: 12 - modified byte: 3 from 0 to -93.
+[prime_1] 11/17/26 02:55:01.937910 count: 2490 - type: rtt_ping - len: 8 - modified byte: 5 from 0 to 37.
+[prime_1] 11/17/26 02:55:02.442167 count: 2502 - type: rtt_pong - len: 12 - modified byte: 4 from -96 to -102.
+[prime_1] 11/17/26 02:55:03.440493 count: 2527 - type: rtt_pong - len: 12 - modified byte: 0 from 1 to -109.
+[prime_1] 11/17/26 02:55:03.442333 process_rtt_pong: bad dest of pong 147
+[prime_1] 11/17/26 02:55:05.948057 count: 2600 - type: tat_ub - len: 16 - modified byte: 12 from -5 to -59.
+[prime_1] 11/17/26 02:55:06.444670 count: 2609 - type: rtt_measure - len: 16 - modified byte: 13 from 91 to 35.
+[prime_1] 11/17/26 02:55:08.445025 count: 2662 - type: rtt_measure - len: 16 - modified byte: 7 from 0 to 103.
+[prime_1] 11/17/26 02:55:08.446949 count: 2663 - type: rtt_measure - len: 16 - modified byte: 5 from 0 to 22.
+[prime_1] 11/17/26 02:55:09.100551 count: 2684 - type: po_ack - len: 764 - modified byte: 523 from 26 to 103.
+[prime_1] 11/17/26 02:55:09.446142 count: 2690 - type: rtt_pong - len: 12 - modified byte: 0 from 3 to 112.
+[prime_1] 11/17/26 02:55:09.449047 count: 2694 - type: tat_ub - len: 16 - modified byte: 7 from 0 to 99.
+[prime_1] 11/17/26 02:55:09.942366 count: 2701 - type: rtt_ping - len: 8 - modified byte: 4 from 2 to 5.
+[prime_1] 11/17/26 02:55:10.946900 count: 2727 - type: rtt_measure - len: 16 - modified byte: 14 from 113 to -119.
+[prime_1] 11/17/26 02:55:11.946957 count: 2755 - type: rtt_measure - len: 16 - modified byte: 12 from -72 to 109.
+[prime_1] 11/17/26 02:55:14.943988 count: 2829 - type: prepare - len: 148 - modified byte: 103 from 0 to 90.
+[prime_1] 11/17/26 02:55:14.947897 count: 2833 - type: rtt_pong - len: 12 - modified byte: 1 from 0 to -117.
+[prime_1] 11/17/26 02:55:14.954096 count: 2838 - type: rtt_measure - len: 16 - modified byte: 5 from 0 to 1.
+[prime_1] 11/17/26 02:55:15.950014 count: 2862 - type: rtt_measure - len: 16 - modified byte: 3 from 0 to 71.
+[prime_1] 11/17/26 02:55:15.953540 process_rtt_measure: bad dest of pong 1191182337
+[prime_1] 11/17/26 02:55:16.945821 count: 2884 - type: rtt_pong - len: 12 - modified byte: 8 from 2 to 116.
+

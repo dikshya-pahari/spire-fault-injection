@@ -1,0 +1,1273 @@
+/===========================================================================\
+| spines                                                                    |
+| copyright (c) 2003 - 2024 johns hopkins university                        |
+| all rights reserved.                                                      |
+|                                                                           |
+| spines is licensed under the spines open-source license.                  |
+| you may only use this software in compliance with the license.            |
+| a copy of the license can be found at http://www.spines.org/license.txt   |
+|                                                                           |
+| creators:                                                                 |
+|    yair amir                 yairamir@cs.jhu.edu                          |
+|    claudiu danilov           claudiu@cs.jhu.edu                           |
+|    john lane schultz         jschultz@spreadconcepts.com                  |
+|    daniel obenshain          dano@cs.jhu.edu                              |
+|    thomas tantillo           tantillo@cs.jhu.edu                          |
+|    amy babay                 babay@cs.jhu.edu                             |
+|                                                                           |
+| major contributors:                                                       |
+|    john lane                 johnlane@cs.jhu.edu                          |
+|    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+|    nilo rivera                nrivera@cs.jhu.edu                           |
+|                                                                           |
+| contributors:                                                             |
+|    sahiti bommareddy         sahiti@jhu.edu                               |
+|                                                                           |
+|                                                                           |
+| www:     www.spines.org      www.dsn.jhu.edu                              |
+| contact: spines@spines.org                                                |
+|                                                                           |
+| version 5.7, built february 29, 2024                                      |
+|                                                                           |
+| this product uses software developed by spread concepts llc for use       |
+| in the spread toolkit. for more information about spread,                 |
+| see http://www.spread.org                                                 |
+\===========================================================================/
+
+09/24/26 19:15:15.757271 init_my_node: local identifier = 192.168.101.102
+09/24/26 19:15:15.757578 conf_load_conf_file: using file: spines_ext.conf
+09/24/26 19:15:15.757682 conf_set_it_crypto: changed crypto to true
+09/24/26 19:15:15.757745 conf_set_rr_crypto: changed crypto to false
+/===========================================================================\
+| spines                                                                    |
+| copyright (c) 2003 - 2024 johns hopkins university                        |
+| all rights reserved.                                                      |
+|                                                                           |
+| spines is licensed under the spines open-source license.                  |
+| you may only use this software in compliance with the license.            |
+| a copy of the license can be found at http://www.spines.org/license.txt   |
+|                                                                           |
+| creators:                                                                 |
+|    yair amir                 yairamir@cs.jhu.edu                          |
+|    claudiu danilov           claudiu@cs.jhu.edu                           |
+|    john lane schultz         jschultz@spreadconcepts.com                  |
+|    daniel obenshain          dano@cs.jhu.edu                              |
+|    thomas tantillo           tantillo@cs.jhu.edu                          |
+|    amy babay                 babay@cs.jhu.edu                             |
+|                                                                           |
+| major contributors:                                                       |
+|    john lane                 johnlane@cs.jhu.edu                          |
+|    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+|    nilo rivera                nrivera@cs.jhu.edu                           |
+|                                                                           |
+| contributors:                                                             |
+|    sahiti bommareddy         sahiti@jhu.edu                               |
+|                                                                           |
+|                                                                           |
+| www:     www.spines.org      www.dsn.jhu.edu                              |
+| contact: spines@spines.org                                                |
+|                                                                           |
+| version 5.7, built february 29, 2024                                      |
+|                                                                           |
+| this product uses software developed by spread concepts llc for use       |
+| in the spread toolkit. for more information about spread,                 |
+| see http://www.spread.org                                                 |
+\===========================================================================/
+
+09/24/26 19:15:15.817043 init_my_node: local identifier = 192.168.101.102
+09/24/26 19:15:15.817463 conf_load_conf_file: using file: spines_int.conf
+09/24/26 19:15:15.817785 conf_set_it_crypto: changed crypto to true
+09/24/26 19:15:15.817979 conf_set_rr_crypto: changed crypto to false
+degree = 5
+ngbr[1] = (1,192.168.101.101)
+ngbr[2] = (3,192.168.101.103)
+ngbr[3] = (4,192.168.101.104)
+ngbr[4] = (5,192.168.101.107)
+ngbr[5] = (6,192.168.101.108)
+degree = 3
+ngbr[1] = (1,192.168.101.101)
+ngbr[2] = (3,192.168.101.103)
+ngbr[3] = (4,192.168.101.104)
+init
+09/24/26 19:15:15.841414 create_node(): node 192.168.101.102 created
+ms2022:tpm id from cmd line2
+current fi value at launch 0
+09/24/26 19:15:15.854507 /===========================================================================\
+09/24/26 19:15:15.854799 | prime                                                                     |
+09/24/26 19:15:15.854824 | copyright (c) 2010 - 2024 johns hopkins university                        |
+09/24/26 19:15:15.854831 | all rights reserved.                                                      |
+09/24/26 19:15:15.854836 |                                                                           |
+09/24/26 19:15:15.854852 | prime is licensed under the prime open-source license.                    |
+09/24/26 19:15:15.854858 | you may only use this software in compliance with the license.            |
+09/24/26 19:15:15.854864 | a copy of the license can be found at http://www.prime.org/license.txt    |
+09/24/26 19:15:15.854870 |                                                                           |
+09/24/26 19:15:15.854875 | creators:                                                                 |
+09/24/26 19:15:15.854881 |    yair amir                 yairamir@cs.jhu.edu                          |
+09/24/26 19:15:15.854888 |    jonathan kirsch           jak@cs.jhu.edu                               |
+09/24/26 19:15:15.854894 |    john lane                 johnlane@cs.jhu.edu                          |
+09/24/26 19:15:15.854915 |    marco platania            platania@cs.jhu.edu                          |
+09/24/26 19:15:15.854922 |    amy babay                 babay@pitt.edu                               |
+09/24/26 19:15:15.854927 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+09/24/26 19:15:15.854933 |                                                                           |
+09/24/26 19:15:15.854939 | major contributors:                                                       |
+09/24/26 19:15:15.854945 |    brian coan                design of the prime algorithm                |
+09/24/26 19:15:15.854957 |    jeff seibert              view change protocol                         |
+09/24/26 19:15:15.854964 |    sahiti bommareddy         reconfiguration                              |
+09/24/26 19:15:15.854970 |    maher khan                reconfiguration                              |
+09/24/26 19:15:15.854976 |                                                                           |
+09/24/26 19:15:15.854983 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+09/24/26 19:15:15.854989 | contact: prime@dsn.jhu.edu                                                |
+09/24/26 19:15:15.854995 |                                                                           |
+09/24/26 19:15:15.855001 | version 4.0, built february 29, 2024                                      |
+09/24/26 19:15:15.855007 |                                                                           |
+09/24/26 19:15:15.855012 | this product uses software developed by spread concepts llc for use       |
+09/24/26 19:15:15.855082 | in the spread toolkit. for more information about spread,                 |
+09/24/26 19:15:15.855092 | see http://www.spread.org                                                 |
+09/24/26 19:15:15.855099 \===========================================================================/
+
+09/24/26 19:15:15.855106 running server local id 2  and tpm id 2
+09/24/26 19:15:15.855118 reading server addrs from ./address.config
+09/24/26 19:15:15.865626 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+09/24/26 19:15:15.865750 create_node(): node 192.168.101.101 created
+09/24/26 19:15:15.865765 create_node(): node 192.168.101.103 created
+09/24/26 19:15:15.865774 create_node(): node 192.168.101.104 created
+09/24/26 19:15:15.865782 create_node(): node 192.168.101.107 created
+09/24/26 19:15:15.865791 create_node(): node 192.168.101.108 created
+09/24/26 19:15:15.865815 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+09/24/26 19:15:15.865824 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+09/24/26 19:15:15.865832 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+09/24/26 19:15:15.865841 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+09/24/26 19:15:15.865849 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+09/24/26 19:15:15.865858 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+09/24/26 19:15:15.865866 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+09/24/26 19:15:15.865875 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+09/24/26 19:15:15.865883 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+09/24/26 19:15:15.865896 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+09/24/26 19:15:15.865905 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+09/24/26 19:15:15.865914 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+09/24/26 19:15:15.865922 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+09/24/26 19:15:15.865930 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+09/24/26 19:15:15.865939 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+09/24/26 19:15:15.865947 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+09/24/26 19:15:15.865971 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+09/24/26 19:15:15.865979 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+09/24/26 19:15:15.865988 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+09/24/26 19:15:15.865996 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+09/24/26 19:15:15.866004 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+09/24/26 19:15:15.866012 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+09/24/26 19:15:15.866021 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+09/24/26 19:15:15.866029 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+09/24/26 19:15:15.866038 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+09/24/26 19:15:15.866047 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+09/24/26 19:15:15.866055 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+09/24/26 19:15:15.866064 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+09/24/26 19:15:15.866545 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+09/24/26 19:15:15.866653 create_network_leg: edge = (192.168.101.102 -> 192.168.101.101); local iid = 192.168.101.102; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+09/24/26 19:15:15.867005 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+09/24/26 19:15:15.867121 create_network_leg: edge = (192.168.101.102 -> 192.168.101.103); local iid = 192.168.101.102; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+09/24/26 19:15:15.867422 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+09/24/26 19:15:15.867447 create_network_leg: edge = (192.168.101.102 -> 192.168.101.104); local iid = 192.168.101.102; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+09/24/26 19:15:15.867805 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+09/24/26 19:15:15.867860 create_network_leg: edge = (192.168.101.102 -> 192.168.101.107); local iid = 192.168.101.102; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+09/24/26 19:15:15.868169 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+09/24/26 19:15:15.869285 create_network_leg: edge = (192.168.101.102 -> 192.168.101.108); local iid = 192.168.101.102; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+09/24/26 19:15:15.869417 routes: f-w compute time was 31 (us)
+
+09/24/26 19:15:15.869596 192.168.101.104 no route!!!
+09/24/26 19:15:15.869672 192.168.101.103 no route!!!
+09/24/26 19:15:15.869753 192.168.101.101 no route!!!
+09/24/26 19:15:15.869876 192.168.101.107 no route!!!
+09/24/26 19:15:15.869975 192.168.101.102 local node
+09/24/26 19:15:15.870058 192.168.101.108 no route!!!
+09/24/26 19:15:15.870106 
+
+09/24/26 19:15:15.870405 key exchange!! lk = 2e527bf0
+09/24/26 19:15:15.872914 key exchange!! lk = 2e6010e0
+09/24/26 19:15:15.877039 create_node(): node 192.168.101.102 created
+09/24/26 19:15:15.878664 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+09/24/26 19:15:15.878763 create_node(): node 192.168.101.101 created
+09/24/26 19:15:15.878823 create_node(): node 192.168.101.103 created
+09/24/26 19:15:15.878858 create_node(): node 192.168.101.104 created
+09/24/26 19:15:15.878918 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+09/24/26 19:15:15.878954 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+09/24/26 19:15:15.879003 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+09/24/26 19:15:15.885484 key exchange!! lk = 2e601440
+09/24/26 19:15:15.886768 key exchange!! lk = 2e600a20
+09/24/26 19:15:15.888068 key exchange!! lk = 2e601320
+09/24/26 19:15:15.889790 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+09/24/26 19:15:15.889905 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+09/24/26 19:15:15.889959 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+09/24/26 19:15:15.889977 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+09/24/26 19:15:15.889993 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+09/24/26 19:15:15.890197 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+09/24/26 19:15:15.890266 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+09/24/26 19:15:15.890325 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+09/24/26 19:15:15.890367 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+09/24/26 19:15:15.890954 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+09/24/26 19:15:15.891211 create_network_leg: edge = (192.168.101.102 -> 192.168.101.101); local iid = 192.168.101.102; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+09/24/26 19:15:15.891485 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+09/24/26 19:15:15.891553 create_network_leg: edge = (192.168.101.102 -> 192.168.101.103); local iid = 192.168.101.102; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+09/24/26 19:15:15.891994 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+09/24/26 19:15:15.892072 create_network_leg: edge = (192.168.101.102 -> 192.168.101.104); local iid = 192.168.101.102; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+09/24/26 19:15:15.892150 routes: f-w compute time was 21 (us)
+
+09/24/26 19:15:15.892194 192.168.101.104 no route!!!
+09/24/26 19:15:15.892222 192.168.101.103 no route!!!
+09/24/26 19:15:15.892247 192.168.101.101 no route!!!
+09/24/26 19:15:15.892274 192.168.101.102 local node
+09/24/26 19:15:15.892300 
+
+09/24/26 19:15:15.892705 key exchange!! lk = 176e5a00
+09/24/26 19:15:15.906624 key exchange!! lk = 17785660
+09/24/26 19:15:15.909064 key exchange!! lk = 17785930
+09/24/26 19:15:15.920187 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+receiving from itrc main on /tmp/config_agent_to_sm2 
+09/24/26 19:15:15.940370 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+09/24/26 19:15:15.946935 initialized ipc to and from client
+09/24/26 19:15:15.991362 spines ip: 192.168.101.102, my ip: 192.168.101.102 my_server_id=2
+09/24/26 19:15:15.991436 spines unix socket to /tmp/spines8100!
+09/24/26 19:15:15.992098 spines_socket: connecting!
+reading ../scada_master/sm_keys/share1_1.pem ... done reading
+initiating spines connection: 192.168.101.102:8100
+creating default spines_socket
+spines_socket: connecting!
+09/24/26 19:15:17.245830 updating incarnation stored for 192.168.101.104
+09/24/26 19:15:17.246078 *** initiating state transfer to 192.168.101.104 ***
+09/24/26 19:15:17.248900 updating incarnation stored for 192.168.101.101
+09/24/26 19:15:17.249016 *** initiating state transfer to 192.168.101.101 ***
+09/24/26 19:15:17.249910 new session...24
+09/24/26 19:15:17.250395 new session...25
+09/24/26 19:15:17.251497 updating incarnation stored for 192.168.101.103
+09/24/26 19:15:17.251575 *** initiating state transfer to 192.168.101.103 ***
+09/24/26 19:15:17.251982 linked spines socket channel 24 with control channel 22
+09/24/26 19:15:17.256361 linked spines socket channel 25 with control channel 23
+initiating spines connection: 192.168.101.102:8120
+creating default spines_socket
+spines_socket: connecting!
+		kpaths = 1
+09/24/26 19:15:17.268402 accepted bind for port: 8562
+09/24/26 19:15:17.268730 apply_link_status_change: [4,1] --> cost = 10100
+09/24/26 19:15:17.269456 apply_link_status_change: [1,4] --> cost = 10100
+		kpaths = 1
+09/24/26 19:15:17.291291 successfully connected to spines!
+09/24/26 19:15:17.291421 accepted bind for port: 7352
+reading ./keys/share1_1.pem ... done reading
+09/24/26 19:15:17.307288 finished reading keys.
+09/24/26 19:15:17.307482 klat = 2.500000
+09/24/26 19:15:17.307529 initialized data structures.
+09/24/26 19:15:17.307540 ms2022: client_system_reset
+09/24/26 19:15:17.307638 respond to client failed, ret = -1
+09/24/26 19:15:17.307700   eother
+09/24/26 19:15:17.312557 computing [2,1] for k = 1
+09/24/26 19:15:17.312661 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+09/24/26 19:15:17.312706 computing [2,2] for k = 1
+09/24/26 19:15:17.312734 computing [2,3] for k = 1
+09/24/26 19:15:17.312744 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+09/24/26 19:15:17.312761 computing [2,4] for k = 1
+09/24/26 19:15:17.312769 multipath_stamp_bitmask: warning! compute returned 0, no paths found with current network conditions
+completed handshake with 4
+completed handshake with 1
+completed handshake with 3
+09/24/26 19:15:17.412986 apply_link_status_change: [3,4] --> cost = 10100
+09/24/26 19:15:17.436639 updating incarnation stored for 192.168.101.104
+09/24/26 19:15:17.436819 *** initiating state transfer to 192.168.101.104 ***
+09/24/26 19:15:17.436892 apply_link_status_change: [4,3] --> cost = 10100
+09/24/26 19:15:17.439139 apply_link_status_change: [1,3] --> cost = 10100
+09/24/26 19:15:17.441303 updating incarnation stored for 192.168.101.101
+09/24/26 19:15:17.441501 *** initiating state transfer to 192.168.101.101 ***
+09/24/26 19:15:17.442085 new session...29
+09/24/26 19:15:17.449170 generate_link_status_change for [2,1], status = 2
+09/24/26 19:15:17.449292 apply_link_status_change: [2,1] --> cost = 10100
+09/24/26 19:15:17.443123 updating incarnation stored for 192.168.101.107
+09/24/26 19:15:17.452667 *** initiating state transfer to 192.168.101.107 ***
+09/24/26 19:15:17.453978 updating incarnation stored for 192.168.101.103
+09/24/26 19:15:17.454071 *** initiating state transfer to 192.168.101.103 ***
+09/24/26 19:15:17.454471 linked spines socket channel 29 with control channel 28
+		kpaths = 1
+09/24/26 19:15:17.459167 generate_link_status_change for [2,3], status = 2
+09/24/26 19:15:17.459587 apply_link_status_change: [2,3] --> cost = 10100
+09/24/26 19:15:17.460233 generate_link_status_change for [2,4], status = 2
+09/24/26 19:15:17.460360 apply_link_status_change: [2,4] --> cost = 10100
+09/24/26 19:15:17.469864 apply_link_status_change: [1,4] --> cost = 10100
+09/24/26 19:15:17.469991 apply_link_status_change: [4,1] --> cost = 10100
+09/24/26 19:15:17.470024 apply_link_status_change: [5,1] --> cost = 10100
+09/24/26 19:15:17.470044 apply_link_status_change: [1,5] --> cost = 10100
+09/24/26 19:15:17.470059 apply_link_status_change: [4,5] --> cost = 10100
+09/24/26 19:15:17.470069 apply_link_status_change: [5,4] --> cost = 10100
+09/24/26 19:15:17.470123 apply_link_status_change: [3,4] --> cost = 10100
+09/24/26 19:15:17.470141 apply_link_status_change: [1,3] --> cost = 10100
+09/24/26 19:15:17.470151 apply_link_status_change: [5,3] --> cost = 10100
+09/24/26 19:15:17.470162 apply_link_status_change: [4,3] --> cost = 10100
+09/24/26 19:15:17.470172 apply_link_status_change: [3,1] --> cost = 10100
+09/24/26 19:15:17.470219 apply_link_status_change: [3,5] --> cost = 10100
+completed handshake with 4
+09/24/26 19:15:17.470663 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.470758 send_it_data_msg: it_link_send returned an error for seq 1
+09/24/26 19:15:17.471407 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.471501 send_it_data_msg: it_link_send returned an error for seq 2
+09/24/26 19:15:17.472001 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.472133 send_it_data_msg: it_link_send returned an error for seq 3
+09/24/26 19:15:17.472852 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.473024 send_it_data_msg: it_link_send returned an error for seq 4
+09/24/26 19:15:17.484707 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.484927 send_it_data_msg: it_link_send returned an error for seq 5
+09/24/26 19:15:17.485393 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.485494 send_it_data_msg: it_link_send returned an error for seq 6
+09/24/26 19:15:17.485947 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.486024 send_it_data_msg: it_link_send returned an error for seq 7
+09/24/26 19:15:17.486386 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.486452 send_it_data_msg: it_link_send returned an error for seq 8
+09/24/26 19:15:17.486987 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.487082 send_it_data_msg: it_link_send returned an error for seq 9
+completed handshake with 3
+completed handshake with 1
+initiating spines connection: 192.168.101.102:8120
+creating default spines_socket
+spines_socket: connecting!
+09/24/26 19:15:17.497362 new session...31
+09/24/26 19:15:17.497484 linked spines socket channel 31 with control channel 30
+		kpaths = 1
+09/24/26 19:15:17.497801 accepted bind for port: 8502
+completed handshake with 5
+ms2022:connecting to /tmp/prime_replica2
+09/24/26 19:15:17.563133 apply_link_status_change: [3,1] --> cost = 10100
+09/24/26 19:15:17.563311 apply_link_status_change: [3,2] --> cost = 10100
+09/24/26 19:15:17.583835 apply_link_status_change: [4,2] --> cost = 10100
+09/24/26 19:15:17.590602 apply_link_status_change: [1,2] --> cost = 10100
+09/24/26 19:15:17.625207 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.625246 send_it_data_msg: it_link_send returned an error for seq 10
+09/24/26 19:15:17.625336 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.625347 send_it_data_msg: it_link_send returned an error for seq 11
+09/24/26 19:15:17.636957 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.637304 send_it_data_msg: it_link_send returned an error for seq 12
+09/24/26 19:15:17.640055 generate_link_status_change for [2,4], status = 2
+09/24/26 19:15:17.640135 apply_link_status_change: [2,4] --> cost = 10100
+09/24/26 19:15:17.641412 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.641474 send_it_data_msg: it_link_send returned an error for seq 13
+09/24/26 19:15:17.642126 generate_link_status_change for [2,1], status = 2
+09/24/26 19:15:17.642206 apply_link_status_change: [2,1] --> cost = 10100
+09/24/26 19:15:17.643425 generate_link_status_change for [2,5], status = 2
+09/24/26 19:15:17.643499 apply_link_status_change: [2,5] --> cost = 10100
+09/24/26 19:15:17.660343 generate_link_status_change for [2,3], status = 2
+09/24/26 19:15:17.660384 apply_link_status_change: [2,3] --> cost = 10100
+09/24/26 19:15:17.660424 apply_link_status_change: [1,2] --> cost = 10100
+09/24/26 19:15:17.660585 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.660615 send_it_data_msg: it_link_send returned an error for seq 14
+09/24/26 19:15:17.660693 apply_link_status_change: [3,2] --> cost = 10100
+09/24/26 19:15:17.661704 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.661811 send_it_data_msg: it_link_send returned an error for seq 15
+09/24/26 19:15:17.663888 apply_link_status_change: [4,2] --> cost = 10100
+09/24/26 19:15:17.664076 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.664091 send_it_data_msg: it_link_send returned an error for seq 16
+09/24/26 19:15:17.672847 apply_link_status_change: [5,2] --> cost = 10100
+09/24/26 19:15:17.673930 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.673996 send_it_data_msg: it_link_send returned an error for seq 17
+09/24/26 19:15:17.781987 computing [2,3] for k = 1
+09/24/26 19:15:17.784846 computing [2,1] for k = 1
+09/24/26 19:15:17.795927 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:17.796030 send_it_data_msg: it_link_send returned an error for seq 18
+09/24/26 19:15:18.349827 apply_link_status_change: [1,4] --> cost = 100
+09/24/26 19:15:18.375744 apply_link_status_change: [4,1] --> cost = 100
+09/24/26 19:15:18.379819 computing [2,1] for k = 1
+09/24/26 19:15:18.459424 computing [2,4] for k = 1
+09/24/26 19:15:18.582885 apply_link_status_change: [1,4] --> cost = 100
+09/24/26 19:15:18.583461 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:18.583538 send_it_data_msg: it_link_send returned an error for seq 19
+09/24/26 19:15:18.584907 apply_link_status_change: [4,1] --> cost = 100
+09/24/26 19:15:18.585173 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:18.585274 send_it_data_msg: it_link_send returned an error for seq 20
+09/24/26 19:15:18.645120 apply_link_status_change: [5,4] --> cost = 100
+09/24/26 19:15:18.645391 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:18.645424 send_it_data_msg: it_link_send returned an error for seq 21
+09/24/26 19:15:18.730245 apply_link_status_change: [1,5] --> cost = 100
+09/24/26 19:15:18.733541 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:18.733680 send_it_data_msg: it_link_send returned an error for seq 22
+09/24/26 19:15:18.734918 apply_link_status_change: [4,5] --> cost = 100
+09/24/26 19:15:18.735240 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:18.735275 send_it_data_msg: it_link_send returned an error for seq 23
+09/24/26 19:15:18.795326 apply_link_status_change: [5,1] --> cost = 100
+09/24/26 19:15:18.795590 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:18.795665 send_it_data_msg: it_link_send returned an error for seq 24
+09/24/26 19:15:19.046006 apply_link_status_change: [3,4] --> cost = 100
+09/24/26 19:15:19.049843 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.049927 send_it_data_msg: it_link_send returned an error for seq 25
+09/24/26 19:15:19.053877 apply_link_status_change: [1,3] --> cost = 100
+09/24/26 19:15:19.054190 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.054263 send_it_data_msg: it_link_send returned an error for seq 26
+09/24/26 19:15:19.075517 apply_link_status_change: [5,3] --> cost = 100
+09/24/26 19:15:19.075851 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.076020 send_it_data_msg: it_link_send returned an error for seq 27
+09/24/26 19:15:19.080563 apply_link_status_change: [4,3] --> cost = 100
+09/24/26 19:15:19.080800 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.080834 send_it_data_msg: it_link_send returned an error for seq 28
+09/24/26 19:15:19.196177 apply_link_status_change: [3,1] --> cost = 100
+09/24/26 19:15:19.196272 apply_link_status_change: [3,5] --> cost = 100
+09/24/26 19:15:19.199992 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.200114 send_it_data_msg: it_link_send returned an error for seq 29
+09/24/26 19:15:19.209705 apply_link_status_change: [3,4] --> cost = 100
+09/24/26 19:15:19.228625 apply_link_status_change: [1,3] --> cost = 100
+09/24/26 19:15:19.229063 apply_link_status_change: [4,3] --> cost = 100
+09/24/26 19:15:19.245909 generate_link_status_change for [2,4], status = 1
+09/24/26 19:15:19.246023 apply_link_status_change: [2,4] --> cost = 100
+09/24/26 19:15:19.248970 generate_link_status_change for [2,1], status = 1
+09/24/26 19:15:19.249059 apply_link_status_change: [2,1] --> cost = 100
+09/24/26 19:15:19.251593 generate_link_status_change for [2,3], status = 1
+09/24/26 19:15:19.251719 apply_link_status_change: [2,3] --> cost = 100
+09/24/26 19:15:19.308230 computing [2,1] for k = 1
+09/24/26 19:15:19.308557 computing [2,2] for k = 1
+09/24/26 19:15:19.308654 computing [2,3] for k = 1
+09/24/26 19:15:19.308756 computing [2,4] for k = 1
+09/24/26 19:15:19.359855 apply_link_status_change: [3,1] --> cost = 100
+09/24/26 19:15:19.359976 apply_link_status_change: [3,2] --> cost = 100
+09/24/26 19:15:19.378686 apply_link_status_change: [1,2] --> cost = 100
+09/24/26 19:15:19.378985 apply_link_status_change: [4,2] --> cost = 100
+09/24/26 19:15:19.436664 generate_link_status_change for [2,4], status = 1
+09/24/26 19:15:19.436803 apply_link_status_change: [2,4] --> cost = 100
+09/24/26 19:15:19.437413 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.437448 send_it_data_msg: it_link_send returned an error for seq 30
+09/24/26 19:15:19.441442 generate_link_status_change for [2,1], status = 1
+09/24/26 19:15:19.441603 apply_link_status_change: [2,1] --> cost = 100
+09/24/26 19:15:19.443134 generate_link_status_change for [2,5], status = 1
+09/24/26 19:15:19.443233 apply_link_status_change: [2,5] --> cost = 100
+09/24/26 19:15:19.454136 generate_link_status_change for [2,3], status = 1
+09/24/26 19:15:19.454238 apply_link_status_change: [2,3] --> cost = 100
+09/24/26 19:15:19.456304 apply_link_status_change: [4,2] --> cost = 100
+09/24/26 19:15:19.456603 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.456823 send_it_data_msg: it_link_send returned an error for seq 31
+09/24/26 19:15:19.457100 apply_link_status_change: [1,2] --> cost = 100
+09/24/26 19:15:19.457518 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.457582 send_it_data_msg: it_link_send returned an error for seq 32
+09/24/26 19:15:19.459725 apply_link_status_change: [3,2] --> cost = 100
+09/24/26 19:15:19.459936 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.459958 send_it_data_msg: it_link_send returned an error for seq 33
+09/24/26 19:15:19.470274 apply_link_status_change: [5,2] --> cost = 100
+09/24/26 19:15:19.470656 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.470750 send_it_data_msg: it_link_send returned an error for seq 34
+09/24/26 19:15:19.589544 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+09/24/26 19:15:19.589657 send_it_data_msg: it_link_send returned an error for seq 35
+09/24/26 19:15:20.473674 pr_post_shares_delay: executing
+09/24/26 19:15:20.473735   setting 1 to pr_reset
+09/24/26 19:15:20.473787   setting 2 to pr_reset
+09/24/26 19:15:20.473794   setting 3 to pr_reset
+09/24/26 19:15:20.473800   setting 4 to pr_reset
+09/24/26 19:15:21.311297 computing [2,1] for k = 1
+09/24/26 19:15:21.311596 computing [2,2] for k = 1
+09/24/26 19:15:21.311690 computing [2,3] for k = 1
+09/24/26 19:15:21.311846 computing [2,4] for k = 1
+09/24/26 19:15:22.471627 pr_process_reset_proposal: ready to process proposal originally from 1
+1 finished recovery. incarnation = 1790277316
+2 finished recovery. incarnation = 1790277317
+3 finished recovery. incarnation = 1790277315
+4 finished recovery. incarnation = 1790277316
+09/24/26 19:15:22.475866 pr_process_reset_commit: finished reset!! view = 1
+09/24/26 19:15:22.475991 called pr_resume_normal_operations
+09/24/26 19:15:22.604590 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:22.604686   sig client failed 46
+09/24/26 19:15:22.604702 validate failure: invalid signature
+09/24/26 19:15:22.604709 validate signed message failed.
+09/24/26 19:15:22.604716 event 0 of po-request invalid
+09/24/26 19:15:22.604726 validate failure: invalid update in po-request
+09/24/26 19:15:22.604737 validate failed for type po_request from 1
+09/24/26 19:15:22.644831 computing [2,5] for k = 1
+09/24/26 19:15:24.477741 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:24.477830   sig client failed 46
+09/24/26 19:15:24.477847 validate failure: invalid signature
+09/24/26 19:15:24.477853 validate signed message failed.
+09/24/26 19:15:24.477859 event 0 of po-request invalid
+09/24/26 19:15:24.477865 validate failure: invalid update in po-request
+09/24/26 19:15:24.477873 validate failed for type po_request from 1
+09/24/26 19:15:26.478211 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:26.478307   sig client failed 46
+09/24/26 19:15:26.478325 validate failure: invalid signature
+09/24/26 19:15:26.478331 validate signed message failed.
+09/24/26 19:15:26.478336 event 0 of po-request invalid
+09/24/26 19:15:26.478342 validate failure: invalid update in po-request
+09/24/26 19:15:26.478348 validate failed for type po_request from 1
+09/24/26 19:15:26.607752 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:26.607862   sig client failed 46
+09/24/26 19:15:26.607880 validate failure: invalid signature
+09/24/26 19:15:26.607887 validate signed message failed.
+09/24/26 19:15:26.607899 event 0 of po-request invalid
+09/24/26 19:15:26.607919 validate failure: invalid update in po-request
+09/24/26 19:15:26.607926 validate failed for type po_request from 1
+09/24/26 19:15:28.485588 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:28.485633   sig client failed 46
+09/24/26 19:15:28.485642 validate failure: invalid signature
+09/24/26 19:15:28.485648 validate signed message failed.
+09/24/26 19:15:28.485655 event 0 of po-request invalid
+09/24/26 19:15:28.485661 validate failure: invalid update in po-request
+09/24/26 19:15:28.485667 validate failed for type po_request from 1
+09/24/26 19:15:28.485757 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:28.485766   sig client failed 46
+09/24/26 19:15:28.485773 validate failure: invalid signature
+09/24/26 19:15:28.485779 validate signed message failed.
+09/24/26 19:15:28.485785 event 0 of po-request invalid
+09/24/26 19:15:28.485791 validate failure: invalid update in po-request
+09/24/26 19:15:28.485797 validate failed for type po_request from 1
+09/24/26 19:15:30.483596 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:30.483696   sig client failed 46
+09/24/26 19:15:30.483744 validate failure: invalid signature
+09/24/26 19:15:30.483757 validate signed message failed.
+09/24/26 19:15:30.483764 event 0 of po-request invalid
+09/24/26 19:15:30.483770 validate failure: invalid update in po-request
+09/24/26 19:15:30.483777 validate failed for type po_request from 1
+09/24/26 19:15:30.483846 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:30.483906   sig client failed 46
+09/24/26 19:15:30.483921 validate failure: invalid signature
+09/24/26 19:15:30.483929 validate signed message failed.
+09/24/26 19:15:30.483941 event 0 of po-request invalid
+09/24/26 19:15:30.483948 validate failure: invalid update in po-request
+09/24/26 19:15:30.483993 validate failed for type po_request from 1
+09/24/26 19:15:32.484244 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:32.484339   sig client failed 46
+09/24/26 19:15:32.484355 validate failure: invalid signature
+09/24/26 19:15:32.484362 validate signed message failed.
+09/24/26 19:15:32.484368 event 0 of po-request invalid
+09/24/26 19:15:32.484374 validate failure: invalid update in po-request
+09/24/26 19:15:32.484380 validate failed for type po_request from 1
+09/24/26 19:15:32.484617 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:32.484676   sig client failed 46
+09/24/26 19:15:32.484691 validate failure: invalid signature
+09/24/26 19:15:32.484697 validate signed message failed.
+09/24/26 19:15:32.484703 event 0 of po-request invalid
+09/24/26 19:15:32.484708 validate failure: invalid update in po-request
+09/24/26 19:15:32.484713 validate failed for type po_request from 1
+09/24/26 19:15:33.479412 process_rtt_pong: pong (-704643049) for ping that expired from 1.
+09/24/26 19:15:34.485455 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:34.485553   sig client failed 46
+09/24/26 19:15:34.485569 validate failure: invalid signature
+09/24/26 19:15:34.485575 validate signed message failed.
+09/24/26 19:15:34.485580 event 0 of po-request invalid
+09/24/26 19:15:34.485586 validate failure: invalid update in po-request
+09/24/26 19:15:34.485591 validate failed for type po_request from 1
+09/24/26 19:15:34.485749 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:34.485878   sig client failed 46
+09/24/26 19:15:34.485898 validate failure: invalid signature
+09/24/26 19:15:34.485904 validate signed message failed.
+09/24/26 19:15:34.485912 event 0 of po-request invalid
+09/24/26 19:15:34.486035 validate failure: invalid update in po-request
+09/24/26 19:15:34.486053 validate failed for type po_request from 1
+09/24/26 19:15:36.489308 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:36.489393   sig client failed 46
+09/24/26 19:15:36.489408 validate failure: invalid signature
+09/24/26 19:15:36.489417 validate signed message failed.
+09/24/26 19:15:36.489422 event 0 of po-request invalid
+09/24/26 19:15:36.489428 validate failure: invalid update in po-request
+09/24/26 19:15:36.489435 validate failed for type po_request from 1
+09/24/26 19:15:36.489733 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:36.489864   sig client failed 46
+09/24/26 19:15:36.489879 validate failure: invalid signature
+09/24/26 19:15:36.489891 validate signed message failed.
+09/24/26 19:15:36.489897 event 0 of po-request invalid
+09/24/26 19:15:36.489907 validate failure: invalid update in po-request
+09/24/26 19:15:36.489913 validate failed for type po_request from 1
+09/24/26 19:15:38.490166 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:38.490205   sig client failed 46
+09/24/26 19:15:38.490235 validate failure: invalid signature
+09/24/26 19:15:38.490241 validate signed message failed.
+09/24/26 19:15:38.490248 event 0 of po-request invalid
+09/24/26 19:15:38.490254 validate failure: invalid update in po-request
+09/24/26 19:15:38.490261 validate failed for type po_request from 1
+09/24/26 19:15:38.491310 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:38.491511   sig client failed 46
+09/24/26 19:15:38.491527 validate failure: invalid signature
+09/24/26 19:15:38.491535 validate signed message failed.
+09/24/26 19:15:38.491586 event 0 of po-request invalid
+09/24/26 19:15:38.491608 validate failure: invalid update in po-request
+09/24/26 19:15:38.491616 validate failed for type po_request from 1
+09/24/26 19:15:40.491509 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:40.491604   sig client failed 46
+09/24/26 19:15:40.491621 validate failure: invalid signature
+09/24/26 19:15:40.491628 validate signed message failed.
+09/24/26 19:15:40.491634 event 0 of po-request invalid
+09/24/26 19:15:40.491640 validate failure: invalid update in po-request
+09/24/26 19:15:40.491646 validate failed for type po_request from 1
+09/24/26 19:15:40.492167 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:40.492200   sig client failed 46
+09/24/26 19:15:40.492208 validate failure: invalid signature
+09/24/26 19:15:40.492214 validate signed message failed.
+09/24/26 19:15:40.492220 event 0 of po-request invalid
+09/24/26 19:15:40.492226 validate failure: invalid update in po-request
+09/24/26 19:15:40.492234 validate failed for type po_request from 1
+09/24/26 19:15:40.986369 process_rtt_pong: bad dest of pong 15007746
+09/24/26 19:15:42.492250 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:42.492355   sig client failed 46
+09/24/26 19:15:42.492371 validate failure: invalid signature
+09/24/26 19:15:42.492377 validate signed message failed.
+09/24/26 19:15:42.492383 event 0 of po-request invalid
+09/24/26 19:15:42.492389 validate failure: invalid update in po-request
+09/24/26 19:15:42.492395 validate failed for type po_request from 1
+09/24/26 19:15:42.502553 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:42.502674   sig client failed 46
+09/24/26 19:15:42.502692 validate failure: invalid signature
+09/24/26 19:15:42.502704 validate signed message failed.
+09/24/26 19:15:42.502711 event 0 of po-request invalid
+09/24/26 19:15:42.502716 validate failure: invalid update in po-request
+09/24/26 19:15:42.502721 validate failed for type po_request from 1
+09/24/26 19:15:44.494415 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:44.494507   sig client failed 46
+09/24/26 19:15:44.494519 validate failure: invalid signature
+09/24/26 19:15:44.494525 validate signed message failed.
+09/24/26 19:15:44.494531 event 0 of po-request invalid
+09/24/26 19:15:44.494537 validate failure: invalid update in po-request
+09/24/26 19:15:44.494548 validate failed for type po_request from 1
+09/24/26 19:15:44.495583 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:44.495654   sig client failed 46
+09/24/26 19:15:44.495672 validate failure: invalid signature
+09/24/26 19:15:44.495685 validate signed message failed.
+09/24/26 19:15:44.495691 event 0 of po-request invalid
+09/24/26 19:15:44.495697 validate failure: invalid update in po-request
+09/24/26 19:15:44.495702 validate failed for type po_request from 1
+09/24/26 19:15:44.635073 digest error (update_cum_aru: 1790277317 46 1 2)
+09/24/26 19:15:44.635185 digest error (update_cum_aru: 1790277317 46 1 2)
+09/24/26 19:15:44.640356 digest error (update_cum_aru: 1790277317 46 1 2)
+09/24/26 19:15:46.495790 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:46.495887   sig client failed 46
+09/24/26 19:15:46.495904 validate failure: invalid signature
+09/24/26 19:15:46.495923 validate signed message failed.
+09/24/26 19:15:46.495936 event 0 of po-request invalid
+09/24/26 19:15:46.495944 validate failure: invalid update in po-request
+09/24/26 19:15:46.495951 validate failed for type po_request from 1
+09/24/26 19:15:46.496279 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:46.496319   sig client failed 46
+09/24/26 19:15:46.496330 validate failure: invalid signature
+09/24/26 19:15:46.496336 validate signed message failed.
+09/24/26 19:15:46.496390 event 0 of po-request invalid
+09/24/26 19:15:46.496405 validate failure: invalid update in po-request
+09/24/26 19:15:46.496414 validate failed for type po_request from 1
+09/24/26 19:15:48.496952 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:48.497031   sig client failed 46
+09/24/26 19:15:48.497045 validate failure: invalid signature
+09/24/26 19:15:48.497050 validate signed message failed.
+09/24/26 19:15:48.497055 event 0 of po-request invalid
+09/24/26 19:15:48.497060 validate failure: invalid update in po-request
+09/24/26 19:15:48.497065 validate failed for type po_request from 1
+09/24/26 19:15:48.497386 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:48.497509   sig client failed 46
+09/24/26 19:15:48.497522 validate failure: invalid signature
+09/24/26 19:15:48.497528 validate signed message failed.
+09/24/26 19:15:48.497567 event 0 of po-request invalid
+09/24/26 19:15:48.497615 validate failure: invalid update in po-request
+09/24/26 19:15:48.497628 validate failed for type po_request from 1
+09/24/26 19:15:50.498544 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:50.498654   sig client failed 46
+09/24/26 19:15:50.498670 validate failure: invalid signature
+09/24/26 19:15:50.498740 validate signed message failed.
+09/24/26 19:15:50.498762 event 0 of po-request invalid
+09/24/26 19:15:50.498775 validate failure: invalid update in po-request
+09/24/26 19:15:50.498781 validate failed for type po_request from 1
+09/24/26 19:15:50.498866 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:50.498926   sig client failed 46
+09/24/26 19:15:50.498940 validate failure: invalid signature
+09/24/26 19:15:50.498947 validate signed message failed.
+09/24/26 19:15:50.498953 event 0 of po-request invalid
+09/24/26 19:15:50.499009 validate failure: invalid update in po-request
+09/24/26 19:15:50.499023 validate failed for type po_request from 1
+09/24/26 19:15:52.498615 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:52.498668   sig client failed 46
+09/24/26 19:15:52.498676 validate failure: invalid signature
+09/24/26 19:15:52.498682 validate signed message failed.
+09/24/26 19:15:52.498687 event 0 of po-request invalid
+09/24/26 19:15:52.498693 validate failure: invalid update in po-request
+09/24/26 19:15:52.498699 validate failed for type po_request from 1
+09/24/26 19:15:52.499215 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:52.499276   sig client failed 46
+09/24/26 19:15:52.499290 validate failure: invalid signature
+09/24/26 19:15:52.499296 validate signed message failed.
+09/24/26 19:15:52.499301 event 0 of po-request invalid
+09/24/26 19:15:52.499306 validate failure: invalid update in po-request
+09/24/26 19:15:52.499312 validate failed for type po_request from 1
+09/24/26 19:15:53.490386 process_rtt_pong: pong (241) for ping that expired from 1.
+09/24/26 19:15:54.499645 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:54.499754   sig client failed 46
+09/24/26 19:15:54.499816 validate failure: invalid signature
+09/24/26 19:15:54.499825 validate signed message failed.
+09/24/26 19:15:54.499830 event 0 of po-request invalid
+09/24/26 19:15:54.499836 validate failure: invalid update in po-request
+09/24/26 19:15:54.499847 validate failed for type po_request from 1
+09/24/26 19:15:54.500223 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:54.500279   sig client failed 46
+09/24/26 19:15:54.500291 validate failure: invalid signature
+09/24/26 19:15:54.500352 validate signed message failed.
+09/24/26 19:15:54.500361 event 0 of po-request invalid
+09/24/26 19:15:54.500367 validate failure: invalid update in po-request
+09/24/26 19:15:54.500373 validate failed for type po_request from 1
+09/24/26 19:15:54.660626 rsa_openssl_verify: verification failed. machine number = 4. 
+09/24/26 19:15:54.660776   sig server failed 3 4
+09/24/26 19:15:54.660806 validate failure: invalid signature
+09/24/26 19:15:54.660813 validate signed message failed.
+09/24/26 19:15:54.660819 validate failure: invalid po-aru in pre-prepare
+09/24/26 19:15:54.660826 validate failed for type pre_prepare from 1
+09/24/26 19:15:54.704975 leader suspicious: tat_leader 0.057350 > tat_acceptable 0.040000
+09/24/26 19:15:54.705069 timestamp sec=1790277354
+09/24/26 19:15:54.705555 ready for view change: 2f+k+1 new_leader view=2
+09/24/26 19:15:54.705723 timestamp sec=1790277354
+09/24/26 19:15:54.714772 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 2, 0, 63, 0]
+09/24/26 19:15:54.714996 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 2, 0, 63, 0]
+09/24/26 19:15:54.716008 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 2, 0, 63, 0]
+09/24/26 19:15:54.720490 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 2, 0, 63, 0]
+09/24/26 19:15:54.749662 i'm the leader! view = 2
+09/24/26 19:15:54.749852     finished view change - now in view 2
+09/24/26 19:15:54.750403 view_process_replay_prepare. from 4. correct view (2), but done with vc
+09/24/26 19:15:54.750503 view_process_replay_commit. from 4. correct view (2), but done with vc
+09/24/26 19:15:56.500341 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:56.500445   sig client failed 46
+09/24/26 19:15:56.500463 validate failure: invalid signature
+09/24/26 19:15:56.500470 validate signed message failed.
+09/24/26 19:15:56.500507 event 0 of po-request invalid
+09/24/26 19:15:56.500522 validate failure: invalid update in po-request
+09/24/26 19:15:56.500528 validate failed for type po_request from 1
+09/24/26 19:15:56.500885 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:56.500912   sig client failed 46
+09/24/26 19:15:56.500919 validate failure: invalid signature
+09/24/26 19:15:56.500925 validate signed message failed.
+09/24/26 19:15:56.500931 event 0 of po-request invalid
+09/24/26 19:15:56.500937 validate failure: invalid update in po-request
+09/24/26 19:15:56.500943 validate failed for type po_request from 1
+09/24/26 19:15:57.672356 commit didn't match pre-prepare
+09/24/26 19:15:57.672603 commit didn't match pre-prepare
+09/24/26 19:15:57.672686 commit didn't match pre-prepare while moving commit certificate.
+09/24/26 19:15:58.501527 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:58.501636   sig client failed 46
+09/24/26 19:15:58.501656 validate failure: invalid signature
+09/24/26 19:15:58.501664 validate signed message failed.
+09/24/26 19:15:58.501671 event 0 of po-request invalid
+09/24/26 19:15:58.501736 validate failure: invalid update in po-request
+09/24/26 19:15:58.501762 validate failed for type po_request from 1
+09/24/26 19:15:58.502134 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:15:58.502161   sig client failed 46
+09/24/26 19:15:58.502168 validate failure: invalid signature
+09/24/26 19:15:58.502174 validate signed message failed.
+09/24/26 19:15:58.502182 event 0 of po-request invalid
+09/24/26 19:15:58.502194 validate failure: invalid update in po-request
+09/24/26 19:15:58.502201 validate failed for type po_request from 1
+09/24/26 19:16:00.500455 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:00.500557   sig client failed 46
+09/24/26 19:16:00.500616 validate failure: invalid signature
+09/24/26 19:16:00.500626 validate signed message failed.
+09/24/26 19:16:00.500808 event 0 of po-request invalid
+09/24/26 19:16:00.500845 validate failure: invalid update in po-request
+09/24/26 19:16:00.500852 validate failed for type po_request from 1
+09/24/26 19:16:00.501484 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:00.501795   sig client failed 46
+09/24/26 19:16:00.501816 validate failure: invalid signature
+09/24/26 19:16:00.501823 validate signed message failed.
+09/24/26 19:16:00.501829 event 0 of po-request invalid
+09/24/26 19:16:00.501933 validate failure: invalid update in po-request
+09/24/26 19:16:00.501950 validate failed for type po_request from 1
+09/24/26 19:16:01.218369 process_rtt_pong: bad dest of pong 1962934274
+09/24/26 19:16:02.223970 process_rtt_measure: bad dest of pong 17410
+09/24/26 19:16:02.501299 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:02.501384   sig client failed 46
+09/24/26 19:16:02.501398 validate failure: invalid signature
+09/24/26 19:16:02.501404 validate signed message failed.
+09/24/26 19:16:02.501408 event 0 of po-request invalid
+09/24/26 19:16:02.501413 validate failure: invalid update in po-request
+09/24/26 19:16:02.501418 validate failed for type po_request from 1
+09/24/26 19:16:02.501716 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:02.501840   sig client failed 46
+09/24/26 19:16:02.501854 validate failure: invalid signature
+09/24/26 19:16:02.501875 validate signed message failed.
+09/24/26 19:16:02.501881 event 0 of po-request invalid
+09/24/26 19:16:02.501887 validate failure: invalid update in po-request
+09/24/26 19:16:02.501904 validate failed for type po_request from 1
+09/24/26 19:16:03.716211 process_rtt_pong: bad dest of pong 86
+09/24/26 19:16:04.502240 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:04.502331   sig client failed 46
+09/24/26 19:16:04.502347 validate failure: invalid signature
+09/24/26 19:16:04.502354 validate signed message failed.
+09/24/26 19:16:04.502359 event 0 of po-request invalid
+09/24/26 19:16:04.502365 validate failure: invalid update in po-request
+09/24/26 19:16:04.502371 validate failed for type po_request from 1
+09/24/26 19:16:04.502725 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:04.502752   sig client failed 46
+09/24/26 19:16:04.502759 validate failure: invalid signature
+09/24/26 19:16:04.502765 validate signed message failed.
+09/24/26 19:16:04.502770 event 0 of po-request invalid
+09/24/26 19:16:04.502777 validate failure: invalid update in po-request
+09/24/26 19:16:04.502783 validate failed for type po_request from 1
+09/24/26 19:16:06.503174 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:06.503271   sig client failed 46
+09/24/26 19:16:06.503288 validate failure: invalid signature
+09/24/26 19:16:06.503295 validate signed message failed.
+09/24/26 19:16:06.503301 event 0 of po-request invalid
+09/24/26 19:16:06.503306 validate failure: invalid update in po-request
+09/24/26 19:16:06.503312 validate failed for type po_request from 1
+09/24/26 19:16:06.508408 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:06.508499   sig client failed 46
+09/24/26 19:16:06.508516 validate failure: invalid signature
+09/24/26 19:16:06.508522 validate signed message failed.
+09/24/26 19:16:06.508527 event 0 of po-request invalid
+09/24/26 19:16:06.508533 validate failure: invalid update in po-request
+09/24/26 19:16:06.508539 validate failed for type po_request from 1
+09/24/26 19:16:08.504071 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:08.504186   sig client failed 46
+09/24/26 19:16:08.504203 validate failure: invalid signature
+09/24/26 19:16:08.504208 validate signed message failed.
+09/24/26 19:16:08.504213 event 0 of po-request invalid
+09/24/26 19:16:08.504218 validate failure: invalid update in po-request
+09/24/26 19:16:08.504227 validate failed for type po_request from 1
+09/24/26 19:16:08.504604 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:08.504669   sig client failed 46
+09/24/26 19:16:08.504682 validate failure: invalid signature
+09/24/26 19:16:08.504689 validate signed message failed.
+09/24/26 19:16:08.504695 event 0 of po-request invalid
+09/24/26 19:16:08.504707 validate failure: invalid update in po-request
+09/24/26 19:16:08.504713 validate failed for type po_request from 1
+09/24/26 19:16:10.508499 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:10.508732   sig client failed 46
+09/24/26 19:16:10.508756 validate failure: invalid signature
+09/24/26 19:16:10.508763 validate signed message failed.
+09/24/26 19:16:10.508769 event 0 of po-request invalid
+09/24/26 19:16:10.508775 validate failure: invalid update in po-request
+09/24/26 19:16:10.508781 validate failed for type po_request from 1
+09/24/26 19:16:10.508914 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:10.508935   sig client failed 46
+09/24/26 19:16:10.508942 validate failure: invalid signature
+09/24/26 19:16:10.508947 validate signed message failed.
+09/24/26 19:16:10.508953 event 0 of po-request invalid
+09/24/26 19:16:10.508959 validate failure: invalid update in po-request
+09/24/26 19:16:10.508964 validate failed for type po_request from 1
+09/24/26 19:16:10.699230 rsa_openssl_verify: verification failed. machine number = 3. 
+09/24/26 19:16:10.699358   sig server failed 3 3
+09/24/26 19:16:10.699371 validate failure: invalid signature
+09/24/26 19:16:10.699379 validate signed message failed.
+09/24/26 19:16:10.699385 validate failure: invalid po-aru in proof matrix
+09/24/26 19:16:10.699402 validate failed for type proof_matrix from 1
+09/24/26 19:16:12.516581 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:12.516618   sig client failed 46
+09/24/26 19:16:12.516625 validate failure: invalid signature
+09/24/26 19:16:12.516631 validate signed message failed.
+09/24/26 19:16:12.516637 event 0 of po-request invalid
+09/24/26 19:16:12.516643 validate failure: invalid update in po-request
+09/24/26 19:16:12.516649 validate failed for type po_request from 1
+09/24/26 19:16:12.517168 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:12.517196   sig client failed 46
+09/24/26 19:16:12.517201 validate failure: invalid signature
+09/24/26 19:16:12.517207 validate signed message failed.
+09/24/26 19:16:12.517212 event 0 of po-request invalid
+09/24/26 19:16:12.517217 validate failure: invalid update in po-request
+09/24/26 19:16:12.517222 validate failed for type po_request from 1
+09/24/26 19:16:13.669644 rsa_openssl_verify: verification failed. machine number = 2. 
+09/24/26 19:16:13.669718   sig server failed 3 2
+09/24/26 19:16:13.669733 validate failure: invalid signature
+09/24/26 19:16:13.669739 validate signed message failed.
+09/24/26 19:16:13.669744 validate failure: invalid po-aru in proof matrix
+09/24/26 19:16:13.669749 validate failed for type proof_matrix from 1
+09/24/26 19:16:13.671203 commit didn't match pre-prepare
+09/24/26 19:16:13.671436 commit didn't match pre-prepare
+09/24/26 19:16:13.681201 commit didn't match pre-prepare
+09/24/26 19:16:13.681339 commit didn't match pre-prepare while moving commit certificate.
+09/24/26 19:16:14.514656 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:14.514746   sig client failed 46
+09/24/26 19:16:14.514764 validate failure: invalid signature
+09/24/26 19:16:14.514771 validate signed message failed.
+09/24/26 19:16:14.514777 event 0 of po-request invalid
+09/24/26 19:16:14.514784 validate failure: invalid update in po-request
+09/24/26 19:16:14.514791 validate failed for type po_request from 1
+09/24/26 19:16:14.515153 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:14.515240   sig client failed 46
+09/24/26 19:16:14.515259 validate failure: invalid signature
+09/24/26 19:16:14.515270 validate signed message failed.
+09/24/26 19:16:14.515276 event 0 of po-request invalid
+09/24/26 19:16:14.515281 validate failure: invalid update in po-request
+09/24/26 19:16:14.515287 validate failed for type po_request from 1
+09/24/26 19:16:14.679179 commit didn't match pre-prepare
+09/24/26 19:16:14.679358 commit didn't match pre-prepare
+09/24/26 19:16:14.679485 commit didn't match pre-prepare while moving commit certificate.
+09/24/26 19:16:14.781561 leader suspicious: tat_leader 0.044616 > tat_acceptable 0.040000
+09/24/26 19:16:14.781793 timestamp sec=1790277374
+09/24/26 19:16:14.782152 ready for view change: 2f+k+1 new_leader view=3
+09/24/26 19:16:14.782171 timestamp sec=1790277374
+09/24/26 19:16:14.812969 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 3, 0, 107, 0]
+09/24/26 19:16:14.813149 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 3, 0, 107, 0]
+09/24/26 19:16:14.813223 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 3, 0, 107, 0]
+09/24/26 19:16:14.814819 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 3, 0, 107, 0]
+tc_verify failed!!
+09/24/26 19:16:14.816023 construct_vc_proof: combined tc signature failed to verify!
+09/24/26 19:16:14.816100   someone is malicious, and we can identify and prove it!
+09/24/26 19:16:14.816116   proof check not yet invoked from tc library
+09/24/26 19:16:16.515295 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:16.515389   sig client failed 46
+09/24/26 19:16:16.515405 validate failure: invalid signature
+09/24/26 19:16:16.515412 validate signed message failed.
+09/24/26 19:16:16.515417 event 0 of po-request invalid
+09/24/26 19:16:16.515423 validate failure: invalid update in po-request
+09/24/26 19:16:16.515428 validate failed for type po_request from 1
+09/24/26 19:16:16.516043 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:16.516116   sig client failed 46
+09/24/26 19:16:16.516131 validate failure: invalid signature
+09/24/26 19:16:16.516137 validate signed message failed.
+09/24/26 19:16:16.516143 event 0 of po-request invalid
+09/24/26 19:16:16.516154 validate failure: invalid update in po-request
+09/24/26 19:16:16.516189 validate failed for type po_request from 1
+09/24/26 19:16:16.782459 view: resending vc_list and partials
+09/24/26 19:16:18.516412 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:18.516512   sig client failed 46
+09/24/26 19:16:18.516529 validate failure: invalid signature
+09/24/26 19:16:18.516535 validate signed message failed.
+09/24/26 19:16:18.516541 event 0 of po-request invalid
+09/24/26 19:16:18.516548 validate failure: invalid update in po-request
+09/24/26 19:16:18.516554 validate failed for type po_request from 1
+09/24/26 19:16:18.520374 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:18.520515   sig client failed 46
+09/24/26 19:16:18.520532 validate failure: invalid signature
+09/24/26 19:16:18.520540 validate signed message failed.
+09/24/26 19:16:18.520546 event 0 of po-request invalid
+09/24/26 19:16:18.520552 validate failure: invalid update in po-request
+09/24/26 19:16:18.520559 validate failed for type po_request from 1
+09/24/26 19:16:18.782715 view: resending vc_list and partials
+09/24/26 19:16:20.520448 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:20.520533   sig client failed 46
+09/24/26 19:16:20.520551 validate failure: invalid signature
+09/24/26 19:16:20.520559 validate signed message failed.
+09/24/26 19:16:20.520565 event 0 of po-request invalid
+09/24/26 19:16:20.520571 validate failure: invalid update in po-request
+09/24/26 19:16:20.520577 validate failed for type po_request from 1
+09/24/26 19:16:20.520651 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:20.520668   sig client failed 46
+09/24/26 19:16:20.520674 validate failure: invalid signature
+09/24/26 19:16:20.520680 validate signed message failed.
+09/24/26 19:16:20.520691 event 0 of po-request invalid
+09/24/26 19:16:20.520699 validate failure: invalid update in po-request
+09/24/26 19:16:20.520704 validate failed for type po_request from 1
+09/24/26 19:16:20.791845 view: resending vc_list and partials
+09/24/26 19:16:21.297609 process_rtt_pong: pong (12255246) for ping that expired from 1.
+09/24/26 19:16:22.518081 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:22.518187   sig client failed 46
+09/24/26 19:16:22.518203 validate failure: invalid signature
+09/24/26 19:16:22.518210 validate signed message failed.
+09/24/26 19:16:22.518217 event 0 of po-request invalid
+09/24/26 19:16:22.518223 validate failure: invalid update in po-request
+09/24/26 19:16:22.518230 validate failed for type po_request from 1
+09/24/26 19:16:22.518768 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:22.518855   sig client failed 46
+09/24/26 19:16:22.518872 validate failure: invalid signature
+09/24/26 19:16:22.518879 validate signed message failed.
+09/24/26 19:16:22.518893 event 0 of po-request invalid
+09/24/26 19:16:22.518900 validate failure: invalid update in po-request
+09/24/26 19:16:22.518906 validate failed for type po_request from 1
+09/24/26 19:16:22.793724 view: resending vc_list and partials
+09/24/26 19:16:24.518826 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:24.518922   sig client failed 46
+09/24/26 19:16:24.518940 validate failure: invalid signature
+09/24/26 19:16:24.518983 validate signed message failed.
+09/24/26 19:16:24.518993 event 0 of po-request invalid
+09/24/26 19:16:24.518999 validate failure: invalid update in po-request
+09/24/26 19:16:24.519010 validate failed for type po_request from 1
+09/24/26 19:16:24.519520 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:24.519592   sig client failed 46
+09/24/26 19:16:24.519608 validate failure: invalid signature
+09/24/26 19:16:24.519629 validate signed message failed.
+09/24/26 19:16:24.519641 event 0 of po-request invalid
+09/24/26 19:16:24.519650 validate failure: invalid update in po-request
+09/24/26 19:16:24.519657 validate failed for type po_request from 1
+09/24/26 19:16:24.794843 view: resending vc_list and partials
+09/24/26 19:16:26.526206 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:26.526266   sig client failed 46
+09/24/26 19:16:26.526277 validate failure: invalid signature
+09/24/26 19:16:26.526284 validate signed message failed.
+09/24/26 19:16:26.526290 event 0 of po-request invalid
+09/24/26 19:16:26.526297 validate failure: invalid update in po-request
+09/24/26 19:16:26.526304 validate failed for type po_request from 1
+09/24/26 19:16:26.526390 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:26.526445   sig client failed 46
+09/24/26 19:16:26.526512 validate failure: invalid signature
+09/24/26 19:16:26.526529 validate signed message failed.
+09/24/26 19:16:26.526537 event 0 of po-request invalid
+09/24/26 19:16:26.526550 validate failure: invalid update in po-request
+09/24/26 19:16:26.526559 validate failed for type po_request from 1
+09/24/26 19:16:26.799098 view: resending vc_list and partials
+09/24/26 19:16:28.521012 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:28.521095   sig client failed 46
+09/24/26 19:16:28.521111 validate failure: invalid signature
+09/24/26 19:16:28.521119 validate signed message failed.
+09/24/26 19:16:28.521126 event 0 of po-request invalid
+09/24/26 19:16:28.521132 validate failure: invalid update in po-request
+09/24/26 19:16:28.521138 validate failed for type po_request from 1
+09/24/26 19:16:28.524395 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:28.524494   sig client failed 46
+09/24/26 19:16:28.524513 validate failure: invalid signature
+09/24/26 19:16:28.524521 validate signed message failed.
+09/24/26 19:16:28.524528 event 0 of po-request invalid
+09/24/26 19:16:28.524536 validate failure: invalid update in po-request
+09/24/26 19:16:28.524543 validate failed for type po_request from 1
+09/24/26 19:16:28.799712 view: resending vc_list and partials
+09/24/26 19:16:30.527121 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:30.527327   sig client failed 46
+09/24/26 19:16:30.527364 validate failure: invalid signature
+09/24/26 19:16:30.527382 validate signed message failed.
+09/24/26 19:16:30.527393 event 0 of po-request invalid
+09/24/26 19:16:30.527403 validate failure: invalid update in po-request
+09/24/26 19:16:30.527414 validate failed for type po_request from 1
+09/24/26 19:16:30.528175 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:30.528248   sig client failed 46
+09/24/26 19:16:30.528265 validate failure: invalid signature
+09/24/26 19:16:30.528276 validate signed message failed.
+09/24/26 19:16:30.528287 event 0 of po-request invalid
+09/24/26 19:16:30.528299 validate failure: invalid update in po-request
+09/24/26 19:16:30.528311 validate failed for type po_request from 1
+09/24/26 19:16:30.797124 view: resending vc_list and partials
+09/24/26 19:16:32.525693 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:32.525814   sig client failed 46
+09/24/26 19:16:32.525838 validate failure: invalid signature
+09/24/26 19:16:32.525852 validate signed message failed.
+09/24/26 19:16:32.525940 event 0 of po-request invalid
+09/24/26 19:16:32.525959 validate failure: invalid update in po-request
+09/24/26 19:16:32.525974 validate failed for type po_request from 1
+09/24/26 19:16:32.526146 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:32.526180   sig client failed 46
+09/24/26 19:16:32.526194 validate failure: invalid signature
+09/24/26 19:16:32.526206 validate signed message failed.
+09/24/26 19:16:32.526219 event 0 of po-request invalid
+09/24/26 19:16:32.526229 validate failure: invalid update in po-request
+09/24/26 19:16:32.526240 validate failed for type po_request from 1
+09/24/26 19:16:32.804989 view: resending vc_list and partials
+09/24/26 19:16:34.356588 process_rtt_pong: bad dest of pong 184549378
+09/24/26 19:16:34.562699 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:34.562782   sig client failed 46
+09/24/26 19:16:34.562798 validate failure: invalid signature
+09/24/26 19:16:34.562818 validate signed message failed.
+09/24/26 19:16:34.562836 event 0 of po-request invalid
+09/24/26 19:16:34.562847 validate failure: invalid update in po-request
+09/24/26 19:16:34.562860 validate failed for type po_request from 1
+09/24/26 19:16:34.563660 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:34.563719   sig client failed 46
+09/24/26 19:16:34.563734 validate failure: invalid signature
+09/24/26 19:16:34.563744 validate signed message failed.
+09/24/26 19:16:34.563754 event 0 of po-request invalid
+09/24/26 19:16:34.563763 validate failure: invalid update in po-request
+09/24/26 19:16:34.563773 validate failed for type po_request from 1
+09/24/26 19:16:34.805594 view: resending vc_list and partials
+09/24/26 19:16:36.567237 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:36.567430   sig client failed 46
+09/24/26 19:16:36.567465 validate failure: invalid signature
+09/24/26 19:16:36.567481 validate signed message failed.
+09/24/26 19:16:36.567506 event 0 of po-request invalid
+09/24/26 19:16:36.567522 validate failure: invalid update in po-request
+09/24/26 19:16:36.567535 validate failed for type po_request from 1
+09/24/26 19:16:36.577143 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:36.577281   sig client failed 46
+09/24/26 19:16:36.577313 validate failure: invalid signature
+09/24/26 19:16:36.577325 validate signed message failed.
+09/24/26 19:16:36.577336 event 0 of po-request invalid
+09/24/26 19:16:36.577347 validate failure: invalid update in po-request
+09/24/26 19:16:36.577358 validate failed for type po_request from 1
+09/24/26 19:16:36.800905 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:36.801121 validate failed for type new_leader_proof from 1
+09/24/26 19:16:36.806328 view: resending vc_list and partials
+09/24/26 19:16:37.790888 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:37.791101 validate failed for type new_leader_proof from 1
+09/24/26 19:16:38.569836 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:38.569991   sig client failed 46
+09/24/26 19:16:38.570020 validate failure: invalid signature
+09/24/26 19:16:38.570039 validate signed message failed.
+09/24/26 19:16:38.570078 event 0 of po-request invalid
+09/24/26 19:16:38.570090 validate failure: invalid update in po-request
+09/24/26 19:16:38.570101 validate failed for type po_request from 1
+09/24/26 19:16:38.570797 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:38.571059   sig client failed 46
+09/24/26 19:16:38.571085 validate failure: invalid signature
+09/24/26 19:16:38.571099 validate signed message failed.
+09/24/26 19:16:38.571110 event 0 of po-request invalid
+09/24/26 19:16:38.571120 validate failure: invalid update in po-request
+09/24/26 19:16:38.571131 validate failed for type po_request from 1
+09/24/26 19:16:38.798761 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:38.798952 validate failed for type new_leader_proof from 1
+09/24/26 19:16:38.814309 view: resending vc_list and partials
+09/24/26 19:16:39.791079 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:39.791162 validate failed for type new_leader_proof from 1
+09/24/26 19:16:40.571228 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:40.571375   sig client failed 46
+09/24/26 19:16:40.571409 validate failure: invalid signature
+09/24/26 19:16:40.571423 validate signed message failed.
+09/24/26 19:16:40.571434 event 0 of po-request invalid
+09/24/26 19:16:40.571447 validate failure: invalid update in po-request
+09/24/26 19:16:40.571487 validate failed for type po_request from 1
+09/24/26 19:16:40.572525 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:40.572747   sig client failed 46
+09/24/26 19:16:40.572782 validate failure: invalid signature
+09/24/26 19:16:40.572796 validate signed message failed.
+09/24/26 19:16:40.572809 event 0 of po-request invalid
+09/24/26 19:16:40.572821 validate failure: invalid update in po-request
+09/24/26 19:16:40.572833 validate failed for type po_request from 1
+09/24/26 19:16:40.814865 view: resending vc_list and partials
+09/24/26 19:16:40.819231 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:40.819397 validate failed for type new_leader_proof from 1
+09/24/26 19:16:41.791127 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:41.791208 validate failed for type new_leader_proof from 1
+09/24/26 19:16:42.572151 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:42.572227   sig client failed 46
+09/24/26 19:16:42.572244 validate failure: invalid signature
+09/24/26 19:16:42.572255 validate signed message failed.
+09/24/26 19:16:42.572266 event 0 of po-request invalid
+09/24/26 19:16:42.572278 validate failure: invalid update in po-request
+09/24/26 19:16:42.572288 validate failed for type po_request from 1
+09/24/26 19:16:42.573319 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:42.573383   sig client failed 46
+09/24/26 19:16:42.573406 validate failure: invalid signature
+09/24/26 19:16:42.573416 validate signed message failed.
+09/24/26 19:16:42.573426 event 0 of po-request invalid
+09/24/26 19:16:42.573437 validate failure: invalid update in po-request
+09/24/26 19:16:42.573447 validate failed for type po_request from 1
+09/24/26 19:16:42.802684 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:42.802907 validate failed for type new_leader_proof from 1
+09/24/26 19:16:42.820942 view: resending vc_list and partials
+09/24/26 19:16:43.792095 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:43.792247 validate failed for type new_leader_proof from 1
+09/24/26 19:16:44.573867 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:44.574041   sig client failed 46
+09/24/26 19:16:44.574070 validate failure: invalid signature
+09/24/26 19:16:44.574082 validate signed message failed.
+09/24/26 19:16:44.574202 event 0 of po-request invalid
+09/24/26 19:16:44.574222 validate failure: invalid update in po-request
+09/24/26 19:16:44.574234 validate failed for type po_request from 1
+09/24/26 19:16:44.574470 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:44.574504   sig client failed 46
+09/24/26 19:16:44.574517 validate failure: invalid signature
+09/24/26 19:16:44.574530 validate signed message failed.
+09/24/26 19:16:44.574540 event 0 of po-request invalid
+09/24/26 19:16:44.574551 validate failure: invalid update in po-request
+09/24/26 19:16:44.574561 validate failed for type po_request from 1
+09/24/26 19:16:44.806175 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:44.806318 validate failed for type new_leader_proof from 1
+09/24/26 19:16:44.821397 view: resending vc_list and partials
+09/24/26 19:16:45.793258 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:45.793465 validate failed for type new_leader_proof from 1
+09/24/26 19:16:46.581691 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:46.581783   sig client failed 46
+09/24/26 19:16:46.581860 validate failure: invalid signature
+09/24/26 19:16:46.581878 validate signed message failed.
+09/24/26 19:16:46.581905 event 0 of po-request invalid
+09/24/26 19:16:46.581917 validate failure: invalid update in po-request
+09/24/26 19:16:46.581928 validate failed for type po_request from 1
+09/24/26 19:16:46.582060 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:46.582103   sig client failed 46
+09/24/26 19:16:46.582116 validate failure: invalid signature
+09/24/26 19:16:46.582543 validate signed message failed.
+09/24/26 19:16:46.582638 event 0 of po-request invalid
+09/24/26 19:16:46.582788 validate failure: invalid update in po-request
+09/24/26 19:16:46.583026 validate failed for type po_request from 1
+09/24/26 19:16:46.809789 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:46.809868 validate failed for type new_leader_proof from 1
+09/24/26 19:16:46.827895 view: resending vc_list and partials
+09/24/26 19:16:47.811374 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:47.811705 validate failed for type new_leader_proof from 1
+09/24/26 19:16:48.582433 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:48.582621   sig client failed 46
+09/24/26 19:16:48.582640 validate failure: invalid signature
+09/24/26 19:16:48.582652 validate signed message failed.
+09/24/26 19:16:48.582663 event 0 of po-request invalid
+09/24/26 19:16:48.582675 validate failure: invalid update in po-request
+09/24/26 19:16:48.582687 validate failed for type po_request from 1
+09/24/26 19:16:48.582821 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:48.582842   sig client failed 46
+09/24/26 19:16:48.582853 validate failure: invalid signature
+09/24/26 19:16:48.582864 validate signed message failed.
+09/24/26 19:16:48.582874 event 0 of po-request invalid
+09/24/26 19:16:48.582885 validate failure: invalid update in po-request
+09/24/26 19:16:48.582897 validate failed for type po_request from 1
+09/24/26 19:16:48.810894 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:48.810988 validate failed for type new_leader_proof from 1
+09/24/26 19:16:48.841234 view: resending vc_list and partials
+09/24/26 19:16:48.903633 process_rtt_pong: pong (122) for ping that expired from 1.
+09/24/26 19:16:48.926994 process_rtt_measure: bad dest of pong 4063234
+09/24/26 19:16:49.819925 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:49.820032 validate failed for type new_leader_proof from 1
+09/24/26 19:16:50.581221 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:50.581392   sig client failed 46
+09/24/26 19:16:50.581432 validate failure: invalid signature
+09/24/26 19:16:50.581452 validate signed message failed.
+09/24/26 19:16:50.581464 event 0 of po-request invalid
+09/24/26 19:16:50.581476 validate failure: invalid update in po-request
+09/24/26 19:16:50.581488 validate failed for type po_request from 1
+09/24/26 19:16:50.590702 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:50.590870   sig client failed 46
+09/24/26 19:16:50.590901 validate failure: invalid signature
+09/24/26 19:16:50.590913 validate signed message failed.
+09/24/26 19:16:50.590943 event 0 of po-request invalid
+09/24/26 19:16:50.590962 validate failure: invalid update in po-request
+09/24/26 19:16:50.590973 validate failed for type po_request from 1
+09/24/26 19:16:50.812797 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:50.813081 validate failed for type new_leader_proof from 1
+09/24/26 19:16:50.842009 view: resending vc_list and partials
+09/24/26 19:16:51.812818 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:51.813003 validate failed for type new_leader_proof from 1
+09/24/26 19:16:52.582733 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:52.582890   sig client failed 46
+09/24/26 19:16:52.582923 validate failure: invalid signature
+09/24/26 19:16:52.582936 validate signed message failed.
+09/24/26 19:16:52.582975 event 0 of po-request invalid
+09/24/26 19:16:52.583067 validate failure: invalid update in po-request
+09/24/26 19:16:52.583086 validate failed for type po_request from 1
+09/24/26 19:16:52.583575 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:52.583645   sig client failed 46
+09/24/26 19:16:52.583693 validate failure: invalid signature
+09/24/26 19:16:52.583707 validate signed message failed.
+09/24/26 19:16:52.583718 event 0 of po-request invalid
+09/24/26 19:16:52.583730 validate failure: invalid update in po-request
+09/24/26 19:16:52.583753 validate failed for type po_request from 1
+09/24/26 19:16:52.813430 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:52.813578 validate failed for type new_leader_proof from 1
+09/24/26 19:16:52.842358 view: resending vc_list and partials
+09/24/26 19:16:53.813867 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:53.813932 validate failed for type new_leader_proof from 1
+09/24/26 19:16:54.588973 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:54.589092   sig client failed 46
+09/24/26 19:16:54.589113 validate failure: invalid signature
+09/24/26 19:16:54.589124 validate signed message failed.
+09/24/26 19:16:54.589134 event 0 of po-request invalid
+09/24/26 19:16:54.589144 validate failure: invalid update in po-request
+09/24/26 19:16:54.589156 validate failed for type po_request from 1
+09/24/26 19:16:54.589398 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:54.589424   sig client failed 46
+09/24/26 19:16:54.589437 validate failure: invalid signature
+09/24/26 19:16:54.589450 validate signed message failed.
+09/24/26 19:16:54.589462 event 0 of po-request invalid
+09/24/26 19:16:54.589474 validate failure: invalid update in po-request
+09/24/26 19:16:54.589487 validate failed for type po_request from 1
+09/24/26 19:16:54.819496 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:54.819584 validate failed for type new_leader_proof from 1
+09/24/26 19:16:54.854960 view: resending vc_list and partials
+09/24/26 19:16:55.814333 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:55.814473 validate failed for type new_leader_proof from 1
+09/24/26 19:16:55.911997 process_rtt_pong: pong (10354771) for ping that expired from 1.
+09/24/26 19:16:56.599824 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:56.600011   sig client failed 46
+09/24/26 19:16:56.600140 validate failure: invalid signature
+09/24/26 19:16:56.600166 validate signed message failed.
+09/24/26 19:16:56.600178 event 0 of po-request invalid
+09/24/26 19:16:56.600190 validate failure: invalid update in po-request
+09/24/26 19:16:56.600202 validate failed for type po_request from 1
+09/24/26 19:16:56.601498 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:56.601560   sig client failed 46
+09/24/26 19:16:56.601577 validate failure: invalid signature
+09/24/26 19:16:56.601588 validate signed message failed.
+09/24/26 19:16:56.601600 event 0 of po-request invalid
+09/24/26 19:16:56.601612 validate failure: invalid update in po-request
+09/24/26 19:16:56.601623 validate failed for type po_request from 1
+09/24/26 19:16:56.817735 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:56.817901 validate failed for type new_leader_proof from 1
+09/24/26 19:16:56.855816 view: resending vc_list and partials
+09/24/26 19:16:57.815180 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:57.815337 validate failed for type new_leader_proof from 1
+09/24/26 19:16:58.591894 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:58.592049   sig client failed 46
+09/24/26 19:16:58.592078 validate failure: invalid signature
+09/24/26 19:16:58.592089 validate signed message failed.
+09/24/26 19:16:58.592099 event 0 of po-request invalid
+09/24/26 19:16:58.592110 validate failure: invalid update in po-request
+09/24/26 19:16:58.592121 validate failed for type po_request from 1
+09/24/26 19:16:58.592978 rsa_openssl_verify: verification failed. machine number = 31. 
+09/24/26 19:16:58.593081   sig client failed 46
+09/24/26 19:16:58.593102 validate failure: invalid signature
+09/24/26 19:16:58.593138 validate signed message failed.
+09/24/26 19:16:58.593150 event 0 of po-request invalid
+09/24/26 19:16:58.593166 validate failure: invalid update in po-request
+09/24/26 19:16:58.593176 validate failed for type po_request from 1
+09/24/26 19:16:58.815320 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:58.815469 validate failed for type new_leader_proof from 1
+09/24/26 19:16:58.856455 view: resending vc_list and partials
+09/24/26 19:16:59.812682 validate failure: new_leader_proof: view mismatch with new leader message
+09/24/26 19:16:59.812817 validate failed for type new_leader_proof from 1
+
