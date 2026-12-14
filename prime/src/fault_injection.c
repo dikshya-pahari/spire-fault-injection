@@ -33,17 +33,38 @@ const char* packet_type_names[] = {"DUMMY",
 		   "UPDATE", "CLIENT_RESPONSE", 
            "OOB_CONFIG", "IB_CONFIG,MAX_MESS_TYPE"};
 
-/* Selection policy for the targeted (field) mutations.
- *   FI=1 : deterministic -- mutate when the sequence number is a multiple of 10 (Aren's original rule)
- *   FI=3 : random        -- mutate with probability 1/20, the same rule Narek's FI=2 uses
- * The manipulation itself (which fields, what value) is identical for FI=1 and FI=3,
- * so comparing them isolates the effect of HOW messages are selected. */
+/* Targeted (field) mutations of PO_ACK parts and PRE_PREPAREs.
+ *
+ * Selection (which messages):
+ *   FI=1     : deterministic -- sequence number is a multiple of 10 (Aren's original rule)
+ *   FI=3,4,5 : random        -- probability 1/20, the same rule Narek's FI=2 uses
+ *
+ * Manipulation (how the sequence number is changed):
+ *   FI=1, 3  : seq_num = rand()   (and incarnation = rand() for PO_ACK parts)
+ *   FI=4     : seq_num + 1        (small-scope increment; incarnation unchanged)
+ *   FI=5     : seq_num - 1        (small-scope decrement; incarnation unchanged)
+ *
+ * FI=1 vs FI=3 isolates selection; FI=3 vs FI=4/5 isolates the size of the change. */
+static int FI_Targeted(void)
+{
+    return (Use_FI == 1 || Use_FI == 3 || Use_FI == 4 || Use_FI == 5);
+}
+ 
 static int FI_Select(int32u seq_num)
 {
     if (Use_FI == 1)
         return (seq_num % 10 == 0);
-    else /* Use_FI == 3 */
+    else /* Use_FI == 3, 4, 5 */
         return (rand() % 20 == 1);
+}
+ 
+static int32u FI_New_Seq(int32u old_seq)
+{
+    if (Use_FI == 4)
+        return old_seq + 1;
+    if (Use_FI == 5)
+        return old_seq - 1;
+    return rand();            /* FI=1, 3 */
 }
 
 /* Move Aren's test cases to one place in prime for ease of use.
