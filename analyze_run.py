@@ -5,6 +5,7 @@ analyze_run.py -- summarize one Spire/Prime test run folder.
 Usage (from the project folder, in Git Bash):
     python analyze_run.py runs/baseline_1
     python analyze_run.py runs/fi2_1 --baseline runs/baseline_1
+    python analyze_run.py "runs/fi1_nov16/PASS_11-16-2026 19-40-25.zip" --baseline runs/baseline_1
 
 A run folder should contain the 4 replica logs and the benchmark output. Both naming styles work:
     spire1.txt ... spire4.txt            (manual baseline commands)
@@ -14,7 +15,7 @@ A run folder should contain the 4 replica logs and the benchmark output. Both na
 With --baseline, it also lists Prime log message types that appear in this run but NOT in the
 baseline run -- that is the "what's different from a fault-free run" list Prof. Babay asked for.
 """
-import argparse, glob, os, re, sys
+import argparse, glob, os, re, sys, tempfile, zipfile
 from collections import Counter
 
 NUM_REPLICAS = 4
@@ -75,6 +76,7 @@ def analyze_bench(folder):
         out.append({
             "file": os.path.basename(path),
             "updates": len(rows) + negative,
+            "unique": len(set(rows)) + negative,
             "last_update": max(rows) if rows else 0,
             "finished": finished,
             "avg_ms": 1000 * sum(lats) / len(lats) if lats else None,
@@ -95,7 +97,7 @@ def analyze_replica(lines):
         "view_changes": len(views),
         "final_view": views[-1] if views else None,
         "suspicious": sum("leader suspicious" in l for l in low),
-        "fi_mutations": sum(bool(re.search(r"fi[13]:|modified byte", l)) for l in low),
+        "fi_mutations": sum(bool(re.search(r"fi[1-5]:|modified byte", l)) for l in low),
     }
 
 
@@ -114,11 +116,22 @@ def main():
     ap.add_argument("--baseline", help="fault-free run folder to compare message types against")
     args = ap.parse_args()
 
-    for f in [args.folder] + ([args.baseline] if args.baseline else []):
-        if not os.path.isdir(f):
-            sys.exit(f"Folder not found: {f}  (has this run been done and saved yet?)")
+    def open_run(path):
+        # A run can be a folder or a .zip from test_harness_spire.py; zips are unpacked to a temp folder
+        if path.lower().endswith(".zip") and os.path.isfile(path):
+            tmp = tempfile.mkdtemp(prefix="run_")
+            zipfile.ZipFile(path).extractall(tmp)
+            return tmp
+        if not os.path.isdir(path):
+            sys.exit(f"Not found: {path}  (has this run been done and saved yet?)")
+        return path
 
-    print(f"=== {args.folder} ===\n")
+    label = args.folder
+    args.folder = open_run(args.folder)
+    if args.baseline:
+        args.baseline = open_run(args.baseline)
+
+    print(f"=== {label} ===\n")
 
     # Benchmark
     bench = analyze_bench(args.folder)
@@ -130,6 +143,8 @@ def main():
         mx = f"{b['max_ms']:.0f} ms" if b["max_ms"] is not None else "-"
         print(f"Benchmark {b['file']}: {status}; {b['updates']} replies (last update #{b['last_update']}); "
               f"avg latency {avg}, max {mx}" + (f"; {b['negative']} negative-time glitch(es)" if b["negative"] else ""))
+        if b["finished"] and b["unique"] < 100 and b["sessions"] <= 1:
+            print(f"  WARNING: only {b['unique']} of 100 updates got a reply ({100 - b['unique']} lost)")
         if b["sessions"] > 1:
             print(f"  WARNING: {b['file']} contains {b['sessions']} benchmark runs. The containers were probably not"
                   f"\n           shut down (docker compose down) before this run. Redo this run from fresh containers.")
@@ -146,16 +161,16 @@ def main():
         fv = f"{r['final_view']} (spire{leader_of(r['final_view'])})" if r["final_view"] else "-"
         print(f"spire{i:<3}{'YES' if r['crash'] else 'no':<7}{'YES' if r['alarm_exit'] else 'no':<7}"
               f"{r['validate_fail']:<10}{r['view_changes']:<6}{fv:<22}{r['suspicious']:<12}{r['fi_mutations']}")
-    # print("\nNote: in fault runs, spire1 is the faulty (lying) replica, so problems on spire1 are expected."
-    #       "\n      What matters is spire2-4 (the honest replicas): any crash, alarm exit, or validate"
-    #       "\n      failures there mean spire1's bad messages affected the honest replicas.\n")
+    print("\nNote: in fault runs, spire1 is the faulty (lying) replica, so problems on spire1 are expected."
+          "\n      What matters is spire2-4 (the honest replicas): any crash, alarm exit, or validate"
+          "\n      failures there mean spire1's bad messages affected the honest replicas.\n")
 
     # Diff vs baseline
     if args.baseline:
         base = set(message_types(args.baseline))
         run = message_types(args.folder)
         new = [(t, n) for t, n in run.most_common() if t not in base]
-        print(f"Prime message types in this run but NOT in baseline ({args.baseline}): {len(new)}")
+        print(f"Prime message types in this run but NOT in the baseline: {len(new)}")
         for t, n in new[:40]:
             print(f"  {n:>6}  {t[:140]}")
         if len(new) > 40:

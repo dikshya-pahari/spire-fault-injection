@@ -73,7 +73,8 @@ static int32u FI_New_Seq(int32u old_seq)
 signed_message *FAULT_INJECTION_Manipulate_Message (signed_message *message)
 {
     //printf("Current FI Value at Signature %d\n", Use_FI);
-    if(Use_FI == 1 || Use_FI == 3)
+    // if(Use_FI == 1 || Use_FI == 3)
+    if(FI_Targeted())
     {
         switch ((enum packet_types) message->type)
         {
@@ -88,8 +89,13 @@ signed_message *FAULT_INJECTION_Manipulate_Message (signed_message *message)
                     if (VAR.My_Server_ID == 1 && FI_Select(ack_part->seq.seq_num)) {
                         old_seq = ack_part->seq.seq_num;
                         old_inc = ack_part->seq.incarnation;
-                        ack_part->seq.seq_num = rand();
-                        ack_part->seq.incarnation = rand();
+                        // before
+                        // ack_part->seq.seq_num = rand();
+                        // ack_part->seq.incarnation = rand();
+                        // after
+                        ack_part->seq.seq_num = FI_New_Seq(old_seq);
+                        if (Use_FI == 1 || Use_FI == 3)
+                            ack_part->seq.incarnation = rand();     // FI=4/5 leave incarnation alone
                         Alarm(PRINT, "FI%d: PO_ACK part %d (originator %u): seq %u -> %u, incarnation %u -> %u\n",
                               Use_FI, i, ack_part->originator, old_seq, ack_part->seq.seq_num,
                               old_inc, ack_part->seq.incarnation);
@@ -108,7 +114,8 @@ signed_message *FAULT_INJECTION_Manipulate_Message (signed_message *message)
                 pre_prepare_message *pp_specific = (pre_prepare_message *)(message + 1);
                 if (VAR.My_Server_ID == 1 && FI_Select(pp_specific->seq_num)) {
                     int32u old_pp = pp_specific->seq_num;
-                    pp_specific->seq_num = rand();
+                    // pp_specific->seq_num = rand();
+                    pp_specific->seq_num = FI_New_Seq(old_pp);
                     Alarm(PRINT, "FI%d: PRE_PREPARE seq %u -> %u\n", Use_FI, old_pp, pp_specific->seq_num);
                 }
                 break;

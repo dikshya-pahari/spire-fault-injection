@@ -59,7 +59,7 @@ def get_args(argv):
 
     parser_client = subparsers.add_parser('loop', description='Start benchmark client on loop')
     parser_client.add_argument('n', type=int, help='number of benchmark instances to launch')
-    parser_client.add_argument('--fi', type=int, default=2, choices=[1, 2, 3], help='fault injection mode for spire1: 1 targeted fixed-select, 2 random byte (default), 3 targeted random-select')
+    parser_client.add_argument('--fi', type=int, default=2, choices=[1, 2, 3, 4, 5], help='fault injection mode for spire1: 1 targeted fixed-select, 2 random byte (default), 3 targeted random-select, 4 seq +1, 5 seq -1')
     parser_client.set_defaults(func=benchmark_loop)
 
     return parser.parse_args()
@@ -76,7 +76,8 @@ def benchmark_loop(args):
         cmd_str = "docker exec {container} python run_benchmark.py -n {num}".format(container=CLIENT_NAME, num=args.n)
 
         # subprocess.run("FAULT_INJ=0 docker compose up -d", shell=True)
-        subprocess.run("set FAULT_INJ=0 && docker compose up -d", shell=True)
+        # subprocess.run("set FAULT_INJ=0 && docker compose up -d", shell=True) #for windows
+        subprocess.run("docker compose up -d", shell=True, env=dict(os.environ, FAULT_INJ="0")) # linux
         time.sleep(15)  # wait for replicas to finish start-up before sending updates
         run_time = time.time()
         subprocess.run(cmd_str, shell=True)
@@ -97,7 +98,8 @@ def benchmark_loop(args):
         timeout_err = False
         cmd_str = "docker exec {container} python run_benchmark.py -n {num}".format(container=CLIENT_NAME, num=args.n)
         # subprocess.run("FAULT_INJ=2 docker compose up -d", shell=True)
-        subprocess.run("set FAULT_INJ={} && docker compose up -d".format(args.fi), shell=True)
+        # subprocess.run("set FAULT_INJ={} && docker compose up -d".format(args.fi), shell=True)
+        subprocess.run("docker compose up -d", shell=True, env=dict(os.environ, FAULT_INJ=str(args.fi)))
         time.sleep(15)  # wait for replicas to finish start-up before sending updates
         print(cmd_str)
         try:
