@@ -254,8 +254,8 @@ void Usage(int argc, char **argv)
 	    //         Use_FI);
 	    //   exit(0);
 
-      if(Use_FI > 5) {
-	      Alarm(PRINT,"Invalid Fault Injection Count %d.  Index must be 0 to 5.\n",
+      if(Use_FI > 6) {
+	      Alarm(PRINT,"Invalid Fault Injection Count %d.  Index must be 0 to 6.\n",
 	            Use_FI);
 	      exit(0);
       }

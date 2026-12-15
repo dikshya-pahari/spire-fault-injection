@@ -59,7 +59,7 @@ def get_args(argv):
 
     parser_client = subparsers.add_parser('loop', description='Start benchmark client on loop')
     parser_client.add_argument('n', type=int, help='number of benchmark instances to launch')
-    parser_client.add_argument('--fi', type=int, default=2, choices=[1, 2, 3, 4, 5], help='fault injection mode for spire1: 1 targeted fixed-select, 2 random byte (default), 3 targeted random-select, 4 seq +1, 5 seq -1')
+    parser_client.add_argument('--fi', type=int, default=2, choices=[1, 2, 3, 4, 5, 6], help='fault injection mode for spire1: 1 targeted fixed-select, 2 random byte (default), 3 targeted random-select, 4 seq +1, 5 seq -1, 6 seq -1 plus corrupted VC_PARTIAL_SIG')
     parser_client.set_defaults(func=benchmark_loop)
 
     return parser.parse_args()

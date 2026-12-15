@@ -43,18 +43,20 @@ const char* packet_type_names[] = {"DUMMY",
  *   FI=1, 3  : seq_num = rand()   (and incarnation = rand() for PO_ACK parts)
  *   FI=4     : seq_num + 1        (small-scope increment; incarnation unchanged)
  *   FI=5     : seq_num - 1        (small-scope decrement; incarnation unchanged)
+ *   FI=6     : everything FI=5 does, plus one byte flipped in the partial signature of
+ *              every VC_PARTIAL_SIG that spire1 sends during a view change
  *
  * FI=1 vs FI=3 isolates selection; FI=3 vs FI=4/5 isolates the size of the change. */
 static int FI_Targeted(void)
 {
-    return (Use_FI == 1 || Use_FI == 3 || Use_FI == 4 || Use_FI == 5);
+    return (Use_FI == 1 || Use_FI == 3 || Use_FI == 4 || Use_FI == 5 || Use_FI == 6);
 }
  
 static int FI_Select(int32u seq_num)
 {
     if (Use_FI == 1)
         return (seq_num % 10 == 0);
-    else /* Use_FI == 3, 4, 5 */
+    else /* Use_FI == 3, 4, 5, 6 */
         return (rand() % 20 == 1);
 }
  
@@ -62,7 +64,7 @@ static int32u FI_New_Seq(int32u old_seq)
 {
     if (Use_FI == 4)
         return old_seq + 1;
-    if (Use_FI == 5)
+    if (Use_FI == 5 || Use_FI == 6)
         return old_seq - 1;
     return rand();            /* FI=1, 3 */
 }
@@ -117,6 +119,22 @@ signed_message *FAULT_INJECTION_Manipulate_Message (signed_message *message)
                     // pp_specific->seq_num = rand();
                     pp_specific->seq_num = FI_New_Seq(old_pp);
                     Alarm(PRINT, "FI%d: PRE_PREPARE seq %u -> %u\n", Use_FI, old_pp, pp_specific->seq_num);
+                }
+                break;
+            }
+
+            case VC_PARTIAL_SIG:
+            {
+                /* FI=6 only: corrupt spire1's threshold-signature share for the view change.
+                 * The view/list/startSeq fields are left alone, so the message still matches
+                 * the others and is counted towards the 2f+k+1 needed for a VC_Proof. */
+                if (Use_FI == 6 && VAR.My_Server_ID == 1) {
+                    vc_partial_sig_message *ps = (vc_partial_sig_message *)(message + 1);
+                    int idx = rand() % SIGNATURE_SIZE;
+                    byte old_b = ps->partial_sig[idx];
+                    ps->partial_sig[idx] = old_b ^ 0xFF;
+                    Alarm(PRINT, "FI6: VC_PARTIAL_SIG view %u list %u startSeq %u: partial_sig byte %d: %u -> %u\n",
+                          ps->view, ps->list, ps->startSeq, idx, old_b, ps->partial_sig[idx]);
                 }
                 break;
             }

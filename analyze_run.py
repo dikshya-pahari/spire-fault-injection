@@ -97,7 +97,7 @@ def analyze_replica(lines):
         "view_changes": len(views),
         "final_view": views[-1] if views else None,
         "suspicious": sum("leader suspicious" in l for l in low),
-        "fi_mutations": sum(bool(re.search(r"fi[1-5]:|modified byte", l)) for l in low),
+        "fi_mutations": sum(bool(re.search(r"fi[1-6]:|modified byte", l)) for l in low),
     }
 
 
