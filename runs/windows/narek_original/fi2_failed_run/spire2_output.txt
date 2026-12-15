@@ -1,0 +1,1737 @@
+/===========================================================================\
+| spines                                                                    |
+| copyright (c) 2003 - 2024 johns hopkins university                        |
+| all rights reserved.                                                      |
+|                                                                           |
+| spines is licensed under the spines open-source license.                  |
+| you may only use this software in compliance with the license.            |
+| a copy of the license can be found at http://www.spines.org/license.txt   |
+|                                                                           |
+| creators:                                                                 |
+|    yair amir                 yairamir@cs.jhu.edu                          |
+|    claudiu danilov           claudiu@cs.jhu.edu                           |
+|    john lane schultz         jschultz@spreadconcepts.com                  |
+|    daniel obenshain          dano@cs.jhu.edu                              |
+|    thomas tantillo           tantillo@cs.jhu.edu                          |
+|    amy babay                 babay@cs.jhu.edu                             |
+|                                                                           |
+| major contributors:                                                       |
+|    john lane                 johnlane@cs.jhu.edu                          |
+|    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+|    nilo rivera                nrivera@cs.jhu.edu                           |
+|                                                                           |
+| contributors:                                                             |
+|    sahiti bommareddy         sahiti@jhu.edu                               |
+|                                                                           |
+|                                                                           |
+| www:     www.spines.org      www.dsn.jhu.edu                              |
+| contact: spines@spines.org                                                |
+|                                                                           |
+| version 5.7, built february 29, 2024                                      |
+|                                                                           |
+| this product uses software developed by spread concepts llc for use       |
+| in the spread toolkit. for more information about spread,                 |
+| see http://www.spread.org                                                 |
+\===========================================================================/
+
+12/14/26 20:58:18.798423 init_my_node: local identifier = 192.168.101.102
+12/14/26 20:58:18.798721 conf_load_conf_file: using file: spines_ext.conf
+12/14/26 20:58:18.798814 conf_set_it_crypto: changed crypto to true
+12/14/26 20:58:18.798948 conf_set_rr_crypto: changed crypto to false
+degree = 5
+ngbr[1] = (1,192.168.101.101)
+ngbr[2] = (3,192.168.101.103)
+ngbr[3] = (4,192.168.101.104)
+ngbr[4] = (5,192.168.101.107)
+ngbr[5] = (6,192.168.101.108)
+/===========================================================================\
+| spines                                                                    |
+| copyright (c) 2003 - 2024 johns hopkins university                        |
+| all rights reserved.                                                      |
+|                                                                           |
+| spines is licensed under the spines open-source license.                  |
+| you may only use this software in compliance with the license.            |
+| a copy of the license can be found at http://www.spines.org/license.txt   |
+|                                                                           |
+| creators:                                                                 |
+|    yair amir                 yairamir@cs.jhu.edu                          |
+|    claudiu danilov           claudiu@cs.jhu.edu                           |
+|    john lane schultz         jschultz@spreadconcepts.com                  |
+|    daniel obenshain          dano@cs.jhu.edu                              |
+|    thomas tantillo           tantillo@cs.jhu.edu                          |
+|    amy babay                 babay@cs.jhu.edu                             |
+|                                                                           |
+| major contributors:                                                       |
+|    john lane                 johnlane@cs.jhu.edu                          |
+|    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+|    nilo rivera                nrivera@cs.jhu.edu                           |
+|                                                                           |
+| contributors:                                                             |
+|    sahiti bommareddy         sahiti@jhu.edu                               |
+|                                                                           |
+|                                                                           |
+| www:     www.spines.org      www.dsn.jhu.edu                              |
+| contact: spines@spines.org                                                |
+|                                                                           |
+| version 5.7, built february 29, 2024                                      |
+|                                                                           |
+| this product uses software developed by spread concepts llc for use       |
+| in the spread toolkit. for more information about spread,                 |
+| see http://www.spread.org                                                 |
+\===========================================================================/
+
+12/14/26 20:58:18.834910 init_my_node: local identifier = 192.168.101.102
+12/14/26 20:58:18.835405 conf_load_conf_file: using file: spines_int.conf
+12/14/26 20:58:18.835677 conf_set_it_crypto: changed crypto to true
+12/14/26 20:58:18.835933 conf_set_rr_crypto: changed crypto to false
+12/14/26 20:58:18.847903 create_node(): node 192.168.101.102 created
+12/14/26 20:58:18.849489 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+12/14/26 20:58:18.849673 create_node(): node 192.168.101.101 created
+12/14/26 20:58:18.849773 create_node(): node 192.168.101.103 created
+12/14/26 20:58:18.849867 create_node(): node 192.168.101.104 created
+12/14/26 20:58:18.849975 create_node(): node 192.168.101.107 created
+12/14/26 20:58:18.850027 create_node(): node 192.168.101.108 created
+12/14/26 20:58:18.850132 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+12/14/26 20:58:18.850203 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+12/14/26 20:58:18.850269 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+12/14/26 20:58:18.850348 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+12/14/26 20:58:18.850404 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+12/14/26 20:58:18.850440 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+12/14/26 20:58:18.850540 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+12/14/26 20:58:18.850587 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+12/14/26 20:58:18.850659 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+12/14/26 20:58:18.850703 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+12/14/26 20:58:18.850770 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+12/14/26 20:58:18.850806 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+init
+degree = 3
+ngbr[1] = (1,192.168.101.101)
+ngbr[2] = (3,192.168.101.103)
+ngbr[3] = (4,192.168.101.104)
+12/14/26 20:58:18.855993 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+12/14/26 20:58:18.856071 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+12/14/26 20:58:18.856095 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+12/14/26 20:58:18.856113 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+12/14/26 20:58:18.856131 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+12/14/26 20:58:18.856142 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+12/14/26 20:58:18.856152 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+12/14/26 20:58:18.856162 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+12/14/26 20:58:18.856174 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+12/14/26 20:58:18.856184 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+12/14/26 20:58:18.856194 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+12/14/26 20:58:18.856204 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+12/14/26 20:58:18.856215 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+12/14/26 20:58:18.856231 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+12/14/26 20:58:18.856250 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+12/14/26 20:58:18.856260 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+12/14/26 20:58:18.856576 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+12/14/26 20:58:18.856646 create_network_leg: edge = (192.168.101.102 -> 192.168.101.101); local iid = 192.168.101.102; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+12/14/26 20:58:18.858036 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+12/14/26 20:58:18.858102 create_network_leg: edge = (192.168.101.102 -> 192.168.101.103); local iid = 192.168.101.102; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+12/14/26 20:58:18.858241 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+12/14/26 20:58:18.858268 create_network_leg: edge = (192.168.101.102 -> 192.168.101.104); local iid = 192.168.101.102; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+12/14/26 20:58:18.858808 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+12/14/26 20:58:18.858866 create_network_leg: edge = (192.168.101.102 -> 192.168.101.107); local iid = 192.168.101.102; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+12/14/26 20:58:18.867574 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+12/14/26 20:58:18.878715 create_network_leg: edge = (192.168.101.102 -> 192.168.101.108); local iid = 192.168.101.102; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+12/14/26 20:58:18.879177 routes: f-w compute time was 302 (us)
+
+12/14/26 20:58:18.879407 192.168.101.104 no route!!!
+12/14/26 20:58:18.879459 192.168.101.103 no route!!!
+12/14/26 20:58:18.879556 192.168.101.101 no route!!!
+12/14/26 20:58:18.879703 192.168.101.107 no route!!!
+12/14/26 20:58:18.879786 192.168.101.102 local node
+12/14/26 20:58:18.879954 192.168.101.108 no route!!!
+12/14/26 20:58:18.880001 
+
+12/14/26 20:58:18.880388 key exchange!! lk = 3002bbf0
+receiving from itrc main on /tmp/config_agent_to_sm2 
+ms2022:tpm id from cmd line2
+current fi value at launch 0
+12/14/26 20:58:18.892426 create_node(): node 192.168.101.102 created
+12/14/26 20:58:18.892116 /===========================================================================\
+12/14/26 20:58:18.892858 | prime                                                                     |
+12/14/26 20:58:18.893013 | copyright (c) 2010 - 2024 johns hopkins university                        |
+12/14/26 20:58:18.893025 | all rights reserved.                                                      |
+12/14/26 20:58:18.893033 |                                                                           |
+12/14/26 20:58:18.893040 | prime is licensed under the prime open-source license.                    |
+12/14/26 20:58:18.893048 | you may only use this software in compliance with the license.            |
+12/14/26 20:58:18.893056 | a copy of the license can be found at http://www.prime.org/license.txt    |
+12/14/26 20:58:18.893063 |                                                                           |
+12/14/26 20:58:18.893100 | creators:                                                                 |
+12/14/26 20:58:18.893109 |    yair amir                 yairamir@cs.jhu.edu                          |
+12/14/26 20:58:18.893116 |    jonathan kirsch           jak@cs.jhu.edu                               |
+12/14/26 20:58:18.893124 |    john lane                 johnlane@cs.jhu.edu                          |
+12/14/26 20:58:18.893132 |    marco platania            platania@cs.jhu.edu                          |
+12/14/26 20:58:18.893138 |    amy babay                 babay@pitt.edu                               |
+12/14/26 20:58:18.893146 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+12/14/26 20:58:18.893154 |                                                                           |
+12/14/26 20:58:18.893189 | major contributors:                                                       |
+12/14/26 20:58:18.893198 |    brian coan                design of the prime algorithm                |
+12/14/26 20:58:18.893206 |    jeff seibert              view change protocol                         |
+12/14/26 20:58:18.893213 |    sahiti bommareddy         reconfiguration                              |
+12/14/26 20:58:18.893221 |    maher khan                reconfiguration                              |
+12/14/26 20:58:18.893228 |                                                                           |
+12/14/26 20:58:18.893236 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+12/14/26 20:58:18.893243 | contact: prime@dsn.jhu.edu                                                |
+12/14/26 20:58:18.893250 |                                                                           |
+12/14/26 20:58:18.893282 | version 4.0, built february 29, 2024                                      |
+12/14/26 20:58:18.893290 |                                                                           |
+12/14/26 20:58:18.893296 | this product uses software developed by spread concepts llc for use       |
+12/14/26 20:58:18.893304 | in the spread toolkit. for more information about spread,                 |
+12/14/26 20:58:18.893310 | see http://www.spread.org                                                 |
+12/14/26 20:58:18.893318 \===========================================================================/
+
+12/14/26 20:58:18.893325 running server local id 2  and tpm id 2
+12/14/26 20:58:18.893366 reading server addrs from ./address.config
+12/14/26 20:58:18.902373 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+12/14/26 20:58:18.902470 create_node(): node 192.168.101.101 created
+12/14/26 20:58:18.902487 create_node(): node 192.168.101.103 created
+12/14/26 20:58:18.902499 create_node(): node 192.168.101.104 created
+12/14/26 20:58:18.902515 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+12/14/26 20:58:18.902531 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+12/14/26 20:58:18.902543 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+12/14/26 20:58:18.908180 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+12/14/26 20:58:18.908232 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+12/14/26 20:58:18.908248 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+12/14/26 20:58:18.908259 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+12/14/26 20:58:18.908269 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+12/14/26 20:58:18.908279 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+12/14/26 20:58:18.908288 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+12/14/26 20:58:18.908297 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+12/14/26 20:58:18.908307 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+12/14/26 20:58:18.908601 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+12/14/26 20:58:18.908643 create_network_leg: edge = (192.168.101.102 -> 192.168.101.101); local iid = 192.168.101.102; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+12/14/26 20:58:18.909033 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+12/14/26 20:58:18.909068 create_network_leg: edge = (192.168.101.102 -> 192.168.101.103); local iid = 192.168.101.102; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+12/14/26 20:58:18.909256 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+12/14/26 20:58:18.909290 create_network_leg: edge = (192.168.101.102 -> 192.168.101.104); local iid = 192.168.101.102; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+12/14/26 20:58:18.909324 routes: f-w compute time was 18 (us)
+
+12/14/26 20:58:18.909337 192.168.101.104 no route!!!
+12/14/26 20:58:18.909348 192.168.101.103 no route!!!
+12/14/26 20:58:18.909358 192.168.101.101 no route!!!
+12/14/26 20:58:18.909368 192.168.101.102 local node
+12/14/26 20:58:18.909377 
+
+12/14/26 20:58:18.909646 key exchange!! lk = 115dd9f0
+12/14/26 20:58:18.924081 initialized ipc to and from client
+12/14/26 20:58:18.929306 key exchange!! lk = 30105090
+12/14/26 20:58:18.933017 key exchange!! lk = 1167d650
+12/14/26 20:58:18.934809 key exchange!! lk = 1167d9b0
+12/14/26 20:58:18.936630 spines ip: 192.168.101.102, my ip: 192.168.101.102 my_server_id=2
+12/14/26 20:58:18.936713 spines unix socket to /tmp/spines8100!
+12/14/26 20:58:18.938415 spines_socket: connecting!
+12/14/26 20:58:18.938509 spines_socket(): can not initiate ctrl connection to spines!
+12/14/26 20:58:18.947097 key exchange!! lk = 301053f0
+12/14/26 20:58:18.949684 key exchange!! lk = 301049d0
+12/14/26 20:58:18.952005 key exchange!! lk = 301052d0
+12/14/26 20:58:18.962150 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+reading ./keys/share1_1.pem ... done reading
+12/14/26 20:58:18.974474 finished reading keys.
+12/14/26 20:58:18.974872 klat = 2.500000
+12/14/26 20:58:18.975091 initialized data structures.
+12/14/26 20:58:18.975114 ms2022: client_system_reset
+12/14/26 20:58:18.975447 respond to client failed, ret = -1
+12/14/26 20:58:18.975474   eother
+12/14/26 20:58:18.983484 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+reading ../scada_master/sm_keys/share1_1.pem ... done reading
+initiating spines connection: 192.168.101.102:8100
+creating default spines_socket
+spines_socket: connecting!
+12/14/26 20:58:20.461976 updating incarnation stored for 192.168.101.104
+12/14/26 20:58:20.462246 *** initiating state transfer to 192.168.101.104 ***
+12/14/26 20:58:20.465498 updating incarnation stored for 192.168.101.101
+12/14/26 20:58:20.465545 *** initiating state transfer to 192.168.101.101 ***
+12/14/26 20:58:20.467089 updating incarnation stored for 192.168.101.103
+12/14/26 20:58:20.467133 *** initiating state transfer to 192.168.101.103 ***
+12/14/26 20:58:20.468327 new session...23
+12/14/26 20:58:20.469290 linked spines socket channel 23 with control channel 22
+initiating spines connection: 192.168.101.102:8120
+creating default spines_socket
+spines_socket: connecting!
+		kpaths = 1
+12/14/26 20:58:20.470493 accepted bind for port: 8562
+12/14/26 20:58:20.480075 apply_link_status_change: [1,4] --> cost = 10100
+12/14/26 20:58:20.480532 apply_link_status_change: [4,1] --> cost = 10100
+12/14/26 20:58:20.481349 apply_link_status_change: [3,4] --> cost = 10100
+12/14/26 20:58:20.481885 apply_link_status_change: [1,3] --> cost = 10100
+12/14/26 20:58:20.482025 apply_link_status_change: [4,3] --> cost = 10100
+12/14/26 20:58:20.482562 apply_link_status_change: [3,1] --> cost = 10100
+12/14/26 20:58:20.487278 updating incarnation stored for 192.168.101.104
+12/14/26 20:58:20.487422 *** initiating state transfer to 192.168.101.104 ***
+completed handshake with 4
+completed handshake with 3
+12/14/26 20:58:20.490223 new session...29
+12/14/26 20:58:20.492566 updating incarnation stored for 192.168.101.101
+12/14/26 20:58:20.492731 *** initiating state transfer to 192.168.101.101 ***
+completed handshake with 1
+12/14/26 20:58:20.500685 updating incarnation stored for 192.168.101.107
+12/14/26 20:58:20.500986 *** initiating state transfer to 192.168.101.107 ***
+12/14/26 20:58:20.501468 linked spines socket channel 29 with control channel 28
+12/14/26 20:58:20.502816 updating incarnation stored for 192.168.101.103
+12/14/26 20:58:20.502906 *** initiating state transfer to 192.168.101.103 ***
+		kpaths = 1
+12/14/26 20:58:20.510802 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.510856 send_it_data_msg: it_link_send returned an error for seq 1
+12/14/26 20:58:20.511455 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.511534 send_it_data_msg: it_link_send returned an error for seq 2
+12/14/26 20:58:20.512216 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.512303 send_it_data_msg: it_link_send returned an error for seq 3
+12/14/26 20:58:20.512915 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.514248 send_it_data_msg: it_link_send returned an error for seq 4
+initiating spines connection: 192.168.101.102:8120
+creating default spines_socket
+spines_socket: connecting!
+12/14/26 20:58:20.515749 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.515792 send_it_data_msg: it_link_send returned an error for seq 5
+12/14/26 20:58:20.515933 apply_link_status_change: [1,4] --> cost = 10100
+12/14/26 20:58:20.516889 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.516992 send_it_data_msg: it_link_send returned an error for seq 6
+12/14/26 20:58:20.517379 new session...31
+12/14/26 20:58:20.517897 apply_link_status_change: [4,1] --> cost = 10100
+12/14/26 20:58:20.519040 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.519077 send_it_data_msg: it_link_send returned an error for seq 7
+12/14/26 20:58:20.519188 linked spines socket channel 31 with control channel 30
+		kpaths = 1
+12/14/26 20:58:20.523830 accepted bind for port: 8502
+ms2022:connecting to /tmp/prime_replica2
+completed handshake with 4
+completed handshake with 1
+12/14/26 20:58:20.662486 generate_link_status_change for [2,4], status = 2
+12/14/26 20:58:20.662557 apply_link_status_change: [2,4] --> cost = 10100
+12/14/26 20:58:20.667382 generate_link_status_change for [2,3], status = 2
+12/14/26 20:58:20.667730 apply_link_status_change: [2,3] --> cost = 10100
+12/14/26 20:58:20.671728 generate_link_status_change for [2,1], status = 2
+12/14/26 20:58:20.671772 apply_link_status_change: [2,1] --> cost = 10100
+12/14/26 20:58:20.675394 apply_link_status_change: [3,2] --> cost = 10100
+12/14/26 20:58:20.684162 apply_link_status_change: [4,2] --> cost = 10100
+12/14/26 20:58:20.686642 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.686683 send_it_data_msg: it_link_send returned an error for seq 8
+12/14/26 20:58:20.686892 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.686921 send_it_data_msg: it_link_send returned an error for seq 9
+12/14/26 20:58:20.687076 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.687097 send_it_data_msg: it_link_send returned an error for seq 10
+12/14/26 20:58:20.687004 apply_link_status_change: [1,2] --> cost = 10100
+12/14/26 20:58:20.688119 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.688197 send_it_data_msg: it_link_send returned an error for seq 11
+completed handshake with 5
+completed handshake with 3
+12/14/26 20:58:20.689382 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.689457 send_it_data_msg: it_link_send returned an error for seq 12
+12/14/26 20:58:20.690182 apply_link_status_change: [3,1] --> cost = 10100
+12/14/26 20:58:20.690688 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.690768 send_it_data_msg: it_link_send returned an error for seq 13
+12/14/26 20:58:20.690822 apply_link_status_change: [5,3] --> cost = 10100
+12/14/26 20:58:20.691361 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.691459 send_it_data_msg: it_link_send returned an error for seq 14
+12/14/26 20:58:20.691527 apply_link_status_change: [4,5] --> cost = 10100
+12/14/26 20:58:20.691874 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.691910 send_it_data_msg: it_link_send returned an error for seq 15
+12/14/26 20:58:20.692011 apply_link_status_change: [1,3] --> cost = 10100
+12/14/26 20:58:20.692471 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.692499 send_it_data_msg: it_link_send returned an error for seq 16
+12/14/26 20:58:20.692698 generate_link_status_change for [2,4], status = 2
+12/14/26 20:58:20.692722 apply_link_status_change: [2,4] --> cost = 10100
+12/14/26 20:58:20.702825 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.702891 send_it_data_msg: it_link_send returned an error for seq 17
+12/14/26 20:58:20.703982 generate_link_status_change for [2,1], status = 2
+12/14/26 20:58:20.704159 apply_link_status_change: [2,1] --> cost = 10100
+12/14/26 20:58:20.704262 generate_link_status_change for [2,5], status = 2
+12/14/26 20:58:20.704295 apply_link_status_change: [2,5] --> cost = 10100
+12/14/26 20:58:20.704324 generate_link_status_change for [2,3], status = 2
+12/14/26 20:58:20.704335 apply_link_status_change: [2,3] --> cost = 10100
+12/14/26 20:58:20.833983 apply_link_status_change: [3,2] --> cost = 10100
+12/14/26 20:58:20.834065 apply_link_status_change: [3,4] --> cost = 10100
+12/14/26 20:58:20.834087 apply_link_status_change: [3,5] --> cost = 10100
+12/14/26 20:58:20.834187 apply_link_status_change: [1,2] --> cost = 10100
+12/14/26 20:58:20.834211 apply_link_status_change: [1,5] --> cost = 10100
+12/14/26 20:58:20.834977 apply_link_status_change: [4,2] --> cost = 10100
+12/14/26 20:58:20.835078 apply_link_status_change: [4,3] --> cost = 10100
+12/14/26 20:58:20.836779 apply_link_status_change: [5,1] --> cost = 10100
+12/14/26 20:58:20.836828 apply_link_status_change: [5,2] --> cost = 10100
+12/14/26 20:58:20.836843 apply_link_status_change: [5,4] --> cost = 10100
+12/14/26 20:58:20.836873 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.836885 send_it_data_msg: it_link_send returned an error for seq 18
+12/14/26 20:58:20.840899 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.841119 send_it_data_msg: it_link_send returned an error for seq 19
+12/14/26 20:58:20.841925 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.842007 send_it_data_msg: it_link_send returned an error for seq 20
+12/14/26 20:58:20.842114 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.842175 send_it_data_msg: it_link_send returned an error for seq 21
+12/14/26 20:58:20.842561 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.842651 send_it_data_msg: it_link_send returned an error for seq 22
+12/14/26 20:58:20.844278 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:20.844430 send_it_data_msg: it_link_send returned an error for seq 23
+12/14/26 20:58:20.939872 spines ip: 192.168.101.102, my ip: 192.168.101.102 my_server_id=2
+12/14/26 20:58:20.939993 spines unix socket to /tmp/spines8100!
+12/14/26 20:58:20.940176 spines_socket: connecting!
+12/14/26 20:58:20.941346 new session...25
+12/14/26 20:58:20.941486 linked spines socket channel 25 with control channel 24
+		kpaths = 1
+12/14/26 20:58:20.944483 accepted bind for port: 7352
+12/14/26 20:58:20.944436 successfully connected to spines!
+12/14/26 20:58:20.976233 computing [2,1] for k = 1
+12/14/26 20:58:20.976646 computing [2,2] for k = 1
+12/14/26 20:58:20.976703 computing [2,3] for k = 1
+12/14/26 20:58:20.976820 computing [2,4] for k = 1
+12/14/26 20:58:22.016806 apply_link_status_change: [1,4] --> cost = 100
+12/14/26 20:58:22.020891 apply_link_status_change: [4,1] --> cost = 100
+12/14/26 20:58:22.127017 apply_link_status_change: [3,4] --> cost = 100
+12/14/26 20:58:22.166869 apply_link_status_change: [1,3] --> cost = 100
+12/14/26 20:58:22.171202 apply_link_status_change: [4,3] --> cost = 100
+12/14/26 20:58:22.237028 apply_link_status_change: [1,4] --> cost = 100
+12/14/26 20:58:22.237303 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.237329 send_it_data_msg: it_link_send returned an error for seq 24
+12/14/26 20:58:22.268839 apply_link_status_change: [4,1] --> cost = 100
+12/14/26 20:58:22.269124 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.269203 send_it_data_msg: it_link_send returned an error for seq 25
+12/14/26 20:58:22.277016 apply_link_status_change: [3,1] --> cost = 100
+12/14/26 20:58:22.376964 computing [2,3] for k = 1
+12/14/26 20:58:22.379414 computing [2,1] for k = 1
+12/14/26 20:58:22.453311 apply_link_status_change: [5,4] --> cost = 100
+12/14/26 20:58:22.453523 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.453546 send_it_data_msg: it_link_send returned an error for seq 26
+12/14/26 20:58:22.461289 apply_link_status_change: [4,5] --> cost = 100
+12/14/26 20:58:22.461519 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.461542 send_it_data_msg: it_link_send returned an error for seq 27
+12/14/26 20:58:22.461594 apply_link_status_change: [1,5] --> cost = 100
+12/14/26 20:58:22.461726 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.461794 send_it_data_msg: it_link_send returned an error for seq 28
+12/14/26 20:58:22.462192 generate_link_status_change for [2,4], status = 1
+12/14/26 20:58:22.462228 apply_link_status_change: [2,4] --> cost = 100
+12/14/26 20:58:22.464791 apply_link_status_change: [3,4] --> cost = 100
+12/14/26 20:58:22.465030 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.465064 send_it_data_msg: it_link_send returned an error for seq 29
+12/14/26 20:58:22.465579 generate_link_status_change for [2,1], status = 1
+12/14/26 20:58:22.465655 apply_link_status_change: [2,1] --> cost = 100
+12/14/26 20:58:22.467219 generate_link_status_change for [2,3], status = 1
+12/14/26 20:58:22.467318 apply_link_status_change: [2,3] --> cost = 100
+12/14/26 20:58:22.472881 apply_link_status_change: [3,2] --> cost = 100
+12/14/26 20:58:22.475648 apply_link_status_change: [4,2] --> cost = 100
+12/14/26 20:58:22.477047 apply_link_status_change: [1,2] --> cost = 100
+12/14/26 20:58:22.487385 generate_link_status_change for [2,4], status = 1
+12/14/26 20:58:22.487494 apply_link_status_change: [2,4] --> cost = 100
+12/14/26 20:58:22.487868 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.487905 send_it_data_msg: it_link_send returned an error for seq 30
+12/14/26 20:58:22.492673 generate_link_status_change for [2,1], status = 1
+12/14/26 20:58:22.492868 apply_link_status_change: [2,1] --> cost = 100
+12/14/26 20:58:22.500763 generate_link_status_change for [2,5], status = 1
+12/14/26 20:58:22.500876 apply_link_status_change: [2,5] --> cost = 100
+12/14/26 20:58:22.502843 generate_link_status_change for [2,3], status = 1
+12/14/26 20:58:22.502994 apply_link_status_change: [2,3] --> cost = 100
+12/14/26 20:58:22.603572 apply_link_status_change: [5,1] --> cost = 100
+12/14/26 20:58:22.603666 apply_link_status_change: [5,2] --> cost = 100
+12/14/26 20:58:22.603689 apply_link_status_change: [5,3] --> cost = 100
+12/14/26 20:58:22.603972 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.604027 send_it_data_msg: it_link_send returned an error for seq 31
+12/14/26 20:58:22.611615 apply_link_status_change: [4,2] --> cost = 100
+12/14/26 20:58:22.611705 apply_link_status_change: [4,3] --> cost = 100
+12/14/26 20:58:22.611939 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.611960 send_it_data_msg: it_link_send returned an error for seq 32
+12/14/26 20:58:22.612015 apply_link_status_change: [1,2] --> cost = 100
+12/14/26 20:58:22.612032 apply_link_status_change: [1,3] --> cost = 100
+12/14/26 20:58:22.612231 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.612251 send_it_data_msg: it_link_send returned an error for seq 33
+12/14/26 20:58:22.614760 apply_link_status_change: [3,1] --> cost = 100
+12/14/26 20:58:22.614859 apply_link_status_change: [3,2] --> cost = 100
+12/14/26 20:58:22.614887 apply_link_status_change: [3,5] --> cost = 100
+12/14/26 20:58:22.615308 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.615340 send_it_data_msg: it_link_send returned an error for seq 34
+12/14/26 20:58:22.638199 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+12/14/26 20:58:22.638289 send_it_data_msg: it_link_send returned an error for seq 35
+12/14/26 20:58:22.977464 computing [2,1] for k = 1
+12/14/26 20:58:22.977753 computing [2,2] for k = 1
+12/14/26 20:58:22.977799 computing [2,3] for k = 1
+12/14/26 20:58:22.977910 computing [2,4] for k = 1
+12/14/26 20:58:24.379565 pr_post_shares_delay: executing
+12/14/26 20:58:24.379650   setting 2 to pr_reset
+12/14/26 20:58:24.379663   setting 3 to pr_reset
+12/14/26 20:58:24.379666   setting 4 to pr_reset
+12/14/26 20:58:25.920229 pr_process_reset_proposal: ready to process proposal originally from 1
+1 finished recovery. incarnation = 1797281898
+2 finished recovery. incarnation = 1797281898
+3 finished recovery. incarnation = 1797281898
+4 finished recovery. incarnation = 1797281899
+12/14/26 20:58:25.924421 pr_process_reset_commit: finished reset!! view = 1
+12/14/26 20:58:25.924479 called pr_resume_normal_operations
+12/14/26 20:58:26.419928 computing [2,5] for k = 1
+12/14/26 20:58:30.386055 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:30.386399   sig client failed 46
+12/14/26 20:58:30.386457 validate failure: invalid signature
+12/14/26 20:58:30.386501 validate signed message failed.
+12/14/26 20:58:30.386566 event 0 of po-request invalid
+12/14/26 20:58:30.386581 validate failure: invalid update in po-request
+12/14/26 20:58:30.386590 validate failed for type po_request from 1
+12/14/26 20:58:31.913656 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:31.913745   sig client failed 46
+12/14/26 20:58:31.913764 validate failure: invalid signature
+12/14/26 20:58:31.913772 validate signed message failed.
+12/14/26 20:58:31.913778 event 0 of po-request invalid
+12/14/26 20:58:31.913784 validate failure: invalid update in po-request
+12/14/26 20:58:31.913790 validate failed for type po_request from 1
+12/14/26 20:58:33.914230 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:33.914324   sig client failed 46
+12/14/26 20:58:33.914422 validate failure: invalid signature
+12/14/26 20:58:33.914437 validate signed message failed.
+12/14/26 20:58:33.914444 event 0 of po-request invalid
+12/14/26 20:58:33.914449 validate failure: invalid update in po-request
+12/14/26 20:58:33.914455 validate failed for type po_request from 1
+12/14/26 20:58:35.915147 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:35.915244   sig client failed 46
+12/14/26 20:58:35.915258 validate failure: invalid signature
+12/14/26 20:58:35.915265 validate signed message failed.
+12/14/26 20:58:35.915270 event 0 of po-request invalid
+12/14/26 20:58:35.915276 validate failure: invalid update in po-request
+12/14/26 20:58:35.915282 validate failed for type po_request from 1
+		mine = [1797281898, 1797281898, 1797281898, 1797281899, ]
+		comm = [1797281898, 1797281898, 2166380650, 1797281899, ]
+12/14/26 20:58:37.424845 process_commit: mismatch preinstall vector from 1. snap=0:
+12/14/26 20:58:37.916075 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:37.916272   sig client failed 46
+12/14/26 20:58:37.916293 validate failure: invalid signature
+12/14/26 20:58:37.916300 validate signed message failed.
+12/14/26 20:58:37.916307 event 0 of po-request invalid
+12/14/26 20:58:37.916326 validate failure: invalid update in po-request
+12/14/26 20:58:37.916334 validate failed for type po_request from 1
+12/14/26 20:58:39.388107 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:39.388149   sig client failed 46
+12/14/26 20:58:39.388158 validate failure: invalid signature
+12/14/26 20:58:39.388171 validate signed message failed.
+12/14/26 20:58:39.388180 event 0 of po-request invalid
+12/14/26 20:58:39.388187 validate failure: invalid update in po-request
+12/14/26 20:58:39.388193 validate failed for type po_request from 1
+12/14/26 20:58:39.920208 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:39.920312   sig client failed 46
+12/14/26 20:58:39.920331 validate failure: invalid signature
+12/14/26 20:58:39.920338 validate signed message failed.
+12/14/26 20:58:39.920346 event 0 of po-request invalid
+12/14/26 20:58:39.920354 validate failure: invalid update in po-request
+12/14/26 20:58:39.920361 validate failed for type po_request from 1
+12/14/26 20:58:39.920504 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:39.920657   sig client failed 46
+12/14/26 20:58:39.920737 validate failure: invalid signature
+12/14/26 20:58:39.920761 validate signed message failed.
+12/14/26 20:58:39.920769 event 0 of po-request invalid
+12/14/26 20:58:39.920776 validate failure: invalid update in po-request
+12/14/26 20:58:39.920783 validate failed for type po_request from 1
+12/14/26 20:58:41.919196 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:41.919282   sig client failed 46
+12/14/26 20:58:41.919299 validate failure: invalid signature
+12/14/26 20:58:41.919306 validate signed message failed.
+12/14/26 20:58:41.919313 event 0 of po-request invalid
+12/14/26 20:58:41.919319 validate failure: invalid update in po-request
+12/14/26 20:58:41.919325 validate failed for type po_request from 1
+12/14/26 20:58:41.919523 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:41.919541   sig client failed 46
+12/14/26 20:58:41.919547 validate failure: invalid signature
+12/14/26 20:58:41.919553 validate signed message failed.
+12/14/26 20:58:41.919559 event 0 of po-request invalid
+12/14/26 20:58:41.919565 validate failure: invalid update in po-request
+12/14/26 20:58:41.919572 validate failed for type po_request from 1
+12/14/26 20:58:42.431729 process_rtt_pong: pong (131) for ping that expired from 1.
+12/14/26 20:58:43.919661 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:43.919769   sig client failed 46
+12/14/26 20:58:43.919790 validate failure: invalid signature
+12/14/26 20:58:43.919798 validate signed message failed.
+12/14/26 20:58:43.919805 event 0 of po-request invalid
+12/14/26 20:58:43.919811 validate failure: invalid update in po-request
+12/14/26 20:58:43.919950 validate failed for type po_request from 1
+12/14/26 20:58:43.920699 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:43.920770   sig client failed 46
+12/14/26 20:58:43.920786 validate failure: invalid signature
+12/14/26 20:58:43.920793 validate signed message failed.
+12/14/26 20:58:43.920799 event 0 of po-request invalid
+12/14/26 20:58:43.920806 validate failure: invalid update in po-request
+12/14/26 20:58:43.920813 validate failed for type po_request from 1
+12/14/26 20:58:45.415369 rsa_openssl_verify: verification failed. machine number = 4. 
+12/14/26 20:58:45.415468   sig server failed 3 4
+12/14/26 20:58:45.415486 validate failure: invalid signature
+12/14/26 20:58:45.415493 validate signed message failed.
+12/14/26 20:58:45.415500 validate failure: invalid po-aru in pre-prepare
+12/14/26 20:58:45.415507 validate failed for type pre_prepare from 1
+12/14/26 20:58:45.464440 leader suspicious: tat_leader 0.040479 > tat_acceptable 0.040000
+12/14/26 20:58:45.464541 timestamp sec=1797281925
+12/14/26 20:58:45.466939 ready for view change: 2f+k+1 new_leader view=2
+12/14/26 20:58:45.467015 timestamp sec=1797281925
+12/14/26 20:58:45.475691 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 2, 0, 27, 0]
+12/14/26 20:58:45.475795 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 2, 0, 27, 0]
+12/14/26 20:58:45.476124 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 2, 0, 27, 0]
+12/14/26 20:58:45.476400 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 2, 0, 27, 0]
+tc_verify failed!!
+12/14/26 20:58:45.483678 construct_vc_proof: combined tc signature failed to verify!
+12/14/26 20:58:45.483722   someone is malicious, and we can identify and prove it!
+12/14/26 20:58:45.483730   proof check not yet invoked from tc library
+12/14/26 20:58:45.921220 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:45.921505   sig client failed 46
+12/14/26 20:58:45.921571 validate failure: invalid signature
+12/14/26 20:58:45.921586 validate signed message failed.
+12/14/26 20:58:45.921592 event 0 of po-request invalid
+12/14/26 20:58:45.921597 validate failure: invalid update in po-request
+12/14/26 20:58:45.921604 validate failed for type po_request from 1
+12/14/26 20:58:45.922097 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:45.922156   sig client failed 46
+12/14/26 20:58:45.922170 validate failure: invalid signature
+12/14/26 20:58:45.922191 validate signed message failed.
+12/14/26 20:58:45.922202 event 0 of po-request invalid
+12/14/26 20:58:45.922208 validate failure: invalid update in po-request
+12/14/26 20:58:45.922214 validate failed for type po_request from 1
+12/14/26 20:58:47.467417 view: resending vc_list and partials
+12/14/26 20:58:47.922017 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:47.922115   sig client failed 46
+12/14/26 20:58:47.922133 validate failure: invalid signature
+12/14/26 20:58:47.922158 validate signed message failed.
+12/14/26 20:58:47.922166 event 0 of po-request invalid
+12/14/26 20:58:47.922173 validate failure: invalid update in po-request
+12/14/26 20:58:47.922180 validate failed for type po_request from 1
+12/14/26 20:58:47.922736 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:47.922806   sig client failed 46
+12/14/26 20:58:47.922822 validate failure: invalid signature
+12/14/26 20:58:47.922829 validate signed message failed.
+12/14/26 20:58:47.922860 event 0 of po-request invalid
+12/14/26 20:58:47.922867 validate failure: invalid update in po-request
+12/14/26 20:58:47.922874 validate failed for type po_request from 1
+12/14/26 20:58:49.467870 view: resending vc_list and partials
+12/14/26 20:58:49.930656 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:49.930748   sig client failed 46
+12/14/26 20:58:49.930765 validate failure: invalid signature
+12/14/26 20:58:49.930772 validate signed message failed.
+12/14/26 20:58:49.930781 event 0 of po-request invalid
+12/14/26 20:58:49.930788 validate failure: invalid update in po-request
+12/14/26 20:58:49.930795 validate failed for type po_request from 1
+12/14/26 20:58:49.930907 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:49.930917   sig client failed 46
+12/14/26 20:58:49.930926 validate failure: invalid signature
+12/14/26 20:58:49.930932 validate signed message failed.
+12/14/26 20:58:49.930939 event 0 of po-request invalid
+12/14/26 20:58:49.930945 validate failure: invalid update in po-request
+12/14/26 20:58:49.930952 validate failed for type po_request from 1
+12/14/26 20:58:49.983501 process_rtt_measure: bad dest of pong 1191182338
+12/14/26 20:58:51.468182 view: resending vc_list and partials
+12/14/26 20:58:51.924060 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:51.924170   sig client failed 46
+12/14/26 20:58:51.924186 validate failure: invalid signature
+12/14/26 20:58:51.924192 validate signed message failed.
+12/14/26 20:58:51.924198 event 0 of po-request invalid
+12/14/26 20:58:51.924204 validate failure: invalid update in po-request
+12/14/26 20:58:51.924210 validate failed for type po_request from 1
+12/14/26 20:58:51.925146 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:51.925335   sig client failed 46
+12/14/26 20:58:51.925354 validate failure: invalid signature
+12/14/26 20:58:51.925361 validate signed message failed.
+12/14/26 20:58:51.925367 event 0 of po-request invalid
+12/14/26 20:58:51.925376 validate failure: invalid update in po-request
+12/14/26 20:58:51.925393 validate failed for type po_request from 1
+12/14/26 20:58:53.468694 view: resending vc_list and partials
+12/14/26 20:58:53.925821 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:53.925916   sig client failed 46
+12/14/26 20:58:53.925957 validate failure: invalid signature
+12/14/26 20:58:53.925971 validate signed message failed.
+12/14/26 20:58:53.925978 event 0 of po-request invalid
+12/14/26 20:58:53.925985 validate failure: invalid update in po-request
+12/14/26 20:58:53.925991 validate failed for type po_request from 1
+12/14/26 20:58:53.927305 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:53.927388   sig client failed 46
+12/14/26 20:58:53.927408 validate failure: invalid signature
+12/14/26 20:58:53.927416 validate signed message failed.
+12/14/26 20:58:53.927422 event 0 of po-request invalid
+12/14/26 20:58:53.927428 validate failure: invalid update in po-request
+12/14/26 20:58:53.927454 validate failed for type po_request from 1
+12/14/26 20:58:55.468989 view: resending vc_list and partials
+12/14/26 20:58:55.929379 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:55.929437   sig client failed 46
+12/14/26 20:58:55.929446 validate failure: invalid signature
+12/14/26 20:58:55.929452 validate signed message failed.
+12/14/26 20:58:55.929459 event 0 of po-request invalid
+12/14/26 20:58:55.929465 validate failure: invalid update in po-request
+12/14/26 20:58:55.929478 validate failed for type po_request from 1
+12/14/26 20:58:55.929681 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:55.929736   sig client failed 46
+12/14/26 20:58:55.929752 validate failure: invalid signature
+12/14/26 20:58:55.929759 validate signed message failed.
+12/14/26 20:58:55.929766 event 0 of po-request invalid
+12/14/26 20:58:55.929772 validate failure: invalid update in po-request
+12/14/26 20:58:55.929778 validate failed for type po_request from 1
+12/14/26 20:58:57.469486 view: resending vc_list and partials
+12/14/26 20:58:57.914384 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:57.914483   sig client failed 46
+12/14/26 20:58:57.914502 validate failure: invalid signature
+12/14/26 20:58:57.914550 validate signed message failed.
+12/14/26 20:58:57.914569 event 0 of po-request invalid
+12/14/26 20:58:57.914582 validate failure: invalid update in po-request
+12/14/26 20:58:57.914590 validate failed for type po_request from 1
+12/14/26 20:58:57.914721 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:57.914752   sig client failed 46
+12/14/26 20:58:57.914761 validate failure: invalid signature
+12/14/26 20:58:57.914769 validate signed message failed.
+12/14/26 20:58:57.914776 event 0 of po-request invalid
+12/14/26 20:58:57.914783 validate failure: invalid update in po-request
+12/14/26 20:58:57.914791 validate failed for type po_request from 1
+12/14/26 20:58:59.455399 view: resending vc_list and partials
+12/14/26 20:58:59.918644 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:58:59.918724   sig client failed 46
+12/14/26 20:58:59.918739 validate failure: invalid signature
+12/14/26 20:58:59.918751 validate signed message failed.
+12/14/26 20:58:59.918763 event 0 of po-request invalid
+12/14/26 20:58:59.918775 validate failure: invalid update in po-request
+12/14/26 20:58:59.918786 validate failed for type po_request from 1
+12/14/26 20:58:59.921024 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:58:59.921080   sig client failed 46
+12/14/26 20:58:59.921089 validate failure: invalid signature
+12/14/26 20:58:59.921097 validate signed message failed.
+12/14/26 20:58:59.921105 event 0 of po-request invalid
+12/14/26 20:58:59.921113 validate failure: invalid update in po-request
+12/14/26 20:58:59.921122 validate failed for type po_request from 1
+12/14/26 20:59:01.455616 view: resending vc_list and partials
+12/14/26 20:59:01.921082 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:01.921206   sig client failed 46
+12/14/26 20:59:01.921234 validate failure: invalid signature
+12/14/26 20:59:01.921355 validate signed message failed.
+12/14/26 20:59:01.921718 event 0 of po-request invalid
+12/14/26 20:59:01.921775 validate failure: invalid update in po-request
+12/14/26 20:59:01.921828 validate failed for type po_request from 1
+12/14/26 20:59:01.924103 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:01.924178   sig client failed 46
+12/14/26 20:59:01.924195 validate failure: invalid signature
+12/14/26 20:59:01.924203 validate signed message failed.
+12/14/26 20:59:01.924210 event 0 of po-request invalid
+12/14/26 20:59:01.924217 validate failure: invalid update in po-request
+12/14/26 20:59:01.924224 validate failed for type po_request from 1
+12/14/26 20:59:03.456028 view: resending vc_list and partials
+12/14/26 20:59:03.936016 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:03.936490   sig client failed 46
+12/14/26 20:59:03.936533 validate failure: invalid signature
+12/14/26 20:59:03.936622 validate signed message failed.
+12/14/26 20:59:03.936632 event 0 of po-request invalid
+12/14/26 20:59:03.936696 validate failure: invalid update in po-request
+12/14/26 20:59:03.936706 validate failed for type po_request from 1
+12/14/26 20:59:03.941895 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:03.942085   sig client failed 46
+12/14/26 20:59:03.942105 validate failure: invalid signature
+12/14/26 20:59:03.942114 validate signed message failed.
+12/14/26 20:59:03.942123 event 0 of po-request invalid
+12/14/26 20:59:03.942132 validate failure: invalid update in po-request
+12/14/26 20:59:03.942141 validate failed for type po_request from 1
+12/14/26 20:59:03.968444 process_rtt_pong: pong (11534374) for ping that expired from 1.
+12/14/26 20:59:05.456756 view: resending vc_list and partials
+12/14/26 20:59:05.922035 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:05.922140   sig client failed 46
+12/14/26 20:59:05.922161 validate failure: invalid signature
+12/14/26 20:59:05.922169 validate signed message failed.
+12/14/26 20:59:05.922176 event 0 of po-request invalid
+12/14/26 20:59:05.922184 validate failure: invalid update in po-request
+12/14/26 20:59:05.922192 validate failed for type po_request from 1
+12/14/26 20:59:05.922306 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:05.922330   sig client failed 46
+12/14/26 20:59:05.922338 validate failure: invalid signature
+12/14/26 20:59:05.922346 validate signed message failed.
+12/14/26 20:59:05.922354 event 0 of po-request invalid
+12/14/26 20:59:05.922361 validate failure: invalid update in po-request
+12/14/26 20:59:05.922369 validate failed for type po_request from 1
+12/14/26 20:59:06.971009 process_rtt_pong: bad dest of pong 45826
+12/14/26 20:59:07.459120 view: resending vc_list and partials
+12/14/26 20:59:07.922610 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:07.922708   sig client failed 46
+12/14/26 20:59:07.922725 validate failure: invalid signature
+12/14/26 20:59:07.922736 validate signed message failed.
+12/14/26 20:59:07.922746 event 0 of po-request invalid
+12/14/26 20:59:07.922753 validate failure: invalid update in po-request
+12/14/26 20:59:07.922760 validate failed for type po_request from 1
+12/14/26 20:59:07.923364 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:07.923514   sig client failed 46
+12/14/26 20:59:07.923531 validate failure: invalid signature
+12/14/26 20:59:07.923537 validate signed message failed.
+12/14/26 20:59:07.923543 event 0 of po-request invalid
+12/14/26 20:59:07.923549 validate failure: invalid update in po-request
+12/14/26 20:59:07.923555 validate failed for type po_request from 1
+12/14/26 20:59:09.459407 view: resending vc_list and partials
+12/14/26 20:59:09.923957 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:09.924056   sig client failed 46
+12/14/26 20:59:09.924074 validate failure: invalid signature
+12/14/26 20:59:09.924082 validate signed message failed.
+12/14/26 20:59:09.924089 event 0 of po-request invalid
+12/14/26 20:59:09.924096 validate failure: invalid update in po-request
+12/14/26 20:59:09.924102 validate failed for type po_request from 1
+12/14/26 20:59:09.924812 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:09.925047   sig client failed 46
+12/14/26 20:59:09.925070 validate failure: invalid signature
+12/14/26 20:59:09.925080 validate signed message failed.
+12/14/26 20:59:09.925086 event 0 of po-request invalid
+12/14/26 20:59:09.925093 validate failure: invalid update in po-request
+12/14/26 20:59:09.925099 validate failed for type po_request from 1
+12/14/26 20:59:11.459722 view: resending vc_list and partials
+12/14/26 20:59:11.462490 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:11.462542   sig server failed 14 2
+12/14/26 20:59:11.462581 validate failure: invalid signature
+12/14/26 20:59:11.462595 validate signed message failed.
+12/14/26 20:59:11.462608 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:11.462612 validate failed for type new_leader_proof from 1
+12/14/26 20:59:11.924012 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:11.924061   sig client failed 46
+12/14/26 20:59:11.924071 validate failure: invalid signature
+12/14/26 20:59:11.924076 validate signed message failed.
+12/14/26 20:59:11.924081 event 0 of po-request invalid
+12/14/26 20:59:11.924086 validate failure: invalid update in po-request
+12/14/26 20:59:11.924091 validate failed for type po_request from 1
+12/14/26 20:59:11.926725 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:11.926787   sig client failed 46
+12/14/26 20:59:11.926799 validate failure: invalid signature
+12/14/26 20:59:11.926804 validate signed message failed.
+12/14/26 20:59:11.926809 event 0 of po-request invalid
+12/14/26 20:59:11.926814 validate failure: invalid update in po-request
+12/14/26 20:59:11.926819 validate failed for type po_request from 1
+12/14/26 20:59:11.970859 process_rtt_measure: bad dest of pong 53250
+12/14/26 20:59:12.459849 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:12.460033   sig server failed 14 2
+12/14/26 20:59:12.460045 validate failure: invalid signature
+12/14/26 20:59:12.460053 validate signed message failed.
+12/14/26 20:59:12.460060 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:12.460065 validate failed for type new_leader_proof from 1
+12/14/26 20:59:13.459811 view: resending vc_list and partials
+12/14/26 20:59:13.460984 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:13.461043   sig server failed 14 2
+12/14/26 20:59:13.461057 validate failure: invalid signature
+12/14/26 20:59:13.461066 validate signed message failed.
+12/14/26 20:59:13.461071 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:13.461076 validate failed for type new_leader_proof from 1
+12/14/26 20:59:13.924662 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:13.924749   sig client failed 46
+12/14/26 20:59:13.924762 validate failure: invalid signature
+12/14/26 20:59:13.924767 validate signed message failed.
+12/14/26 20:59:13.924771 event 0 of po-request invalid
+12/14/26 20:59:13.924776 validate failure: invalid update in po-request
+12/14/26 20:59:13.924781 validate failed for type po_request from 1
+12/14/26 20:59:13.925318 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:13.925400   sig client failed 46
+12/14/26 20:59:13.925415 validate failure: invalid signature
+12/14/26 20:59:13.925421 validate signed message failed.
+12/14/26 20:59:13.925425 event 0 of po-request invalid
+12/14/26 20:59:13.925428 validate failure: invalid update in po-request
+12/14/26 20:59:13.925431 validate failed for type po_request from 1
+12/14/26 20:59:14.460213 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:14.460302   sig server failed 14 2
+12/14/26 20:59:14.460316 validate failure: invalid signature
+12/14/26 20:59:14.460325 validate signed message failed.
+12/14/26 20:59:14.460334 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:14.460339 validate failed for type new_leader_proof from 1
+12/14/26 20:59:14.471138 process_rtt_pong: bad dest of pong 36866
+12/14/26 20:59:15.459955 view: resending vc_list and partials
+12/14/26 20:59:15.461979 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:15.462037   sig server failed 14 2
+12/14/26 20:59:15.462048 validate failure: invalid signature
+12/14/26 20:59:15.462053 validate signed message failed.
+12/14/26 20:59:15.462057 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:15.462062 validate failed for type new_leader_proof from 1
+12/14/26 20:59:15.925350 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:15.925462   sig client failed 46
+12/14/26 20:59:15.925517 validate failure: invalid signature
+12/14/26 20:59:15.925529 validate signed message failed.
+12/14/26 20:59:15.925535 event 0 of po-request invalid
+12/14/26 20:59:15.925540 validate failure: invalid update in po-request
+12/14/26 20:59:15.925545 validate failed for type po_request from 1
+12/14/26 20:59:15.925949 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:15.926002   sig client failed 46
+12/14/26 20:59:15.926014 validate failure: invalid signature
+12/14/26 20:59:15.926019 validate signed message failed.
+12/14/26 20:59:15.926042 event 0 of po-request invalid
+12/14/26 20:59:15.926048 validate failure: invalid update in po-request
+12/14/26 20:59:15.926085 validate failed for type po_request from 1
+12/14/26 20:59:16.460366 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:16.460434   sig server failed 14 2
+12/14/26 20:59:16.460448 validate failure: invalid signature
+12/14/26 20:59:16.460453 validate signed message failed.
+12/14/26 20:59:16.460458 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:16.460463 validate failed for type new_leader_proof from 1
+12/14/26 20:59:17.460376 view: resending vc_list and partials
+12/14/26 20:59:17.460648 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:17.460708   sig server failed 14 2
+12/14/26 20:59:17.460720 validate failure: invalid signature
+12/14/26 20:59:17.460725 validate signed message failed.
+12/14/26 20:59:17.460730 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:17.460735 validate failed for type new_leader_proof from 1
+12/14/26 20:59:17.925867 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:17.925944   sig client failed 46
+12/14/26 20:59:17.925955 validate failure: invalid signature
+12/14/26 20:59:17.925960 validate signed message failed.
+12/14/26 20:59:17.925968 event 0 of po-request invalid
+12/14/26 20:59:17.925975 validate failure: invalid update in po-request
+12/14/26 20:59:17.925980 validate failed for type po_request from 1
+12/14/26 20:59:17.926467 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:17.926542   sig client failed 46
+12/14/26 20:59:17.926552 validate failure: invalid signature
+12/14/26 20:59:17.926557 validate signed message failed.
+12/14/26 20:59:17.926562 event 0 of po-request invalid
+12/14/26 20:59:17.926566 validate failure: invalid update in po-request
+12/14/26 20:59:17.926570 validate failed for type po_request from 1
+12/14/26 20:59:18.460663 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:18.460758   sig server failed 14 2
+12/14/26 20:59:18.460771 validate failure: invalid signature
+12/14/26 20:59:18.460776 validate signed message failed.
+12/14/26 20:59:18.460781 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:18.460786 validate failed for type new_leader_proof from 1
+12/14/26 20:59:19.460748 view: resending vc_list and partials
+12/14/26 20:59:19.461912 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:19.462021   sig server failed 14 2
+12/14/26 20:59:19.462046 validate failure: invalid signature
+12/14/26 20:59:19.462057 validate signed message failed.
+12/14/26 20:59:19.462065 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:19.462079 validate failed for type new_leader_proof from 1
+12/14/26 20:59:19.927332 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:19.927446   sig client failed 46
+12/14/26 20:59:19.927465 validate failure: invalid signature
+12/14/26 20:59:19.927473 validate signed message failed.
+12/14/26 20:59:19.927480 event 0 of po-request invalid
+12/14/26 20:59:19.927487 validate failure: invalid update in po-request
+12/14/26 20:59:19.927495 validate failed for type po_request from 1
+12/14/26 20:59:19.928942 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:19.929043   sig client failed 46
+12/14/26 20:59:19.929063 validate failure: invalid signature
+12/14/26 20:59:19.929145 validate signed message failed.
+12/14/26 20:59:19.929165 event 0 of po-request invalid
+12/14/26 20:59:19.929174 validate failure: invalid update in po-request
+12/14/26 20:59:19.929186 validate failed for type po_request from 1
+12/14/26 20:59:20.461960 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:20.462078   sig server failed 14 2
+12/14/26 20:59:20.462100 validate failure: invalid signature
+12/14/26 20:59:20.462109 validate signed message failed.
+12/14/26 20:59:20.462116 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:20.462125 validate failed for type new_leader_proof from 1
+12/14/26 20:59:21.461086 view: resending vc_list and partials
+12/14/26 20:59:21.502873 rsa_openssl_verify: verification failed. machine number = 2. 
+12/14/26 20:59:21.503094   sig server failed 14 2
+12/14/26 20:59:21.503115 validate failure: invalid signature
+12/14/26 20:59:21.503123 validate signed message failed.
+12/14/26 20:59:21.503131 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:21.503139 validate failed for type new_leader_proof from 1
+12/14/26 20:59:21.941621 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:21.941695   sig client failed 46
+12/14/26 20:59:21.941707 validate failure: invalid signature
+12/14/26 20:59:21.941715 validate signed message failed.
+12/14/26 20:59:21.941722 event 0 of po-request invalid
+12/14/26 20:59:21.941729 validate failure: invalid update in po-request
+12/14/26 20:59:21.941737 validate failed for type po_request from 1
+12/14/26 20:59:21.941907 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:21.941926   sig client failed 46
+12/14/26 20:59:21.941935 validate failure: invalid signature
+12/14/26 20:59:21.941943 validate signed message failed.
+12/14/26 20:59:21.941951 event 0 of po-request invalid
+12/14/26 20:59:21.941957 validate failure: invalid update in po-request
+12/14/26 20:59:21.941964 validate failed for type po_request from 1
+12/14/26 20:59:22.461717 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:22.461796   sig server failed 14 1
+12/14/26 20:59:22.461809 validate failure: invalid signature
+12/14/26 20:59:22.461814 validate signed message failed.
+12/14/26 20:59:22.461818 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:22.461822 validate failed for type new_leader_proof from 1
+12/14/26 20:59:23.461319 view: resending vc_list and partials
+12/14/26 20:59:23.461866 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:23.461892   sig server failed 14 1
+12/14/26 20:59:23.461902 validate failure: invalid signature
+12/14/26 20:59:23.461912 validate signed message failed.
+12/14/26 20:59:23.461918 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:23.461922 validate failed for type new_leader_proof from 1
+12/14/26 20:59:23.929673 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:23.929754   sig client failed 46
+12/14/26 20:59:23.929766 validate failure: invalid signature
+12/14/26 20:59:23.929772 validate signed message failed.
+12/14/26 20:59:23.929776 event 0 of po-request invalid
+12/14/26 20:59:23.929781 validate failure: invalid update in po-request
+12/14/26 20:59:23.929786 validate failed for type po_request from 1
+12/14/26 20:59:23.929873 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:23.929887   sig client failed 46
+12/14/26 20:59:23.929892 validate failure: invalid signature
+12/14/26 20:59:23.929897 validate signed message failed.
+12/14/26 20:59:23.929902 event 0 of po-request invalid
+12/14/26 20:59:23.929906 validate failure: invalid update in po-request
+12/14/26 20:59:23.929911 validate failed for type po_request from 1
+12/14/26 20:59:24.461755 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:24.461890   sig server failed 14 1
+12/14/26 20:59:24.461906 validate failure: invalid signature
+12/14/26 20:59:24.461989 validate signed message failed.
+12/14/26 20:59:24.462001 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:24.462007 validate failed for type new_leader_proof from 1
+12/14/26 20:59:25.461532 view: resending vc_list and partials
+12/14/26 20:59:25.462207 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:25.462270   sig server failed 14 1
+12/14/26 20:59:25.462285 validate failure: invalid signature
+12/14/26 20:59:25.462294 validate signed message failed.
+12/14/26 20:59:25.462299 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:25.462304 validate failed for type new_leader_proof from 1
+12/14/26 20:59:25.930605 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:25.930686   sig client failed 46
+12/14/26 20:59:25.930701 validate failure: invalid signature
+12/14/26 20:59:25.930709 validate signed message failed.
+12/14/26 20:59:25.930714 event 0 of po-request invalid
+12/14/26 20:59:25.930719 validate failure: invalid update in po-request
+12/14/26 20:59:25.930724 validate failed for type po_request from 1
+12/14/26 20:59:25.931371 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:25.931419   sig client failed 46
+12/14/26 20:59:25.931430 validate failure: invalid signature
+12/14/26 20:59:25.931435 validate signed message failed.
+12/14/26 20:59:25.931440 event 0 of po-request invalid
+12/14/26 20:59:25.931445 validate failure: invalid update in po-request
+12/14/26 20:59:25.931450 validate failed for type po_request from 1
+12/14/26 20:59:26.461994 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:26.462091   sig server failed 14 1
+12/14/26 20:59:26.462106 validate failure: invalid signature
+12/14/26 20:59:26.462113 validate signed message failed.
+12/14/26 20:59:26.462119 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:26.462126 validate failed for type new_leader_proof from 1
+12/14/26 20:59:27.461790 view: resending vc_list and partials
+12/14/26 20:59:27.462562 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:27.462617   sig server failed 14 1
+12/14/26 20:59:27.462629 validate failure: invalid signature
+12/14/26 20:59:27.462634 validate signed message failed.
+12/14/26 20:59:27.462639 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:27.462644 validate failed for type new_leader_proof from 1
+12/14/26 20:59:27.465867 process_rtt_pong: pong (251) for ping that expired from 1.
+12/14/26 20:59:27.918157 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:27.918216   sig client failed 46
+12/14/26 20:59:27.918227 validate failure: invalid signature
+12/14/26 20:59:27.918232 validate signed message failed.
+12/14/26 20:59:27.918237 event 0 of po-request invalid
+12/14/26 20:59:27.918241 validate failure: invalid update in po-request
+12/14/26 20:59:27.918245 validate failed for type po_request from 1
+12/14/26 20:59:27.918357 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:27.918375   sig client failed 46
+12/14/26 20:59:27.918390 validate failure: invalid signature
+12/14/26 20:59:27.918420 validate signed message failed.
+12/14/26 20:59:27.918426 event 0 of po-request invalid
+12/14/26 20:59:27.918431 validate failure: invalid update in po-request
+12/14/26 20:59:27.918436 validate failed for type po_request from 1
+12/14/26 20:59:28.447182 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:28.447258   sig server failed 14 1
+12/14/26 20:59:28.447270 validate failure: invalid signature
+12/14/26 20:59:28.447276 validate signed message failed.
+12/14/26 20:59:28.447280 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:28.447285 validate failed for type new_leader_proof from 1
+12/14/26 20:59:29.447253 view: resending vc_list and partials
+12/14/26 20:59:29.447805 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:29.447883   sig server failed 14 1
+12/14/26 20:59:29.447897 validate failure: invalid signature
+12/14/26 20:59:29.447902 validate signed message failed.
+12/14/26 20:59:29.447907 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:29.447914 validate failed for type new_leader_proof from 1
+12/14/26 20:59:29.466984 process_rtt_pong: pong (2555993) for ping that expired from 1.
+12/14/26 20:59:29.924127 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:29.924204   sig client failed 46
+12/14/26 20:59:29.924220 validate failure: invalid signature
+12/14/26 20:59:29.924227 validate signed message failed.
+12/14/26 20:59:29.924234 event 0 of po-request invalid
+12/14/26 20:59:29.924240 validate failure: invalid update in po-request
+12/14/26 20:59:29.924247 validate failed for type po_request from 1
+12/14/26 20:59:29.924323 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:29.924368   sig client failed 46
+12/14/26 20:59:29.924379 validate failure: invalid signature
+12/14/26 20:59:29.924383 validate signed message failed.
+12/14/26 20:59:29.924387 event 0 of po-request invalid
+12/14/26 20:59:29.924391 validate failure: invalid update in po-request
+12/14/26 20:59:29.924395 validate failed for type po_request from 1
+12/14/26 20:59:30.447665 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:30.447704   sig server failed 14 1
+12/14/26 20:59:30.447716 validate failure: invalid signature
+12/14/26 20:59:30.447723 validate signed message failed.
+12/14/26 20:59:30.447728 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:30.447732 validate failed for type new_leader_proof from 1
+12/14/26 20:59:30.466946 process_rtt_pong: pong (-402653093) for ping that expired from 1.
+12/14/26 20:59:31.447436 view: resending vc_list and partials
+12/14/26 20:59:31.447776 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:31.447834   sig server failed 14 1
+12/14/26 20:59:31.447845 validate failure: invalid signature
+12/14/26 20:59:31.447850 validate signed message failed.
+12/14/26 20:59:31.447854 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:31.447858 validate failed for type new_leader_proof from 1
+12/14/26 20:59:31.922783 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:31.922843   sig client failed 46
+12/14/26 20:59:31.922855 validate failure: invalid signature
+12/14/26 20:59:31.922860 validate signed message failed.
+12/14/26 20:59:31.922895 event 0 of po-request invalid
+12/14/26 20:59:31.922905 validate failure: invalid update in po-request
+12/14/26 20:59:31.922917 validate failed for type po_request from 1
+12/14/26 20:59:31.923018 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:31.923076   sig client failed 46
+12/14/26 20:59:31.923087 validate failure: invalid signature
+12/14/26 20:59:31.923092 validate signed message failed.
+12/14/26 20:59:31.923097 event 0 of po-request invalid
+12/14/26 20:59:31.923101 validate failure: invalid update in po-request
+12/14/26 20:59:31.923110 validate failed for type po_request from 1
+12/14/26 20:59:32.447543 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:32.447613   sig server failed 14 1
+12/14/26 20:59:32.447624 validate failure: invalid signature
+12/14/26 20:59:32.447651 validate signed message failed.
+12/14/26 20:59:32.447660 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:32.447665 validate failed for type new_leader_proof from 1
+12/14/26 20:59:33.447618 view: resending vc_list and partials
+12/14/26 20:59:33.448548 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:33.448585   sig server failed 14 1
+12/14/26 20:59:33.448592 validate failure: invalid signature
+12/14/26 20:59:33.448598 validate signed message failed.
+12/14/26 20:59:33.448603 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:33.448609 validate failed for type new_leader_proof from 1
+12/14/26 20:59:33.467453 process_rtt_pong: pong (27745) for ping that expired from 1.
+12/14/26 20:59:33.918434 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:33.918497   sig client failed 46
+12/14/26 20:59:33.918508 validate failure: invalid signature
+12/14/26 20:59:33.918513 validate signed message failed.
+12/14/26 20:59:33.918517 event 0 of po-request invalid
+12/14/26 20:59:33.918521 validate failure: invalid update in po-request
+12/14/26 20:59:33.918526 validate failed for type po_request from 1
+12/14/26 20:59:33.919103 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:33.919163   sig client failed 46
+12/14/26 20:59:33.919176 validate failure: invalid signature
+12/14/26 20:59:33.919181 validate signed message failed.
+12/14/26 20:59:33.919185 event 0 of po-request invalid
+12/14/26 20:59:33.919190 validate failure: invalid update in po-request
+12/14/26 20:59:33.919195 validate failed for type po_request from 1
+12/14/26 20:59:34.448417 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:34.448491   sig server failed 14 1
+12/14/26 20:59:34.448506 validate failure: invalid signature
+12/14/26 20:59:34.448512 validate signed message failed.
+12/14/26 20:59:34.448517 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:34.448523 validate failed for type new_leader_proof from 1
+12/14/26 20:59:35.447882 view: resending vc_list and partials
+12/14/26 20:59:35.448753 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:35.448869   sig server failed 14 1
+12/14/26 20:59:35.448886 validate failure: invalid signature
+12/14/26 20:59:35.448894 validate signed message failed.
+12/14/26 20:59:35.448899 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:35.448904 validate failed for type new_leader_proof from 1
+12/14/26 20:59:35.918821 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:35.918904   sig client failed 46
+12/14/26 20:59:35.918917 validate failure: invalid signature
+12/14/26 20:59:35.918923 validate signed message failed.
+12/14/26 20:59:35.918928 event 0 of po-request invalid
+12/14/26 20:59:35.918933 validate failure: invalid update in po-request
+12/14/26 20:59:35.918942 validate failed for type po_request from 1
+12/14/26 20:59:35.921091 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:35.921149   sig client failed 46
+12/14/26 20:59:35.921164 validate failure: invalid signature
+12/14/26 20:59:35.921171 validate signed message failed.
+12/14/26 20:59:35.921176 event 0 of po-request invalid
+12/14/26 20:59:35.921180 validate failure: invalid update in po-request
+12/14/26 20:59:35.921185 validate failed for type po_request from 1
+12/14/26 20:59:36.448282 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:36.448361   sig server failed 14 1
+12/14/26 20:59:36.448375 validate failure: invalid signature
+12/14/26 20:59:36.448380 validate signed message failed.
+12/14/26 20:59:36.448384 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:36.448389 validate failed for type new_leader_proof from 1
+12/14/26 20:59:37.448152 view: resending vc_list and partials
+12/14/26 20:59:37.450278 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:37.450344   sig server failed 14 1
+12/14/26 20:59:37.450356 validate failure: invalid signature
+12/14/26 20:59:37.450360 validate signed message failed.
+12/14/26 20:59:37.450364 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:37.450368 validate failed for type new_leader_proof from 1
+12/14/26 20:59:37.919354 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:37.919390   sig client failed 46
+12/14/26 20:59:37.919397 validate failure: invalid signature
+12/14/26 20:59:37.919402 validate signed message failed.
+12/14/26 20:59:37.919406 event 0 of po-request invalid
+12/14/26 20:59:37.919411 validate failure: invalid update in po-request
+12/14/26 20:59:37.919427 validate failed for type po_request from 1
+12/14/26 20:59:37.921110 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:37.921156   sig client failed 46
+12/14/26 20:59:37.921165 validate failure: invalid signature
+12/14/26 20:59:37.921168 validate signed message failed.
+12/14/26 20:59:37.921171 event 0 of po-request invalid
+12/14/26 20:59:37.921174 validate failure: invalid update in po-request
+12/14/26 20:59:37.921176 validate failed for type po_request from 1
+12/14/26 20:59:38.448468 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:38.448535   sig server failed 14 1
+12/14/26 20:59:38.448546 validate failure: invalid signature
+12/14/26 20:59:38.448551 validate signed message failed.
+12/14/26 20:59:38.448556 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:38.448561 validate failed for type new_leader_proof from 1
+12/14/26 20:59:39.448380 view: resending vc_list and partials
+12/14/26 20:59:39.450506 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:39.450572   sig server failed 14 1
+12/14/26 20:59:39.450584 validate failure: invalid signature
+12/14/26 20:59:39.450589 validate signed message failed.
+12/14/26 20:59:39.450593 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:39.450598 validate failed for type new_leader_proof from 1
+12/14/26 20:59:39.922229 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:39.922420   sig client failed 46
+12/14/26 20:59:39.922442 validate failure: invalid signature
+12/14/26 20:59:39.922449 validate signed message failed.
+12/14/26 20:59:39.922456 event 0 of po-request invalid
+12/14/26 20:59:39.922463 validate failure: invalid update in po-request
+12/14/26 20:59:39.922470 validate failed for type po_request from 1
+12/14/26 20:59:39.926592 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:39.926677   sig client failed 46
+12/14/26 20:59:39.926693 validate failure: invalid signature
+12/14/26 20:59:39.926700 validate signed message failed.
+12/14/26 20:59:39.926707 event 0 of po-request invalid
+12/14/26 20:59:39.926716 validate failure: invalid update in po-request
+12/14/26 20:59:39.926723 validate failed for type po_request from 1
+12/14/26 20:59:40.448751 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:40.448798   sig server failed 14 1
+12/14/26 20:59:40.448807 validate failure: invalid signature
+12/14/26 20:59:40.448813 validate signed message failed.
+12/14/26 20:59:40.448819 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:40.448825 validate failed for type new_leader_proof from 1
+12/14/26 20:59:40.966438 process_rtt_measure: bad dest of pong 14090242
+12/14/26 20:59:41.448541 view: resending vc_list and partials
+12/14/26 20:59:41.449197 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:41.449252   sig server failed 14 1
+12/14/26 20:59:41.449261 validate failure: invalid signature
+12/14/26 20:59:41.449265 validate signed message failed.
+12/14/26 20:59:41.449268 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:41.449271 validate failed for type new_leader_proof from 1
+12/14/26 20:59:41.920791 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:41.920837   sig client failed 46
+12/14/26 20:59:41.920843 validate failure: invalid signature
+12/14/26 20:59:41.920848 validate signed message failed.
+12/14/26 20:59:41.920853 event 0 of po-request invalid
+12/14/26 20:59:41.920858 validate failure: invalid update in po-request
+12/14/26 20:59:41.920863 validate failed for type po_request from 1
+12/14/26 20:59:41.922791 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:41.922858   sig client failed 46
+12/14/26 20:59:41.922871 validate failure: invalid signature
+12/14/26 20:59:41.922877 validate signed message failed.
+12/14/26 20:59:41.922881 event 0 of po-request invalid
+12/14/26 20:59:41.922891 validate failure: invalid update in po-request
+12/14/26 20:59:41.922896 validate failed for type po_request from 1
+12/14/26 20:59:42.449120 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:42.449186   sig server failed 14 1
+12/14/26 20:59:42.449201 validate failure: invalid signature
+12/14/26 20:59:42.449207 validate signed message failed.
+12/14/26 20:59:42.449213 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:42.449218 validate failed for type new_leader_proof from 1
+12/14/26 20:59:43.448827 view: resending vc_list and partials
+12/14/26 20:59:43.452162 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:43.452229   sig server failed 14 1
+12/14/26 20:59:43.452241 validate failure: invalid signature
+12/14/26 20:59:43.452247 validate signed message failed.
+12/14/26 20:59:43.452253 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:43.452258 validate failed for type new_leader_proof from 1
+12/14/26 20:59:43.921568 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:43.921660   sig client failed 46
+12/14/26 20:59:43.921675 validate failure: invalid signature
+12/14/26 20:59:43.921680 validate signed message failed.
+12/14/26 20:59:43.921685 event 0 of po-request invalid
+12/14/26 20:59:43.921711 validate failure: invalid update in po-request
+12/14/26 20:59:43.921717 validate failed for type po_request from 1
+12/14/26 20:59:43.924050 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:43.924089   sig client failed 46
+12/14/26 20:59:43.924099 validate failure: invalid signature
+12/14/26 20:59:43.924104 validate signed message failed.
+12/14/26 20:59:43.924110 event 0 of po-request invalid
+12/14/26 20:59:43.924115 validate failure: invalid update in po-request
+12/14/26 20:59:43.924121 validate failed for type po_request from 1
+12/14/26 20:59:44.449788 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:44.449846   sig server failed 14 1
+12/14/26 20:59:44.449858 validate failure: invalid signature
+12/14/26 20:59:44.449865 validate signed message failed.
+12/14/26 20:59:44.449872 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:44.449885 validate failed for type new_leader_proof from 1
+12/14/26 20:59:45.449946 view: resending vc_list and partials
+12/14/26 20:59:45.465678 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:45.465797   sig server failed 14 1
+12/14/26 20:59:45.465820 validate failure: invalid signature
+12/14/26 20:59:45.465828 validate signed message failed.
+12/14/26 20:59:45.465837 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:45.465855 validate failed for type new_leader_proof from 1
+12/14/26 20:59:45.924674 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:45.924799   sig client failed 46
+12/14/26 20:59:45.924820 validate failure: invalid signature
+12/14/26 20:59:45.924828 validate signed message failed.
+12/14/26 20:59:45.924836 event 0 of po-request invalid
+12/14/26 20:59:45.924862 validate failure: invalid update in po-request
+12/14/26 20:59:45.924871 validate failed for type po_request from 1
+12/14/26 20:59:45.935582 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:45.939781   sig client failed 46
+12/14/26 20:59:45.940100 validate failure: invalid signature
+12/14/26 20:59:45.940113 validate signed message failed.
+12/14/26 20:59:45.940121 event 0 of po-request invalid
+12/14/26 20:59:45.940129 validate failure: invalid update in po-request
+12/14/26 20:59:45.940137 validate failed for type po_request from 1
+12/14/26 20:59:46.452820 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:46.452919   sig server failed 14 1
+12/14/26 20:59:46.452939 validate failure: invalid signature
+12/14/26 20:59:46.452947 validate signed message failed.
+12/14/26 20:59:46.452956 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:46.452985 validate failed for type new_leader_proof from 1
+12/14/26 20:59:47.450213 view: resending vc_list and partials
+12/14/26 20:59:47.453166 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:47.453231   sig server failed 14 1
+12/14/26 20:59:47.453244 validate failure: invalid signature
+12/14/26 20:59:47.453249 validate signed message failed.
+12/14/26 20:59:47.453254 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:47.453260 validate failed for type new_leader_proof from 1
+12/14/26 20:59:47.926119 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:47.926201   sig client failed 46
+12/14/26 20:59:47.926213 validate failure: invalid signature
+12/14/26 20:59:47.926218 validate signed message failed.
+12/14/26 20:59:47.926223 event 0 of po-request invalid
+12/14/26 20:59:47.926228 validate failure: invalid update in po-request
+12/14/26 20:59:47.926237 validate failed for type po_request from 1
+12/14/26 20:59:47.926718 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:47.926748   sig client failed 46
+12/14/26 20:59:47.926755 validate failure: invalid signature
+12/14/26 20:59:47.926759 validate signed message failed.
+12/14/26 20:59:47.926764 event 0 of po-request invalid
+12/14/26 20:59:47.926768 validate failure: invalid update in po-request
+12/14/26 20:59:47.926773 validate failed for type po_request from 1
+12/14/26 20:59:48.452911 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:48.453008   sig server failed 14 1
+12/14/26 20:59:48.453027 validate failure: invalid signature
+12/14/26 20:59:48.453043 validate signed message failed.
+12/14/26 20:59:48.453102 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:48.453122 validate failed for type new_leader_proof from 1
+12/14/26 20:59:49.450761 view: resending vc_list and partials
+12/14/26 20:59:49.455218 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:49.455330   sig server failed 14 1
+12/14/26 20:59:49.455347 validate failure: invalid signature
+12/14/26 20:59:49.455357 validate signed message failed.
+12/14/26 20:59:49.455366 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:49.455375 validate failed for type new_leader_proof from 1
+12/14/26 20:59:49.945982 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:49.946048   sig client failed 46
+12/14/26 20:59:49.946060 validate failure: invalid signature
+12/14/26 20:59:49.946070 validate signed message failed.
+12/14/26 20:59:49.946078 event 0 of po-request invalid
+12/14/26 20:59:49.946086 validate failure: invalid update in po-request
+12/14/26 20:59:49.946094 validate failed for type po_request from 1
+12/14/26 20:59:49.946204 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:49.946218   sig client failed 46
+12/14/26 20:59:49.946225 validate failure: invalid signature
+12/14/26 20:59:49.946232 validate signed message failed.
+12/14/26 20:59:49.946239 event 0 of po-request invalid
+12/14/26 20:59:49.946246 validate failure: invalid update in po-request
+12/14/26 20:59:49.946253 validate failed for type po_request from 1
+12/14/26 20:59:50.453615 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:50.453719   sig server failed 14 1
+12/14/26 20:59:50.453741 validate failure: invalid signature
+12/14/26 20:59:50.453755 validate signed message failed.
+12/14/26 20:59:50.453768 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:50.453777 validate failed for type new_leader_proof from 1
+12/14/26 20:59:51.451333 view: resending vc_list and partials
+12/14/26 20:59:51.457332 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:51.457495   sig server failed 14 1
+12/14/26 20:59:51.457517 validate failure: invalid signature
+12/14/26 20:59:51.457526 validate signed message failed.
+12/14/26 20:59:51.457535 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:51.457561 validate failed for type new_leader_proof from 1
+12/14/26 20:59:51.931965 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:51.932023   sig client failed 46
+12/14/26 20:59:51.932042 validate failure: invalid signature
+12/14/26 20:59:51.932051 validate signed message failed.
+12/14/26 20:59:51.932059 event 0 of po-request invalid
+12/14/26 20:59:51.932068 validate failure: invalid update in po-request
+12/14/26 20:59:51.932078 validate failed for type po_request from 1
+12/14/26 20:59:51.932243 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:51.932263   sig client failed 46
+12/14/26 20:59:51.932272 validate failure: invalid signature
+12/14/26 20:59:51.932280 validate signed message failed.
+12/14/26 20:59:51.932289 event 0 of po-request invalid
+12/14/26 20:59:51.932298 validate failure: invalid update in po-request
+12/14/26 20:59:51.932308 validate failed for type po_request from 1
+12/14/26 20:59:52.454596 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:52.454707   sig server failed 14 1
+12/14/26 20:59:52.454731 validate failure: invalid signature
+12/14/26 20:59:52.454741 validate signed message failed.
+12/14/26 20:59:52.454751 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:52.454761 validate failed for type new_leader_proof from 1
+12/14/26 20:59:53.451702 view: resending vc_list and partials
+12/14/26 20:59:53.456616 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:53.456720   sig server failed 14 1
+12/14/26 20:59:53.456746 validate failure: invalid signature
+12/14/26 20:59:53.456756 validate signed message failed.
+12/14/26 20:59:53.456765 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:53.456778 validate failed for type new_leader_proof from 1
+12/14/26 20:59:53.958926 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:53.959086   sig client failed 46
+12/14/26 20:59:53.959112 validate failure: invalid signature
+12/14/26 20:59:53.959130 validate signed message failed.
+12/14/26 20:59:53.959142 event 0 of po-request invalid
+12/14/26 20:59:53.959150 validate failure: invalid update in po-request
+12/14/26 20:59:53.959162 validate failed for type po_request from 1
+12/14/26 20:59:53.960210 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:53.960340   sig client failed 46
+12/14/26 20:59:53.960371 validate failure: invalid signature
+12/14/26 20:59:53.960385 validate signed message failed.
+12/14/26 20:59:53.960405 event 0 of po-request invalid
+12/14/26 20:59:53.960414 validate failure: invalid update in po-request
+12/14/26 20:59:53.960422 validate failed for type po_request from 1
+12/14/26 20:59:54.454760 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:54.454942   sig server failed 14 1
+12/14/26 20:59:54.454954 validate failure: invalid signature
+12/14/26 20:59:54.454963 validate signed message failed.
+12/14/26 20:59:54.454971 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:54.454979 validate failed for type new_leader_proof from 1
+12/14/26 20:59:55.465839 view: resending vc_list and partials
+12/14/26 20:59:55.469906 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:55.469970   sig server failed 14 1
+12/14/26 20:59:55.469985 validate failure: invalid signature
+12/14/26 20:59:55.469993 validate signed message failed.
+12/14/26 20:59:55.470002 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:55.470010 validate failed for type new_leader_proof from 1
+12/14/26 20:59:55.960273 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:55.960395   sig client failed 46
+12/14/26 20:59:55.960420 validate failure: invalid signature
+12/14/26 20:59:55.960429 validate signed message failed.
+12/14/26 20:59:55.960438 event 0 of po-request invalid
+12/14/26 20:59:55.960446 validate failure: invalid update in po-request
+12/14/26 20:59:55.960485 validate failed for type po_request from 1
+12/14/26 20:59:55.961261 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:55.961356   sig client failed 46
+12/14/26 20:59:55.961377 validate failure: invalid signature
+12/14/26 20:59:55.961385 validate signed message failed.
+12/14/26 20:59:55.961393 event 0 of po-request invalid
+12/14/26 20:59:55.961425 validate failure: invalid update in po-request
+12/14/26 20:59:55.961439 validate failed for type po_request from 1
+12/14/26 20:59:56.455285 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:56.455399   sig server failed 14 1
+12/14/26 20:59:56.455540 validate failure: invalid signature
+12/14/26 20:59:56.455559 validate signed message failed.
+12/14/26 20:59:56.455568 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:56.455589 validate failed for type new_leader_proof from 1
+12/14/26 20:59:57.483717 view: resending vc_list and partials
+12/14/26 20:59:57.498797 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:57.498946   sig server failed 14 1
+12/14/26 20:59:57.498972 validate failure: invalid signature
+12/14/26 20:59:57.498982 validate signed message failed.
+12/14/26 20:59:57.498991 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:57.499004 validate failed for type new_leader_proof from 1
+12/14/26 20:59:57.880090 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:57.880205   sig client failed 46
+12/14/26 20:59:57.880228 validate failure: invalid signature
+12/14/26 20:59:57.880239 validate signed message failed.
+12/14/26 20:59:57.880247 event 0 of po-request invalid
+12/14/26 20:59:57.880254 validate failure: invalid update in po-request
+12/14/26 20:59:57.880263 validate failed for type po_request from 1
+12/14/26 20:59:57.888038 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:57.888211   sig client failed 46
+12/14/26 20:59:57.888243 validate failure: invalid signature
+12/14/26 20:59:57.888258 validate signed message failed.
+12/14/26 20:59:57.888266 event 0 of po-request invalid
+12/14/26 20:59:57.888275 validate failure: invalid update in po-request
+12/14/26 20:59:57.888283 validate failed for type po_request from 1
+12/14/26 20:59:58.368820 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:58.368881   sig server failed 14 1
+12/14/26 20:59:58.368893 validate failure: invalid signature
+12/14/26 20:59:58.368901 validate signed message failed.
+12/14/26 20:59:58.368908 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:58.368917 validate failed for type new_leader_proof from 1
+12/14/26 20:59:59.370687 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 20:59:59.370841   sig server failed 14 1
+12/14/26 20:59:59.370872 validate failure: invalid signature
+12/14/26 20:59:59.370886 validate signed message failed.
+12/14/26 20:59:59.370898 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 20:59:59.370921 validate failed for type new_leader_proof from 1
+12/14/26 20:59:59.400895 view: resending vc_list and partials
+12/14/26 20:59:59.874362 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 20:59:59.874493   sig client failed 46
+12/14/26 20:59:59.874516 validate failure: invalid signature
+12/14/26 20:59:59.874526 validate signed message failed.
+12/14/26 20:59:59.874535 event 0 of po-request invalid
+12/14/26 20:59:59.874544 validate failure: invalid update in po-request
+12/14/26 20:59:59.874574 validate failed for type po_request from 1
+12/14/26 20:59:59.876984 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 20:59:59.877070   sig client failed 46
+12/14/26 20:59:59.877091 validate failure: invalid signature
+12/14/26 20:59:59.877101 validate signed message failed.
+12/14/26 20:59:59.877110 event 0 of po-request invalid
+12/14/26 20:59:59.877120 validate failure: invalid update in po-request
+12/14/26 20:59:59.877129 validate failed for type po_request from 1
+12/14/26 21:00:00.374663 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:00.374743   sig server failed 14 1
+12/14/26 21:00:00.374823 validate failure: invalid signature
+12/14/26 21:00:00.374847 validate signed message failed.
+12/14/26 21:00:00.374862 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:00.374877 validate failed for type new_leader_proof from 1
+12/14/26 21:00:01.385189 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:01.385250   sig server failed 14 1
+12/14/26 21:00:01.385379 validate failure: invalid signature
+12/14/26 21:00:01.385475 validate signed message failed.
+12/14/26 21:00:01.385495 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:01.385503 validate failed for type new_leader_proof from 1
+12/14/26 21:00:01.401564 view: resending vc_list and partials
+12/14/26 21:00:01.875039 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:01.875130   sig client failed 46
+12/14/26 21:00:01.875143 validate failure: invalid signature
+12/14/26 21:00:01.875149 validate signed message failed.
+12/14/26 21:00:01.875155 event 0 of po-request invalid
+12/14/26 21:00:01.875165 validate failure: invalid update in po-request
+12/14/26 21:00:01.875174 validate failed for type po_request from 1
+12/14/26 21:00:01.875560 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:01.875634   sig client failed 46
+12/14/26 21:00:01.875645 validate failure: invalid signature
+12/14/26 21:00:01.875652 validate signed message failed.
+12/14/26 21:00:01.875658 event 0 of po-request invalid
+12/14/26 21:00:01.875664 validate failure: invalid update in po-request
+12/14/26 21:00:01.875670 validate failed for type po_request from 1
+12/14/26 21:00:01.958007 process_rtt_pong: pong (11403418) for ping that expired from 1.
+12/14/26 21:00:02.372408 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:02.372487   sig server failed 14 1
+12/14/26 21:00:02.372503 validate failure: invalid signature
+12/14/26 21:00:02.372509 validate signed message failed.
+12/14/26 21:00:02.372514 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:02.372520 validate failed for type new_leader_proof from 1
+12/14/26 21:00:03.373519 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:03.373600   sig server failed 14 1
+12/14/26 21:00:03.373617 validate failure: invalid signature
+12/14/26 21:00:03.373625 validate signed message failed.
+12/14/26 21:00:03.373630 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:03.373635 validate failed for type new_leader_proof from 1
+12/14/26 21:00:03.401837 view: resending vc_list and partials
+12/14/26 21:00:03.875722 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:03.875807   sig client failed 46
+12/14/26 21:00:03.875822 validate failure: invalid signature
+12/14/26 21:00:03.875828 validate signed message failed.
+12/14/26 21:00:03.875833 event 0 of po-request invalid
+12/14/26 21:00:03.875839 validate failure: invalid update in po-request
+12/14/26 21:00:03.875844 validate failed for type po_request from 1
+12/14/26 21:00:03.876244 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:03.876309   sig client failed 46
+12/14/26 21:00:03.876323 validate failure: invalid signature
+12/14/26 21:00:03.876329 validate signed message failed.
+12/14/26 21:00:03.876334 event 0 of po-request invalid
+12/14/26 21:00:03.876344 validate failure: invalid update in po-request
+12/14/26 21:00:03.876350 validate failed for type po_request from 1
+12/14/26 21:00:04.373024 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:04.373112   sig server failed 14 1
+12/14/26 21:00:04.373129 validate failure: invalid signature
+12/14/26 21:00:04.373137 validate signed message failed.
+12/14/26 21:00:04.373149 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:04.373279 validate failed for type new_leader_proof from 1
+12/14/26 21:00:04.458917 process_rtt_pong: bad dest of pong 13369346
+12/14/26 21:00:05.382830 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:05.382943   sig server failed 14 1
+12/14/26 21:00:05.382965 validate failure: invalid signature
+12/14/26 21:00:05.382972 validate signed message failed.
+12/14/26 21:00:05.382979 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:05.382987 validate failed for type new_leader_proof from 1
+12/14/26 21:00:05.402613 view: resending vc_list and partials
+12/14/26 21:00:05.877103 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:05.877255   sig client failed 46
+12/14/26 21:00:05.877276 validate failure: invalid signature
+12/14/26 21:00:05.877291 validate signed message failed.
+12/14/26 21:00:05.877299 event 0 of po-request invalid
+12/14/26 21:00:05.877306 validate failure: invalid update in po-request
+12/14/26 21:00:05.877333 validate failed for type po_request from 1
+12/14/26 21:00:05.878045 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:05.878136   sig client failed 46
+12/14/26 21:00:05.878154 validate failure: invalid signature
+12/14/26 21:00:05.878162 validate signed message failed.
+12/14/26 21:00:05.878168 event 0 of po-request invalid
+12/14/26 21:00:05.878175 validate failure: invalid update in po-request
+12/14/26 21:00:05.878182 validate failed for type po_request from 1
+12/14/26 21:00:06.381986 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:06.382038   sig server failed 14 1
+12/14/26 21:00:06.382049 validate failure: invalid signature
+12/14/26 21:00:06.382056 validate signed message failed.
+12/14/26 21:00:06.382064 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:06.382075 validate failed for type new_leader_proof from 1
+12/14/26 21:00:07.382253 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:07.382337   sig server failed 14 1
+12/14/26 21:00:07.382353 validate failure: invalid signature
+12/14/26 21:00:07.382359 validate signed message failed.
+12/14/26 21:00:07.382365 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:07.382370 validate failed for type new_leader_proof from 1
+12/14/26 21:00:07.402884 view: resending vc_list and partials
+12/14/26 21:00:07.877582 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:07.877661   sig client failed 46
+12/14/26 21:00:07.877675 validate failure: invalid signature
+12/14/26 21:00:07.877680 validate signed message failed.
+12/14/26 21:00:07.877685 event 0 of po-request invalid
+12/14/26 21:00:07.877690 validate failure: invalid update in po-request
+12/14/26 21:00:07.877695 validate failed for type po_request from 1
+12/14/26 21:00:07.878131 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:07.878292   sig client failed 46
+12/14/26 21:00:07.878306 validate failure: invalid signature
+12/14/26 21:00:07.878312 validate signed message failed.
+12/14/26 21:00:07.878318 event 0 of po-request invalid
+12/14/26 21:00:07.878323 validate failure: invalid update in po-request
+12/14/26 21:00:07.878329 validate failed for type po_request from 1
+12/14/26 21:00:08.381993 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:08.382085   sig server failed 14 1
+12/14/26 21:00:08.382100 validate failure: invalid signature
+12/14/26 21:00:08.382110 validate signed message failed.
+12/14/26 21:00:08.382115 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:08.382121 validate failed for type new_leader_proof from 1
+12/14/26 21:00:09.382792 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:09.382859   sig server failed 14 1
+12/14/26 21:00:09.382873 validate failure: invalid signature
+12/14/26 21:00:09.382879 validate signed message failed.
+12/14/26 21:00:09.382885 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:09.382902 validate failed for type new_leader_proof from 1
+12/14/26 21:00:09.403100 view: resending vc_list and partials
+12/14/26 21:00:09.879853 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:09.879980   sig client failed 46
+12/14/26 21:00:09.879997 validate failure: invalid signature
+12/14/26 21:00:09.880004 validate signed message failed.
+12/14/26 21:00:09.880011 event 0 of po-request invalid
+12/14/26 21:00:09.880017 validate failure: invalid update in po-request
+12/14/26 21:00:09.880024 validate failed for type po_request from 1
+12/14/26 21:00:09.880165 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:09.880191   sig client failed 46
+12/14/26 21:00:09.880199 validate failure: invalid signature
+12/14/26 21:00:09.880206 validate signed message failed.
+12/14/26 21:00:09.880213 event 0 of po-request invalid
+12/14/26 21:00:09.880219 validate failure: invalid update in po-request
+12/14/26 21:00:09.880225 validate failed for type po_request from 1
+12/14/26 21:00:10.382979 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:10.383108   sig server failed 14 1
+12/14/26 21:00:10.383200 validate failure: invalid signature
+12/14/26 21:00:10.383220 validate signed message failed.
+12/14/26 21:00:10.383239 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:10.383246 validate failed for type new_leader_proof from 1
+12/14/26 21:00:11.384058 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:11.384131   sig server failed 14 1
+12/14/26 21:00:11.384146 validate failure: invalid signature
+12/14/26 21:00:11.384153 validate signed message failed.
+12/14/26 21:00:11.384159 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:11.384166 validate failed for type new_leader_proof from 1
+12/14/26 21:00:11.403404 view: resending vc_list and partials
+12/14/26 21:00:11.879396 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:11.879439   sig client failed 46
+12/14/26 21:00:11.879446 validate failure: invalid signature
+12/14/26 21:00:11.879451 validate signed message failed.
+12/14/26 21:00:11.879456 event 0 of po-request invalid
+12/14/26 21:00:11.879462 validate failure: invalid update in po-request
+12/14/26 21:00:11.879467 validate failed for type po_request from 1
+12/14/26 21:00:11.879983 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:11.880035   sig client failed 46
+12/14/26 21:00:11.880052 validate failure: invalid signature
+12/14/26 21:00:11.880059 validate signed message failed.
+12/14/26 21:00:11.880064 event 0 of po-request invalid
+12/14/26 21:00:11.880069 validate failure: invalid update in po-request
+12/14/26 21:00:11.880075 validate failed for type po_request from 1
+12/14/26 21:00:12.382950 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:12.383058   sig server failed 14 1
+12/14/26 21:00:12.383075 validate failure: invalid signature
+12/14/26 21:00:12.383081 validate signed message failed.
+12/14/26 21:00:12.383087 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:12.383094 validate failed for type new_leader_proof from 1
+12/14/26 21:00:13.385299 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:13.385423   sig server failed 14 1
+12/14/26 21:00:13.385439 validate failure: invalid signature
+12/14/26 21:00:13.385446 validate signed message failed.
+12/14/26 21:00:13.385452 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:13.385459 validate failed for type new_leader_proof from 1
+12/14/26 21:00:13.416138 view: resending vc_list and partials
+12/14/26 21:00:13.880112 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:13.880219   sig client failed 46
+12/14/26 21:00:13.880238 validate failure: invalid signature
+12/14/26 21:00:13.880249 validate signed message failed.
+12/14/26 21:00:13.880259 event 0 of po-request invalid
+12/14/26 21:00:13.880360 validate failure: invalid update in po-request
+12/14/26 21:00:13.880376 validate failed for type po_request from 1
+12/14/26 21:00:13.881066 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:13.881125   sig client failed 46
+12/14/26 21:00:13.881144 validate failure: invalid signature
+12/14/26 21:00:13.881152 validate signed message failed.
+12/14/26 21:00:13.881158 event 0 of po-request invalid
+12/14/26 21:00:13.881263 validate failure: invalid update in po-request
+12/14/26 21:00:13.881278 validate failed for type po_request from 1
+12/14/26 21:00:14.383149 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:14.383225   sig server failed 14 1
+12/14/26 21:00:14.383239 validate failure: invalid signature
+12/14/26 21:00:14.383245 validate signed message failed.
+12/14/26 21:00:14.383251 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:14.383256 validate failed for type new_leader_proof from 1
+12/14/26 21:00:15.384011 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:15.384080   sig server failed 14 1
+12/14/26 21:00:15.384091 validate failure: invalid signature
+12/14/26 21:00:15.384094 validate signed message failed.
+12/14/26 21:00:15.384098 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:15.384101 validate failed for type new_leader_proof from 1
+12/14/26 21:00:15.416826 view: resending vc_list and partials
+12/14/26 21:00:15.880566 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:15.880647   sig client failed 46
+12/14/26 21:00:15.880663 validate failure: invalid signature
+12/14/26 21:00:15.880672 validate signed message failed.
+12/14/26 21:00:15.880677 event 0 of po-request invalid
+12/14/26 21:00:15.880680 validate failure: invalid update in po-request
+12/14/26 21:00:15.880684 validate failed for type po_request from 1
+12/14/26 21:00:15.881265 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:15.881318   sig client failed 46
+12/14/26 21:00:15.881325 validate failure: invalid signature
+12/14/26 21:00:15.881330 validate signed message failed.
+12/14/26 21:00:15.881335 event 0 of po-request invalid
+12/14/26 21:00:15.881341 validate failure: invalid update in po-request
+12/14/26 21:00:15.881346 validate failed for type po_request from 1
+12/14/26 21:00:16.383745 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:16.383795   sig server failed 14 1
+12/14/26 21:00:16.383811 validate failure: invalid signature
+12/14/26 21:00:16.383820 validate signed message failed.
+12/14/26 21:00:16.383826 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:16.383833 validate failed for type new_leader_proof from 1
+12/14/26 21:00:17.384815 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:17.384895   sig server failed 14 1
+12/14/26 21:00:17.384908 validate failure: invalid signature
+12/14/26 21:00:17.384914 validate signed message failed.
+12/14/26 21:00:17.384919 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:17.384924 validate failed for type new_leader_proof from 1
+12/14/26 21:00:17.417119 view: resending vc_list and partials
+12/14/26 21:00:17.881444 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:17.881508   sig client failed 46
+12/14/26 21:00:17.881521 validate failure: invalid signature
+12/14/26 21:00:17.881526 validate signed message failed.
+12/14/26 21:00:17.881531 event 0 of po-request invalid
+12/14/26 21:00:17.881536 validate failure: invalid update in po-request
+12/14/26 21:00:17.881541 validate failed for type po_request from 1
+12/14/26 21:00:17.882079 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:17.882126   sig client failed 46
+12/14/26 21:00:17.882135 validate failure: invalid signature
+12/14/26 21:00:17.882138 validate signed message failed.
+12/14/26 21:00:17.882141 event 0 of po-request invalid
+12/14/26 21:00:17.882144 validate failure: invalid update in po-request
+12/14/26 21:00:17.882183 validate failed for type po_request from 1
+12/14/26 21:00:18.383808 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:18.383875   sig server failed 14 1
+12/14/26 21:00:18.383887 validate failure: invalid signature
+12/14/26 21:00:18.383893 validate signed message failed.
+12/14/26 21:00:18.383897 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:18.383903 validate failed for type new_leader_proof from 1
+12/14/26 21:00:19.384787 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:19.384848   sig server failed 14 1
+12/14/26 21:00:19.384858 validate failure: invalid signature
+12/14/26 21:00:19.384861 validate signed message failed.
+12/14/26 21:00:19.384864 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:19.384867 validate failed for type new_leader_proof from 1
+12/14/26 21:00:19.417365 view: resending vc_list and partials
+12/14/26 21:00:19.885395 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:19.885484   sig client failed 46
+12/14/26 21:00:19.885501 validate failure: invalid signature
+12/14/26 21:00:19.885507 validate signed message failed.
+12/14/26 21:00:19.885514 event 0 of po-request invalid
+12/14/26 21:00:19.885520 validate failure: invalid update in po-request
+12/14/26 21:00:19.885526 validate failed for type po_request from 1
+12/14/26 21:00:19.889534 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:19.889610   sig client failed 46
+12/14/26 21:00:19.889620 validate failure: invalid signature
+12/14/26 21:00:19.889627 validate signed message failed.
+12/14/26 21:00:19.889633 event 0 of po-request invalid
+12/14/26 21:00:19.889640 validate failure: invalid update in po-request
+12/14/26 21:00:19.889647 validate failed for type po_request from 1
+12/14/26 21:00:20.388085 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:20.388140   sig server failed 14 1
+12/14/26 21:00:20.388150 validate failure: invalid signature
+12/14/26 21:00:20.388157 validate signed message failed.
+12/14/26 21:00:20.388164 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:20.388172 validate failed for type new_leader_proof from 1
+12/14/26 21:00:21.386973 rsa_openssl_verify: verification failed. machine number = 1. 
+12/14/26 21:00:21.387054   sig server failed 14 1
+12/14/26 21:00:21.387071 validate failure: invalid signature
+12/14/26 21:00:21.387082 validate signed message failed.
+12/14/26 21:00:21.387088 validate failure: new_leader_proof: new leader message didn't validate
+12/14/26 21:00:21.387094 validate failed for type new_leader_proof from 1
+12/14/26 21:00:21.417650 view: resending vc_list and partials
+12/14/26 21:00:21.935043 rsa_openssl_verify: verification failed. machine number = 32. 
+12/14/26 21:00:21.935098   sig client failed 46
+12/14/26 21:00:21.935114 validate failure: invalid signature
+12/14/26 21:00:21.935122 validate signed message failed.
+12/14/26 21:00:21.935129 event 0 of po-request invalid
+12/14/26 21:00:21.935137 validate failure: invalid update in po-request
+12/14/26 21:00:21.935143 validate failed for type po_request from 1
+12/14/26 21:00:21.935573 rsa_openssl_verify: verification failed. machine number = 31. 
+12/14/26 21:00:21.935669   sig client failed 46
+12/14/26 21:00:21.935688 validate failure: invalid signature
+12/14/26 21:00:21.935698 validate signed message failed.
+12/14/26 21:00:21.935706 event 0 of po-request invalid
+12/14/26 21:00:21.935713 validate failure: invalid update in po-request
+12/14/26 21:00:21.935721 validate failed for type po_request from 1
+
