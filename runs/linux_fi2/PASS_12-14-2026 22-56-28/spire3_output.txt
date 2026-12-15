@@ -1,0 +1,1567 @@
+[spines_int_3] /===========================================================================\
+[spines_int_3] | spines                                                                    |
+[spines_int_3] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_3] | all rights reserved.                                                      |
+[spines_int_3] |                                                                           |
+[spines_int_3] | spines is licensed under the spines open-source license.                  |
+[spines_int_3] | you may only use this software in compliance with the license.            |
+[spines_int_3] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_int_3] |                                                                           |
+[spines_int_3] | creators:                                                                 |
+[spines_ext_3] /===========================================================================\
+[spines_int_3] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_int_3] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_int_3] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_ext_3] | spines                                                                    |
+[spines_int_3] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_ext_3] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_3] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_3] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_ext_3] | all rights reserved.                                                      |
+[spines_int_3] |                                                                           |
+[spines_int_3] | major contributors:                                                       |
+[spines_ext_3] |                                                                           |
+[spines_int_3] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_int_3] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_ext_3] | spines is licensed under the spines open-source license.                  |
+[spines_int_3] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_int_3] |                                                                           |
+[spines_ext_3] | you may only use this software in compliance with the license.            |
+[spines_int_3] | contributors:                                                             |
+[spines_ext_3] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_int_3] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_3] |                                                                           |
+[spines_int_3] |                                                                           |
+[spines_ext_3] | creators:                                                                 |
+[spines_int_3] |                                                                           |
+[spines_ext_3] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_int_3] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_3] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_int_3] | contact: spines@spines.org                                                |
+[spines_ext_3] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_int_3] |                                                                           |
+[spines_ext_3] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_int_3] | version 5.7, built february 29, 2024                                      |
+[spines_ext_3] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_3] |                                                                           |
+[spines_ext_3] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_int_3] | this product uses software developed by spread concepts llc for use       |
+[spines_ext_3] |                                                                           |
+[spines_int_3] | in the spread toolkit. for more information about spread,                 |
+[spines_ext_3] | major contributors:                                                       |
+[spines_int_3] | see http://www.spread.org                                                 |
+[spines_ext_3] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_int_3] \===========================================================================/
+[spines_int_3] 
+[spines_ext_3] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_int_3] 12/15/26 03:54:32.895547 init_my_node: local identifier = 192.168.101.103
+[spines_ext_3] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_int_3] 12/15/26 03:54:32.895658 conf_load_conf_file: using file: spines_int.conf
+[spines_ext_3] |                                                                           |
+[spines_int_3] 12/15/26 03:54:32.895693 conf_set_it_crypto: changed crypto to true
+[spines_ext_3] | contributors:                                                             |
+[spines_int_3] 12/15/26 03:54:32.895720 conf_set_rr_crypto: changed crypto to false
+[spines_ext_3] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_3] | contact: spines@spines.org                                                |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | version 5.7, built february 29, 2024                                      |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | this product uses software developed by spread concepts llc for use       |
+[spines_ext_3] | in the spread toolkit. for more information about spread,                 |
+[spines_ext_3] | see http://www.spread.org                                                 |
+[spines_ext_3] \===========================================================================/
+[spines_ext_3] 
+[spines_ext_3] 12/15/26 03:54:32.895783 init_my_node: local identifier = 192.168.101.103
+[spines_ext_3] 12/15/26 03:54:32.895833 conf_load_conf_file: using file: spines_ext.conf
+[spines_ext_3] 12/15/26 03:54:32.895862 conf_set_it_crypto: changed crypto to true
+[spines_ext_3] 12/15/26 03:54:32.895885 conf_set_rr_crypto: changed crypto to false
+[spines_int_3] degree = 3
+[spines_int_3] ngbr[1] = (1,192.168.101.101)
+[spines_int_3] ngbr[2] = (2,192.168.101.102)
+[spines_int_3] ngbr[3] = (4,192.168.101.104)
+[spines_ext_3] degree = 5
+[spines_ext_3] ngbr[1] = (1,192.168.101.101)
+[spines_ext_3] ngbr[2] = (2,192.168.101.102)
+[spines_ext_3] ngbr[3] = (4,192.168.101.104)
+[spines_ext_3] ngbr[4] = (5,192.168.101.107)
+[spines_ext_3] ngbr[5] = (6,192.168.101.108)
+[spines_int_3] 12/15/26 03:54:32.899087 create_node(): node 192.168.101.103 created
+[spines_ext_3] 12/15/26 03:54:32.899316 create_node(): node 192.168.101.103 created
+[spines_int_3] 12/15/26 03:54:32.899677 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_int_3] 12/15/26 03:54:32.899691 create_node(): node 192.168.101.101 created
+[spines_int_3] 12/15/26 03:54:32.899695 create_node(): node 192.168.101.102 created
+[spines_int_3] 12/15/26 03:54:32.899699 create_node(): node 192.168.101.104 created
+[spines_int_3] 12/15/26 03:54:32.899703 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_int_3] 12/15/26 03:54:32.899707 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 03:54:32.899711 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_int_3] 12/15/26 03:54:32.899717 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 03:54:32.899721 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 03:54:32.899842 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_int_3] 12/15/26 03:54:32.899725 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 03:54:32.899728 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 03:54:32.899861 create_node(): node 192.168.101.101 created
+[spines_int_3] 12/15/26 03:54:32.899732 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 03:54:32.899866 create_node(): node 192.168.101.102 created
+[spines_int_3] 12/15/26 03:54:32.899735 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_int_3] 12/15/26 03:54:32.899739 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 03:54:32.899869 create_node(): node 192.168.101.104 created
+[spines_int_3] 12/15/26 03:54:32.899743 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_int_3] 12/15/26 03:54:32.899746 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 03:54:32.899872 create_node(): node 192.168.101.107 created
+[spines_int_3] 12/15/26 03:54:32.899803 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:32.899876 create_node(): node 192.168.101.108 created
+[spines_int_3] 12/15/26 03:54:32.899809 create_network_leg: edge = (192.168.101.103 -> 192.168.101.101); local iid = 192.168.101.103; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:32.899882 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_int_3] 12/15/26 03:54:32.899870 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:32.899887 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 03:54:32.899876 create_network_leg: edge = (192.168.101.103 -> 192.168.101.102); local iid = 192.168.101.103; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:32.899891 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_int_3] 12/15/26 03:54:32.899924 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_ext_3] 12/15/26 03:54:32.899894 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 03:54:32.899940 create_network_leg: edge = (192.168.101.103 -> 192.168.101.104); local iid = 192.168.101.103; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_int_3] 12/15/26 03:54:32.899950 routes: f-w compute time was 4 (us)
+[spines_int_3] 
+[spines_ext_3] 12/15/26 03:54:32.899898 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_int_3] 12/15/26 03:54:32.899954 192.168.101.104 no route!!!
+[spines_int_3] 12/15/26 03:54:32.899957 192.168.101.103 local node
+[spines_int_3] 12/15/26 03:54:32.899961 192.168.101.101 no route!!!
+[spines_int_3] 12/15/26 03:54:32.899964 192.168.101.102 no route!!!
+[spines_int_3] 12/15/26 03:54:32.899967 
+[spines_int_3] 
+[spines_ext_3] 12/15/26 03:54:32.899901 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 03:54:32.900057 key exchange!! lk = 1446da20
+[spines_ext_3] 12/15/26 03:54:32.899905 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 03:54:32.899909 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+[spines_ext_3] 12/15/26 03:54:32.899912 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 03:54:32.899917 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+[spines_ext_3] 12/15/26 03:54:32.899921 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 03:54:32.899924 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 03:54:32.899962 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 03:54:32.899966 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 03:54:32.899970 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 03:54:32.899974 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 03:54:32.899977 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 03:54:32.899981 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 03:54:32.899985 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 03:54:32.899989 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 03:54:32.899992 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 03:54:32.899996 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 03:54:32.899999 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 03:54:32.900003 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 03:54:32.900006 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 03:54:32.900010 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 03:54:32.900014 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 03:54:32.900017 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 03:54:32.900080 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:32.900091 create_network_leg: edge = (192.168.101.103 -> 192.168.101.101); local iid = 192.168.101.103; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_int_3] 12/15/26 03:54:32.901361 key exchange!! lk = 1450d5c0
+[spines_ext_3] 12/15/26 03:54:32.900164 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:32.900170 create_network_leg: edge = (192.168.101.103 -> 192.168.101.102); local iid = 192.168.101.103; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:32.900274 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_ext_3] 12/15/26 03:54:32.900282 create_network_leg: edge = (192.168.101.103 -> 192.168.101.104); local iid = 192.168.101.103; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_ext_3] 12/15/26 03:54:32.900350 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:32.900355 create_network_leg: edge = (192.168.101.103 -> 192.168.101.107); local iid = 192.168.101.103; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:32.900409 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:32.900420 create_network_leg: edge = (192.168.101.103 -> 192.168.101.108); local iid = 192.168.101.103; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:32.900433 routes: f-w compute time was 7 (us)
+[spines_ext_3] 
+[spines_ext_3] 12/15/26 03:54:32.900437 192.168.101.104 no route!!!
+[spines_ext_3] 12/15/26 03:54:32.900441 192.168.101.103 local node
+[spines_ext_3] 12/15/26 03:54:32.900444 192.168.101.101 no route!!!
+[spines_ext_3] 12/15/26 03:54:32.900447 192.168.101.107 no route!!!
+[spines_ext_3] 12/15/26 03:54:32.900450 192.168.101.102 no route!!!
+[spines_ext_3] 12/15/26 03:54:32.900453 192.168.101.108 no route!!!
+[spines_ext_3] 12/15/26 03:54:32.900456 
+[spines_ext_3] 
+[spines_ext_3] 12/15/26 03:54:32.900559 key exchange!! lk = 2d7cdbb0
+[spines_ext_3] 12/15/26 03:54:32.901827 key exchange!! lk = 2d8a70a0
+[spines_int_3] 12/15/26 03:54:32.902076 key exchange!! lk = 1450d890
+[spines_ext_3] 12/15/26 03:54:32.902498 key exchange!! lk = 2d8a7400
+[spines_ext_3] 12/15/26 03:54:32.903146 key exchange!! lk = 2d8a69e0
+[spines_int_3] 12/15/26 03:54:32.903507 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_ext_3] 12/15/26 03:54:32.903803 key exchange!! lk = 2d8a72e0
+[spines_ext_3] 12/15/26 03:54:32.905054 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_ext_3] 12/15/26 03:54:33.010811 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 03:54:33.010836 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.010907 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.010912 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.011027 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.011032 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.012101 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.012119 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.017772 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.017795 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.017805 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.017808 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.017816 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 03:54:33.017819 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.110946 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 03:54:33.110991 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.111021 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.111027 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.111122 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.111127 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.112198 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.112220 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.117908 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 03:54:33.117946 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.117958 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.117961 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.117967 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.117970 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.210492 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 03:54:33.210540 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.210628 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.210633 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.210700 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.210706 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.210973 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 03:54:33.210984 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.211073 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.211078 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.211200 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.211206 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.211780 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.211790 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.212264 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.212272 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.217368 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.217390 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.217400 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 03:54:33.217404 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.217410 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.217413 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.217975 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.217984 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.217998 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 03:54:33.218001 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.218023 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.218026 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.311063 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 03:54:33.311081 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.311164 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.311172 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.311322 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.311332 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.312337 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.312349 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.318077 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.318098 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.318107 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 03:54:33.318110 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.318117 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.318120 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.398808 updating incarnation stored for 192.168.101.104
+[spines_int_3] 12/15/26 03:54:33.398830 *** initiating state transfer to 192.168.101.104 ***
+[spines_ext_3] 12/15/26 03:54:33.400676 updating incarnation stored for 192.168.101.104
+[spines_ext_3] 12/15/26 03:54:33.400702 *** initiating state transfer to 192.168.101.104 ***
+[spines_int_3] 12/15/26 03:54:33.409541 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.409568 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_int_3] 12/15/26 03:54:33.409584 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.409588 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_int_3] 12/15/26 03:54:33.409683 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.409690 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_int_3] 12/15/26 03:54:33.409714 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.409718 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_int_3] 12/15/26 03:54:33.409749 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.409753 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_int_3] 12/15/26 03:54:33.409776 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.409780 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_int_3] 12/15/26 03:54:33.409803 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.409807 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_int_3] 12/15/26 03:54:33.409829 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.409832 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_int_3] 12/15/26 03:54:33.410292 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.410313 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.410370 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.410373 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.410418 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.410422 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.410455 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.410793 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.410813 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.410458 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.411237 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.411247 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.411353 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.411360 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.411400 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.411405 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.411809 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.411818 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.411860 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.411865 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412040 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.412048 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412255 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.412264 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412353 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.412358 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412795 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.412808 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412816 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.412819 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412824 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.412828 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412833 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.412836 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412841 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.412844 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.412868 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.412873 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413511 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.413518 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413525 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.413528 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413533 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.413537 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413542 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.413545 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413551 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.413554 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413559 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.413562 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413567 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.413571 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413576 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.413579 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.413663 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.413680 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.413684 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 03:54:33.413696 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.413700 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 03:54:33.413712 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:33.413715 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 03:54:33.413729 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.413732 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 03:54:33.413755 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.413759 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 03:54:33.413772 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.413775 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 03:54:33.413832 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:33.413837 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 03:54:33.413859 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.413862 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 03:54:33.413875 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.413878 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 03:54:33.413890 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.413894 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 03:54:33.413906 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:33.413910 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 03:54:33.413926 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.413929 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 03:54:33.413941 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.413944 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 03:54:33.413956 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.413960 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 03:54:33.413971 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:33.413975 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 03:54:33.413986 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.413990 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 03:54:33.414000 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.414003 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 03:54:33.414017 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.414020 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 03:54:33.414035 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:33.414038 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 03:54:33.414051 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.414054 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 03:54:33.414067 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.414071 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 03:54:33.414085 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.414088 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 03:54:33.414100 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:33.414103 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 03:54:33.414113 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.414116 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 03:54:33.414124 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.414127 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.417476 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.417495 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.417532 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.417537 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.417731 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.417737 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.417927 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.417944 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.417947 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_int_3] 12/15/26 03:54:33.417973 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.417977 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_int_3] 12/15/26 03:54:33.418140 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.418147 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.512849 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 03:54:33.512872 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.513356 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.513365 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.513531 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.513538 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.517839 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.517859 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.518022 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.518043 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.518233 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.518241 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.518621 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.518630 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.518960 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.518968 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.519228 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.519234 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.527397 updating incarnation stored for 192.168.101.107
+[spines_ext_3] 12/15/26 03:54:33.527415 *** initiating state transfer to 192.168.101.107 ***
+[spines_int_3] completed handshake with 2
+[spines_int_3] completed handshake with 4
+[spines_int_3] completed handshake with 1
+[spines_ext_3] completed handshake with 4
+[spines_ext_3] completed handshake with 2
+[spines_ext_3] completed handshake with 5
+[spines_ext_3] completed handshake with 1
+[spines_int_3] 12/15/26 03:54:33.559614 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.559631 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_int_3] 12/15/26 03:54:33.559658 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.559661 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_int_3] 12/15/26 03:54:33.559787 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.559797 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_int_3] 12/15/26 03:54:33.559815 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.559818 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_int_3] 12/15/26 03:54:33.559829 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.559843 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_int_3] 12/15/26 03:54:33.559873 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.559877 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_int_3] 12/15/26 03:54:33.560367 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.560377 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.560529 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.560538 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.560570 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.560576 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.560779 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.560834 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.560840 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.561871 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.561883 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.562169 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.562178 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.562621 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.562633 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.563039 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.563050 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.563083 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.563086 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.563142 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.563147 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.563190 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.563193 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.563388 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.563395 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.563590 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.563596 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.563719 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.563724 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 12/15/26 03:54:33.563737 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.563741 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 12/15/26 03:54:33.563999 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.564024 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 12/15/26 03:54:33.564103 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.564110 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 12/15/26 03:54:33.564147 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.564151 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 12/15/26 03:54:33.564331 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.564342 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 12/15/26 03:54:33.564358 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.564361 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 12/15/26 03:54:33.564458 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.564464 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 12/15/26 03:54:33.564639 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.564648 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 12/15/26 03:54:33.564662 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.564666 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 12/15/26 03:54:33.564731 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.564736 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 12/15/26 03:54:33.564806 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.564822 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 12/15/26 03:54:33.564835 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.564838 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 12/15/26 03:54:33.564855 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.564859 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 12/15/26 03:54:33.564918 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.564924 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 12/15/26 03:54:33.564959 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.564964 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.567735 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.567748 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.567845 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.567853 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.568009 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.568018 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_int_3] 12/15/26 03:54:33.568033 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.568037 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_int_3] 12/15/26 03:54:33.599061 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.599081 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.599155 apply_link_status_change: [2,4] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.599188 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.599193 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_int_3] 12/15/26 03:54:33.599207 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.599211 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_int_3] 12/15/26 03:54:33.599223 generate_link_status_change for [3,4], status = 2
+[spines_int_3] 12/15/26 03:54:33.599227 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.599241 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.599245 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_int_3] 12/15/26 03:54:33.599286 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.599315 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_int_3] 12/15/26 03:54:33.599373 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.599379 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.599828 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.599839 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.599974 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.599981 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.600211 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.600218 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.600312 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.600322 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.600326 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_int_3] 12/15/26 03:54:33.600343 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.600350 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_int_3] 12/15/26 03:54:33.600357 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.600360 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.600776 generate_link_status_change for [3,4], status = 2
+[spines_ext_3] 12/15/26 03:54:33.600798 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.600809 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.600813 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 12/15/26 03:54:33.600819 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.600822 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 12/15/26 03:54:33.600864 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.600869 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 12/15/26 03:54:33.601285 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.601293 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.601322 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.601326 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.601331 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.601334 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.601345 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.601496 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.601503 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 12/15/26 03:54:33.601508 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.601512 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 12/15/26 03:54:33.601809 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.601819 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 12/15/26 03:54:33.601853 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.601978 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.602043 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.602054 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.602057 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 12/15/26 03:54:33.602062 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.602065 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 12/15/26 03:54:33.602088 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.602092 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 12/15/26 03:54:33.602098 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.602101 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.602106 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.602109 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.602824 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.602832 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.602952 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.602965 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.602968 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_3] 12/15/26 03:54:33.603094 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.603099 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_3] 12/15/26 03:54:33.603141 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.603266 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_3] 12/15/26 03:54:33.603288 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.603292 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.611345 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.611370 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.611972 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 03:54:33.611983 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.617571 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.617594 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.617645 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.617651 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.668064 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.668092 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.668275 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.668285 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.668660 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.668670 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.669054 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 03:54:33.669062 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.689286 updating incarnation stored for 192.168.101.101
+[spines_int_3] 12/15/26 03:54:33.689315 *** initiating state transfer to 192.168.101.101 ***
+[spines_ext_3] 12/15/26 03:54:33.690912 updating incarnation stored for 192.168.101.101
+[spines_ext_3] 12/15/26 03:54:33.690936 *** initiating state transfer to 192.168.101.101 ***
+[spines_int_3] 12/15/26 03:54:33.700439 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.700455 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.703135 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.703153 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.727482 generate_link_status_change for [3,5], status = 2
+[spines_ext_3] 12/15/26 03:54:33.727500 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.750923 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.750941 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_3] 12/15/26 03:54:33.750983 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.750988 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_3] 12/15/26 03:54:33.751499 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.751512 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.751648 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.751774 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.751785 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_ext_3] 12/15/26 03:54:33.751881 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.751892 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_ext_3] 12/15/26 03:54:33.752062 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.752073 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.752085 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.752089 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.752093 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.752134 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.752149 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_3] 12/15/26 03:54:33.752171 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.752193 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_3] 12/15/26 03:54:33.752870 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.752981 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.752992 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_ext_3] 12/15/26 03:54:33.753170 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.753182 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_ext_3] 12/15/26 03:54:33.753189 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.753192 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.753315 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.753321 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.800534 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.800573 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.811429 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.811449 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.817690 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.817706 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.818091 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.818136 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.818142 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_int_3] 12/15/26 03:54:33.818149 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 03:54:33.818152 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 03:54:33.844882 updating incarnation stored for 192.168.101.102
+[spines_int_3] 12/15/26 03:54:33.844901 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_3] 12/15/26 03:54:33.853330 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 03:54:33.853346 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 03:54:33.857781 updating incarnation stored for 192.168.101.102
+[spines_ext_3] 12/15/26 03:54:33.857797 *** initiating state transfer to 192.168.101.102 ***
+[spines_int_3] 12/15/26 03:54:33.889430 generate_link_status_change for [3,1], status = 2
+[spines_int_3] 12/15/26 03:54:33.889447 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:33.889641 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.891072 generate_link_status_change for [3,1], status = 2
+[spines_ext_3] 12/15/26 03:54:33.891095 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.901004 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.901019 send_it_data_msg: it_link_send returned an error for seq 20
+[spines_ext_3] 12/15/26 03:54:33.901741 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.901933 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.901944 send_it_data_msg: it_link_send returned an error for seq 21
+[spines_ext_3] 12/15/26 03:54:33.902940 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.902952 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:33.903291 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:33.903311 send_it_data_msg: it_link_send returned an error for seq 22
+[spines_int_3] 12/15/26 03:54:33.968071 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:34.039619 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_3] 12/15/26 03:54:34.045018 generate_link_status_change for [3,2], status = 2
+[spines_int_3] 12/15/26 03:54:34.045040 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:34.051245 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:34.051977 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:34.051991 send_it_data_msg: it_link_send returned an error for seq 23
+[spines_ext_3] 12/15/26 03:54:34.057883 generate_link_status_change for [3,2], status = 2
+[spines_ext_3] 12/15/26 03:54:34.057896 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 12/15/26 03:54:34.057963 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:34.057968 send_it_data_msg: it_link_send returned an error for seq 24
+[spines_ext_3] 12/15/26 03:54:35.010652 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.010753 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.010763 send_it_data_msg: it_link_send returned an error for seq 25
+[spines_int_3] 12/15/26 03:54:35.017457 apply_link_status_change: [4,3] --> cost = 100
+[spines_int_3] 12/15/26 03:54:35.398879 generate_link_status_change for [3,4], status = 1
+[spines_int_3] 12/15/26 03:54:35.398956 apply_link_status_change: [3,4] --> cost = 100
+[spines_int_3] 12/15/26 03:54:35.399310 apply_link_status_change: [2,4] --> cost = 100
+[spines_int_3] 12/15/26 03:54:35.399781 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.401003 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.401031 generate_link_status_change for [3,4], status = 1
+[spines_ext_3] 12/15/26 03:54:35.401035 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.401236 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.401248 send_it_data_msg: it_link_send returned an error for seq 26
+[spines_ext_3] 12/15/26 03:54:35.401322 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.401328 send_it_data_msg: it_link_send returned an error for seq 27
+[spines_ext_3] 12/15/26 03:54:35.402353 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.402425 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.402434 send_it_data_msg: it_link_send returned an error for seq 28
+[spines_ext_3] 12/15/26 03:54:35.402854 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.402947 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.402957 send_it_data_msg: it_link_send returned an error for seq 29
+[spines_ext_3] 12/15/26 03:54:35.527449 generate_link_status_change for [3,5], status = 1
+[spines_ext_3] 12/15/26 03:54:35.527471 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.550987 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.551265 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.551423 send_it_data_msg: it_link_send returned an error for seq 30
+[spines_ext_3] 12/15/26 03:54:35.551738 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.551750 send_it_data_msg: it_link_send returned an error for seq 31
+[spines_ext_3] 12/15/26 03:54:35.552613 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.552980 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.552993 send_it_data_msg: it_link_send returned an error for seq 32
+[spines_int_3] 12/15/26 03:54:35.689330 generate_link_status_change for [3,1], status = 1
+[spines_int_3] 12/15/26 03:54:35.689373 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 12/15/26 03:54:35.689645 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.690966 generate_link_status_change for [3,1], status = 1
+[spines_ext_3] 12/15/26 03:54:35.690990 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.700888 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.701346 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.701360 send_it_data_msg: it_link_send returned an error for seq 33
+[spines_ext_3] 12/15/26 03:54:35.701767 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.701780 send_it_data_msg: it_link_send returned an error for seq 34
+[spines_int_3] 12/15/26 03:54:35.844932 generate_link_status_change for [3,2], status = 1
+[spines_int_3] 12/15/26 03:54:35.844964 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.857853 generate_link_status_change for [3,2], status = 1
+[spines_ext_3] 12/15/26 03:54:35.857873 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:35.857968 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:35.857977 send_it_data_msg: it_link_send returned an error for seq 35
+[spines_ext_3] 12/15/26 03:54:36.526894 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:36.527005 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:36.527017 send_it_data_msg: it_link_send returned an error for seq 36
+[spines_int_3] 12/15/26 03:54:36.689498 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:36.691091 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:36.691193 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:36.691204 send_it_data_msg: it_link_send returned an error for seq 37
+[spines_int_3] 12/15/26 03:54:36.844979 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:36.858021 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:36.858134 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:36.858142 send_it_data_msg: it_link_send returned an error for seq 38
+[scada_master_3] init
+[prime_3] ms2022:tpm id from cmd line3
+[prime_3] current fi value at launch 0
+[prime_3] 12/15/26 03:54:37.898058 /===========================================================================\
+[prime_3] 12/15/26 03:54:37.898138 | prime                                                                     |
+[prime_3] 12/15/26 03:54:37.898145 | copyright (c) 2010 - 2024 johns hopkins university                        |
+[prime_3] 12/15/26 03:54:37.898148 | all rights reserved.                                                      |
+[prime_3] 12/15/26 03:54:37.898150 |                                                                           |
+[prime_3] 12/15/26 03:54:37.898153 | prime is licensed under the prime open-source license.                    |
+[prime_3] 12/15/26 03:54:37.898157 | you may only use this software in compliance with the license.            |
+[prime_3] 12/15/26 03:54:37.898162 | a copy of the license can be found at http://www.prime.org/license.txt    |
+[prime_3] 12/15/26 03:54:37.898165 |                                                                           |
+[prime_3] 12/15/26 03:54:37.898168 | creators:                                                                 |
+[prime_3] 12/15/26 03:54:37.898174 |    yair amir                 yairamir@cs.jhu.edu                          |
+[prime_3] 12/15/26 03:54:37.898176 |    jonathan kirsch           jak@cs.jhu.edu                               |
+[prime_3] 12/15/26 03:54:37.898179 |    john lane                 johnlane@cs.jhu.edu                          |
+[prime_3] 12/15/26 03:54:37.898182 |    marco platania            platania@cs.jhu.edu                          |
+[prime_3] 12/15/26 03:54:37.898184 |    amy babay                 babay@pitt.edu                               |
+[prime_3] 12/15/26 03:54:37.898190 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[prime_3] 12/15/26 03:54:37.898192 |                                                                           |
+[prime_3] 12/15/26 03:54:37.898195 | major contributors:                                                       |
+[prime_3] 12/15/26 03:54:37.898197 |    brian coan                design of the prime algorithm                |
+[prime_3] 12/15/26 03:54:37.898199 |    jeff seibert              view change protocol                         |
+[prime_3] 12/15/26 03:54:37.898202 |    sahiti bommareddy         reconfiguration                              |
+[prime_3] 12/15/26 03:54:37.898204 |    maher khan                reconfiguration                              |
+[prime_3] 12/15/26 03:54:37.898206 |                                                                           |
+[prime_3] 12/15/26 03:54:37.898212 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+[prime_3] 12/15/26 03:54:37.898214 | contact: prime@dsn.jhu.edu                                                |
+[prime_3] 12/15/26 03:54:37.898216 |                                                                           |
+[prime_3] 12/15/26 03:54:37.898222 | version 4.0, built february 29, 2024                                      |
+[prime_3] 12/15/26 03:54:37.898225 |                                                                           |
+[prime_3] 12/15/26 03:54:37.898230 | this product uses software developed by spread concepts llc for use       |
+[prime_3] 12/15/26 03:54:37.898233 | in the spread toolkit. for more information about spread,                 |
+[prime_3] 12/15/26 03:54:37.898238 | see http://www.spread.org                                                 |
+[prime_3] 12/15/26 03:54:37.898241 \===========================================================================/
+[prime_3] 
+[prime_3] 12/15/26 03:54:37.898246 running server local id 3  and tpm id 3
+[prime_3] 12/15/26 03:54:37.898252 reading server addrs from ./address.config
+[scada_master_3] receiving from itrc main on /tmp/config_agent_to_sm3 
+[prime_3] 12/15/26 03:54:37.900955 initialized ipc to and from client
+[scada_master_3] reading ../scada_master/sm_keys/share2_1.pem ... done reading
+[scada_master_3] initiating spines connection: 192.168.101.103:8100
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_int_3] 12/15/26 03:54:37.902451 new session...23
+[spines_int_3] 12/15/26 03:54:37.902481 linked spines socket channel 23 with control channel 22
+[scada_master_3] initiating spines connection: 192.168.101.103:8120
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_int_3] 		kpaths = 1
+[spines_int_3] 12/15/26 03:54:37.902614 accepted bind for port: 8563
+[spines_ext_3] 12/15/26 03:54:37.902835 new session...29
+[spines_ext_3] 12/15/26 03:54:37.902866 linked spines socket channel 29 with control channel 28
+[spines_ext_3] 		kpaths = 1
+[prime_3] 12/15/26 03:54:37.903280 spines ip: 192.168.101.103, my ip: 192.168.101.103 my_server_id=3
+[prime_3] 12/15/26 03:54:37.903293 spines unix socket to /tmp/spines8100!
+[prime_3] 12/15/26 03:54:37.903569 spines_socket: connecting!
+[spines_int_3] 12/15/26 03:54:37.903734 new session...25
+[spines_int_3] 12/15/26 03:54:37.903758 linked spines socket channel 25 with control channel 24
+[spines_int_3] 		kpaths = 1
+[spines_int_3] 12/15/26 03:54:37.904455 accepted bind for port: 7353
+[prime_3] 12/15/26 03:54:37.904423 successfully connected to spines!
+[scada_master_3] initiating spines connection: 192.168.101.103:8120
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_ext_3] 12/15/26 03:54:37.905133 new session...31
+[spines_ext_3] 12/15/26 03:54:37.905157 linked spines socket channel 31 with control channel 30
+[spines_ext_3] 		kpaths = 1
+[spines_ext_3] 12/15/26 03:54:37.905197 accepted bind for port: 8503
+[prime_3] reading ./keys/share2_1.pem ... done reading
+[prime_3] 12/15/26 03:54:37.906163 finished reading keys.
+[prime_3] 12/15/26 03:54:37.906189 klat = 2.500000
+[prime_3] 12/15/26 03:54:37.906202 initialized data structures.
+[prime_3] 12/15/26 03:54:37.906208 ms2022: client_system_reset
+[scada_master_3] ms2022:connecting to /tmp/prime_replica3
+[scada_master_3] processed prime_system_reset @ itrc
+[scada_master_3] resetting state @ sm!!
+[spines_int_3] 12/15/26 03:54:37.908641 computing [3,1] for k = 1
+[spines_int_3] 12/15/26 03:54:37.908854 computing [3,2] for k = 1
+[spines_int_3] 12/15/26 03:54:37.909126 computing [3,3] for k = 1
+[spines_int_3] 12/15/26 03:54:37.909146 computing [3,4] for k = 1
+[spines_ext_3] 12/15/26 03:54:38.692541 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:38.692897 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:38.692914 send_it_data_msg: it_link_send returned an error for seq 39
+[spines_ext_3] 12/15/26 03:54:38.861463 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:38.862038 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:38.862053 send_it_data_msg: it_link_send returned an error for seq 40
+[spines_ext_3] 12/15/26 03:54:39.011447 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:39.012267 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:39.012371 send_it_data_msg: it_link_send returned an error for seq 41
+[spines_ext_3] 12/15/26 03:54:41.012048 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:41.012175 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:41.012188 send_it_data_msg: it_link_send returned an error for seq 42
+[prime_3] 12/15/26 03:54:41.590330 pr_post_shares_delay: executing
+[prime_3] 12/15/26 03:54:41.590376   setting 1 to pr_reset
+[prime_3] 12/15/26 03:54:41.590380   setting 3 to pr_reset
+[prime_3] 12/15/26 03:54:41.590390   setting 4 to pr_reset
+[spines_int_3] 12/15/26 03:54:42.846246 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:42.858390 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:42.858507 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:42.858521 send_it_data_msg: it_link_send returned an error for seq 43
+[spines_ext_3] 12/15/26 03:54:43.011059 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 12/15/26 03:54:43.011183 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 03:54:43.011191 send_it_data_msg: it_link_send returned an error for seq 44
+[spines_int_3] 12/15/26 03:54:43.018031 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_3] 12/15/26 03:54:43.018123 apply_link_status_change: [1,3] --> cost = 100
+[prime_3] 12/15/26 03:54:43.293115 pr_process_reset_proposal: ready to process proposal originally from 1
+[spines_int_3] 12/15/26 03:54:43.294454 computing [3,1] for k = 1
+[spines_int_3] 12/15/26 03:54:43.294527 computing [3,2] for k = 1
+[spines_int_3] 12/15/26 03:54:43.294767 computing [3,3] for k = 1
+[spines_int_3] 12/15/26 03:54:43.294838 computing [3,4] for k = 1
+[prime_3] 12/15/26 03:54:43.296428 pr_process_reset_commit: finished reset!! view = 1
+[prime_3] 1 finished recovery. incarnation = 1797306877
+[prime_3] 2 finished recovery. incarnation = 1797306877
+[prime_3] 3 finished recovery. incarnation = 1797306877
+[prime_3] 4 finished recovery. incarnation = 1797306877
+[prime_3] 12/15/26 03:54:43.296908 called pr_resume_normal_operations
+[prime_3] 12/15/26 03:54:43.803818 process_rtt_measure: bad dest of pong -268435453
+[spines_ext_3] 12/15/26 03:54:49.040041 computing [3,5] for k = 1
+[prime_3] 12/15/26 03:54:50.009335 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:54:50.009369   sig client failed 46
+[prime_3] 12/15/26 03:54:50.009373 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:50.009376 validate signed message failed.
+[prime_3] 12/15/26 03:54:50.009379 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:50.009381 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:50.009384 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:51.298893 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:54:51.298921   sig client failed 46
+[prime_3] 12/15/26 03:54:51.298924 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:51.298927 validate signed message failed.
+[prime_3] 12/15/26 03:54:51.298930 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:51.298933 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:51.298935 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:53.015022 digest error (update_cum_aru: 1797306877 9 1 2)
+[prime_3] 12/15/26 03:54:53.015048 digest error (update_cum_aru: 1797306877 9 1 2)
+[prime_3] 12/15/26 03:54:53.015894 digest error (update_cum_aru: 1797306877 9 1 2)
+[prime_3] 12/15/26 03:54:53.299173 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:54:53.299201   sig client failed 46
+[prime_3] 12/15/26 03:54:53.299204 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:53.299207 validate signed message failed.
+[prime_3] 12/15/26 03:54:53.299210 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:53.299213 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:53.299216 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:55.299565 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:54:55.299589   sig client failed 46
+[prime_3] 12/15/26 03:54:55.299593 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:55.299595 validate signed message failed.
+[prime_3] 12/15/26 03:54:55.299598 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:55.299601 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:55.299603 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:56.013773 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:54:56.013808   sig client failed 46
+[prime_3] 12/15/26 03:54:56.013812 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:56.013815 validate signed message failed.
+[prime_3] 12/15/26 03:54:56.013817 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:56.013824 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:56.013827 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:57.299945 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:54:57.299975   sig client failed 46
+[prime_3] 12/15/26 03:54:57.299979 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:57.299982 validate signed message failed.
+[prime_3] 12/15/26 03:54:57.299984 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:57.299987 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:57.299990 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:57.301484 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:54:57.301498   sig client failed 46
+[prime_3] 12/15/26 03:54:57.301501 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:57.301504 validate signed message failed.
+[prime_3] 12/15/26 03:54:57.301507 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:57.301511 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:57.301514 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:59.300803 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:54:59.300825   sig client failed 46
+[prime_3] 12/15/26 03:54:59.300829 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:59.300832 validate signed message failed.
+[prime_3] 12/15/26 03:54:59.300834 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:59.300837 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:59.300844 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:54:59.301257 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:54:59.301270   sig client failed 46
+[prime_3] 12/15/26 03:54:59.301272 validate failure: invalid signature
+[prime_3] 12/15/26 03:54:59.301275 validate signed message failed.
+[prime_3] 12/15/26 03:54:59.301278 event 0 of po-request invalid
+[prime_3] 12/15/26 03:54:59.301280 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:54:59.301305 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:01.300361 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:01.300388   sig client failed 46
+[prime_3] 12/15/26 03:55:01.300391 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:01.300394 validate signed message failed.
+[prime_3] 12/15/26 03:55:01.300397 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:01.300399 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:01.300402 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:01.301024 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:01.301036   sig client failed 46
+[prime_3] 12/15/26 03:55:01.301039 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:01.301042 validate signed message failed.
+[prime_3] 12/15/26 03:55:01.301044 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:01.301047 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:01.301049 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:03.300891 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:03.300916   sig client failed 46
+[prime_3] 12/15/26 03:55:03.300926 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:03.300929 validate signed message failed.
+[prime_3] 12/15/26 03:55:03.300932 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:03.300937 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:03.300940 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:03.303064 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:03.303214   sig client failed 46
+[prime_3] 12/15/26 03:55:03.303220 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:03.303223 validate signed message failed.
+[prime_3] 12/15/26 03:55:03.303227 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:03.303230 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:03.303233 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:05.301228 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:05.301256   sig client failed 46
+[prime_3] 12/15/26 03:55:05.301259 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:05.301262 validate signed message failed.
+[prime_3] 12/15/26 03:55:05.301265 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:05.301268 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:05.301270 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:05.303441 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:05.303457   sig client failed 46
+[prime_3] 12/15/26 03:55:05.303460 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:05.303463 validate signed message failed.
+[prime_3] 12/15/26 03:55:05.303467 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:05.303471 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:05.303474 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:07.302001 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:07.302083   sig client failed 46
+[prime_3] 12/15/26 03:55:07.302097 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:07.302126 validate signed message failed.
+[prime_3] 12/15/26 03:55:07.302136 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:07.302193 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:07.302198 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:07.302907 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:07.302956   sig client failed 46
+[prime_3] 12/15/26 03:55:07.302982 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:07.303010 validate signed message failed.
+[prime_3] 12/15/26 03:55:07.303037 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:07.303064 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:07.303097 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:09.302637 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:09.302676   sig client failed 46
+[prime_3] 12/15/26 03:55:09.302679 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:09.302682 validate signed message failed.
+[prime_3] 12/15/26 03:55:09.302685 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:09.302688 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:09.302691 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:09.304507 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:09.304527   sig client failed 46
+[prime_3] 12/15/26 03:55:09.304530 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:09.304533 validate signed message failed.
+[prime_3] 12/15/26 03:55:09.304536 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:09.304538 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:09.304544 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:09.308509 process_rtt_pong: bad dest of pong 14417923
+[prime_3] 12/15/26 03:55:11.302705 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:11.302731   sig client failed 46
+[prime_3] 12/15/26 03:55:11.302734 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:11.302737 validate signed message failed.
+[prime_3] 12/15/26 03:55:11.302739 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:11.302742 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:11.302745 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:11.304020 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:11.304036   sig client failed 46
+[prime_3] 12/15/26 03:55:11.304039 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:11.304042 validate signed message failed.
+[prime_3] 12/15/26 03:55:11.304044 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:11.304047 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:11.304050 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:13.303092 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:13.303192   sig client failed 46
+[prime_3] 12/15/26 03:55:13.303199 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:13.303202 validate signed message failed.
+[prime_3] 12/15/26 03:55:13.303204 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:13.303207 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:13.303210 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:13.305073 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:13.305134   sig client failed 46
+[prime_3] 12/15/26 03:55:13.305145 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:13.305186 validate signed message failed.
+[prime_3] 12/15/26 03:55:13.305196 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:13.305206 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:13.305231 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:13.809214 process_rtt_pong: bad dest of pong 4063235
+[prime_3] 12/15/26 03:55:15.303634 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:15.303654   sig client failed 46
+[prime_3] 12/15/26 03:55:15.303657 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:15.303660 validate signed message failed.
+[prime_3] 12/15/26 03:55:15.303662 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:15.303665 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:15.303668 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:15.305696 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:15.305752   sig client failed 46
+[prime_3] 12/15/26 03:55:15.305757 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:15.305760 validate signed message failed.
+[prime_3] 12/15/26 03:55:15.305762 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:15.305765 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:15.305768 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:17.304089 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:17.304128   sig client failed 46
+[prime_3] 12/15/26 03:55:17.304132 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:17.304135 validate signed message failed.
+[prime_3] 12/15/26 03:55:17.304138 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:17.304141 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:17.304155 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:17.305090 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:17.305129   sig client failed 46
+[prime_3] 12/15/26 03:55:17.305134 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:17.305140 validate signed message failed.
+[prime_3] 12/15/26 03:55:17.305142 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:17.305145 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:17.305148 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:19.304771 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:19.304797   sig client failed 46
+[prime_3] 12/15/26 03:55:19.304800 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:19.304803 validate signed message failed.
+[prime_3] 12/15/26 03:55:19.304806 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:19.304808 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:19.304811 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:19.305760 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:19.305823   sig client failed 46
+[prime_3] 12/15/26 03:55:19.305853 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:19.305885 validate signed message failed.
+[prime_3] 12/15/26 03:55:19.305923 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:19.305954 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:19.305988 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:21.305425 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:21.305460   sig client failed 46
+[prime_3] 12/15/26 03:55:21.305464 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:21.305467 validate signed message failed.
+[prime_3] 12/15/26 03:55:21.305469 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:21.305472 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:21.305475 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:21.306426 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:21.306491   sig client failed 46
+[prime_3] 12/15/26 03:55:21.306496 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:21.306499 validate signed message failed.
+[prime_3] 12/15/26 03:55:21.306504 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:21.306507 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:21.306509 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:22.810480 process_rtt_pong: bad dest of pong 788529155
+[prime_3] 12/15/26 03:55:23.057107 rsa_openssl_verify: verification failed. machine number = 2. 
+[prime_3] 12/15/26 03:55:23.057355   sig server failed 3 2
+[prime_3] 12/15/26 03:55:23.057365 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:23.057368 validate signed message failed.
+[prime_3] 12/15/26 03:55:23.057371 validate failure: invalid po-aru in pre-prepare
+[prime_3] 12/15/26 03:55:23.057374 validate failed for type pre_prepare from 1
+[prime_3] 12/15/26 03:55:23.095717 leader suspicious: tat_leader 0.049408 > tat_acceptable 0.040000
+[prime_3] 12/15/26 03:55:23.095730 timestamp sec=1797306923
+[prime_3] 12/15/26 03:55:23.096698 ready for view change: 2f+k+1 new_leader view=2
+[prime_3] 12/15/26 03:55:23.096710 timestamp sec=1797306923
+[prime_3] 12/15/26 03:55:23.101712 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 2, 0, 41, 0]
+[prime_3] 12/15/26 03:55:23.102753 process_rtt_pong: pong (12976129) for ping that expired from 1.
+[prime_3] 12/15/26 03:55:23.103980 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 2, 0, 41, 0]
+[prime_3] 12/15/26 03:55:23.104203 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 2, 0, 41, 0]
+[prime_3] 12/15/26 03:55:23.104461 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 2, 0, 41, 0]
+[prime_3] 12/15/26 03:55:23.113620     finished view change - now in view 2
+[prime_3] 12/15/26 03:55:23.113644 view_process_replay_commit. from 1. correct view (2), but done with vc
+[prime_3] 12/15/26 03:55:23.307028 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:23.307048   sig client failed 46
+[prime_3] 12/15/26 03:55:23.307057 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:23.307060 validate signed message failed.
+[prime_3] 12/15/26 03:55:23.307066 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:23.307069 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:23.307078 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:23.307262 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:23.307268   sig client failed 46
+[prime_3] 12/15/26 03:55:23.307271 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:23.307274 validate signed message failed.
+[prime_3] 12/15/26 03:55:23.307276 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:23.307279 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:23.307281 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:25.306893 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:25.306925   sig client failed 46
+[prime_3] 12/15/26 03:55:25.306929 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:25.306932 validate signed message failed.
+[prime_3] 12/15/26 03:55:25.306934 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:25.306937 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:25.306940 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:25.307525 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:25.307541   sig client failed 46
+[prime_3] 12/15/26 03:55:25.307545 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:25.307547 validate signed message failed.
+[prime_3] 12/15/26 03:55:25.307550 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:25.307552 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:25.307555 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:27.307154 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:27.307175   sig client failed 46
+[prime_3] 12/15/26 03:55:27.307179 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:27.307181 validate signed message failed.
+[prime_3] 12/15/26 03:55:27.307185 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:27.307188 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:27.307191 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:27.308564 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:27.308581   sig client failed 46
+[prime_3] 12/15/26 03:55:27.308584 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:27.308587 validate signed message failed.
+[prime_3] 12/15/26 03:55:27.308590 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:27.308595 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:27.308598 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:29.039011 digest error (update_cum_aru: 1797306877 81 1 2)
+[prime_3] 12/15/26 03:55:29.039038 digest error (update_cum_aru: 1797306877 81 1 2)
+[prime_3] 12/15/26 03:55:29.040443 digest error (update_cum_aru: 1797306877 81 1 2)
+[prime_3] 12/15/26 03:55:29.307570 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:29.307593   sig client failed 46
+[prime_3] 12/15/26 03:55:29.307596 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:29.307599 validate signed message failed.
+[prime_3] 12/15/26 03:55:29.307601 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:29.307604 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:29.307607 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:29.308488 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:29.308500   sig client failed 46
+[prime_3] 12/15/26 03:55:29.308503 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:29.308506 validate signed message failed.
+[prime_3] 12/15/26 03:55:29.308509 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:29.308514 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:29.308517 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:31.308434 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:31.308460   sig client failed 46
+[prime_3] 12/15/26 03:55:31.308466 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:31.308469 validate signed message failed.
+[prime_3] 12/15/26 03:55:31.308472 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:31.308474 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:31.308477 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:31.311073 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:31.311085   sig client failed 46
+[prime_3] 12/15/26 03:55:31.311088 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:31.311100 validate signed message failed.
+[prime_3] 12/15/26 03:55:31.311103 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:31.311105 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:31.311111 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:33.309188 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:33.309205   sig client failed 46
+[prime_3] 12/15/26 03:55:33.309209 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:33.309212 validate signed message failed.
+[prime_3] 12/15/26 03:55:33.309215 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:33.309218 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:33.309220 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:33.310077 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:33.310089   sig client failed 46
+[prime_3] 12/15/26 03:55:33.310092 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:33.310095 validate signed message failed.
+[prime_3] 12/15/26 03:55:33.310098 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:33.310103 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:33.310106 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:35.309741 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:35.309845   sig client failed 46
+[prime_3] 12/15/26 03:55:35.309852 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:35.309855 validate signed message failed.
+[prime_3] 12/15/26 03:55:35.309857 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:35.309860 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:35.309863 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:35.311729 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:35.311823   sig client failed 46
+[prime_3] 12/15/26 03:55:35.311930 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:35.311946 validate signed message failed.
+[prime_3] 12/15/26 03:55:35.312035 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:35.312041 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:35.312044 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:37.309997 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:37.310034   sig client failed 46
+[prime_3] 12/15/26 03:55:37.310037 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:37.310040 validate signed message failed.
+[prime_3] 12/15/26 03:55:37.310043 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:37.310046 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:37.310049 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:37.310865 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:37.310878   sig client failed 46
+[prime_3] 12/15/26 03:55:37.310881 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:37.310884 validate signed message failed.
+[prime_3] 12/15/26 03:55:37.310887 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:37.310889 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:37.310892 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:39.310597 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:39.310623   sig client failed 46
+[prime_3] 12/15/26 03:55:39.310627 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:39.310629 validate signed message failed.
+[prime_3] 12/15/26 03:55:39.310632 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:39.310635 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:39.310637 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:39.311526 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:39.311548   sig client failed 46
+[prime_3] 12/15/26 03:55:39.311600 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:39.311610 validate signed message failed.
+[prime_3] 12/15/26 03:55:39.311619 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:39.311628 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:39.311637 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:41.311017 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:41.311056   sig client failed 46
+[prime_3] 12/15/26 03:55:41.311060 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:41.311063 validate signed message failed.
+[prime_3] 12/15/26 03:55:41.311075 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:41.311078 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:41.311080 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:41.312884 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:41.312925   sig client failed 46
+[prime_3] 12/15/26 03:55:41.312929 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:41.312932 validate signed message failed.
+[prime_3] 12/15/26 03:55:41.312935 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:41.312938 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:41.312941 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:42.103418 process_rtt_pong: pong (2752551) for ping that expired from 1.
+[prime_3] 12/15/26 03:55:42.104800 process_rtt_measure: bad dest of pong 436207619
+[prime_3] 12/15/26 03:55:43.311867 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:43.312052   sig client failed 46
+[prime_3] 12/15/26 03:55:43.312059 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:43.312062 validate signed message failed.
+[prime_3] 12/15/26 03:55:43.312065 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:43.312067 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:43.312070 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:43.312501 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:43.312513   sig client failed 46
+[prime_3] 12/15/26 03:55:43.312516 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:43.312519 validate signed message failed.
+[prime_3] 12/15/26 03:55:43.312521 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:43.312524 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:43.312527 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:45.103777 process_rtt_pong: pong (5) for ping that expired from 1.
+[prime_3] 12/15/26 03:55:45.312009 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:45.312045   sig client failed 46
+[prime_3] 12/15/26 03:55:45.312049 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:45.312166 validate signed message failed.
+[prime_3] 12/15/26 03:55:45.312174 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:45.312177 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:45.312180 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:45.313172 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:45.313177   sig client failed 46
+[prime_3] 12/15/26 03:55:45.313179 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:45.313182 validate signed message failed.
+[prime_3] 12/15/26 03:55:45.313184 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:45.313187 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:45.313192 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:47.312937 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:47.312965   sig client failed 46
+[prime_3] 12/15/26 03:55:47.312969 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:47.312972 validate signed message failed.
+[prime_3] 12/15/26 03:55:47.312974 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:47.312977 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:47.312980 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:47.314396 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:47.314412   sig client failed 46
+[prime_3] 12/15/26 03:55:47.314415 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:47.314418 validate signed message failed.
+[prime_3] 12/15/26 03:55:47.314420 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:47.314423 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:47.314428 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:49.313422 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:49.313487   sig client failed 46
+[prime_3] 12/15/26 03:55:49.313492 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:49.313495 validate signed message failed.
+[prime_3] 12/15/26 03:55:49.313497 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:49.313500 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:49.313503 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:49.314702 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:49.314729   sig client failed 46
+[prime_3] 12/15/26 03:55:49.314733 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:49.314735 validate signed message failed.
+[prime_3] 12/15/26 03:55:49.314738 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:49.314741 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:49.314743 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:51.314390 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:51.314417   sig client failed 46
+[prime_3] 12/15/26 03:55:51.314421 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:51.314423 validate signed message failed.
+[prime_3] 12/15/26 03:55:51.314426 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:51.314429 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:51.314432 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:51.315621 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:51.315636   sig client failed 46
+[prime_3] 12/15/26 03:55:51.315640 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:51.315643 validate signed message failed.
+[prime_3] 12/15/26 03:55:51.315645 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:51.315648 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:51.315651 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:53.314643 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:53.314669   sig client failed 46
+[prime_3] 12/15/26 03:55:53.314672 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:53.314675 validate signed message failed.
+[prime_3] 12/15/26 03:55:53.314678 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:53.314681 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:53.314683 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:53.315958 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:53.316012   sig client failed 46
+[prime_3] 12/15/26 03:55:53.316016 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:53.316019 validate signed message failed.
+[prime_3] 12/15/26 03:55:53.316022 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:53.316025 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:53.316027 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:55.315655 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:55.315745   sig client failed 46
+[prime_3] 12/15/26 03:55:55.315751 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:55.315754 validate signed message failed.
+[prime_3] 12/15/26 03:55:55.315757 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:55.315759 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:55.315762 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:55.317975 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:55.318056   sig client failed 46
+[prime_3] 12/15/26 03:55:55.318107 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:55.318168 validate signed message failed.
+[prime_3] 12/15/26 03:55:55.318174 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:55.318177 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:55.318180 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:57.316108 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:57.316308   sig client failed 46
+[prime_3] 12/15/26 03:55:57.316328 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:57.316413 validate signed message failed.
+[prime_3] 12/15/26 03:55:57.316478 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:57.316554 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:57.316568 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:57.317433 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:57.317530   sig client failed 46
+[prime_3] 12/15/26 03:55:57.317579 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:57.317591 validate signed message failed.
+[prime_3] 12/15/26 03:55:57.317641 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:57.317660 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:57.317670 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:59.316485 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:55:59.316531   sig client failed 46
+[prime_3] 12/15/26 03:55:59.316535 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:59.316538 validate signed message failed.
+[prime_3] 12/15/26 03:55:59.316540 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:59.316543 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:59.316546 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:55:59.317540 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:55:59.317555   sig client failed 46
+[prime_3] 12/15/26 03:55:59.317558 validate failure: invalid signature
+[prime_3] 12/15/26 03:55:59.317560 validate signed message failed.
+[prime_3] 12/15/26 03:55:59.317563 event 0 of po-request invalid
+[prime_3] 12/15/26 03:55:59.317566 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:55:59.317568 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:01.317411 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:01.317435   sig client failed 46
+[prime_3] 12/15/26 03:56:01.317438 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:01.317441 validate signed message failed.
+[prime_3] 12/15/26 03:56:01.317444 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:01.317449 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:01.317452 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:01.319001 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:01.319022   sig client failed 46
+[prime_3] 12/15/26 03:56:01.319026 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:01.319028 validate signed message failed.
+[prime_3] 12/15/26 03:56:01.319031 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:01.319034 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:01.319036 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:03.318635 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:03.318660   sig client failed 46
+[prime_3] 12/15/26 03:56:03.318664 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:03.318667 validate signed message failed.
+[prime_3] 12/15/26 03:56:03.318669 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:03.318672 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:03.318675 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:03.319779 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:03.319790   sig client failed 46
+[prime_3] 12/15/26 03:56:03.319793 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:03.319796 validate signed message failed.
+[prime_3] 12/15/26 03:56:03.319801 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:03.319804 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:03.319807 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:03.607907 process_rtt_measure: bad dest of pong 193
+[prime_3] 12/15/26 03:56:05.108411 process_rtt_measure: bad dest of pong 11796483
+[prime_3] 12/15/26 03:56:05.319066 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:05.319096   sig client failed 46
+[prime_3] 12/15/26 03:56:05.319101 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:05.319103 validate signed message failed.
+[prime_3] 12/15/26 03:56:05.319106 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:05.319109 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:05.319112 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:05.319943 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:05.319955   sig client failed 46
+[prime_3] 12/15/26 03:56:05.319958 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:05.319961 validate signed message failed.
+[prime_3] 12/15/26 03:56:05.319964 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:05.319966 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:05.319969 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:07.319474 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:07.319506   sig client failed 46
+[prime_3] 12/15/26 03:56:07.319510 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:07.319513 validate signed message failed.
+[prime_3] 12/15/26 03:56:07.319516 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:07.319518 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:07.319521 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:07.320786 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:07.320808   sig client failed 46
+[prime_3] 12/15/26 03:56:07.320811 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:07.320814 validate signed message failed.
+[prime_3] 12/15/26 03:56:07.320816 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:07.320820 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:07.320825 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:07.606482 process_rtt_pong: bad dest of pong 2686979
+[prime_3] 12/15/26 03:56:09.319824 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:09.319852   sig client failed 46
+[prime_3] 12/15/26 03:56:09.319865 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:09.319868 validate signed message failed.
+[prime_3] 12/15/26 03:56:09.319871 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:09.319874 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:09.319877 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:09.320755 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:09.320864   sig client failed 46
+[prime_3] 12/15/26 03:56:09.320927 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:09.320932 validate signed message failed.
+[prime_3] 12/15/26 03:56:09.320935 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:09.320937 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:09.320940 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:11.320416 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:11.320516   sig client failed 46
+[prime_3] 12/15/26 03:56:11.320547 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:11.320576 validate signed message failed.
+[prime_3] 12/15/26 03:56:11.320603 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:11.320630 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:11.320662 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:11.321133 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:11.321151   sig client failed 46
+[prime_3] 12/15/26 03:56:11.321185 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:11.321188 validate signed message failed.
+[prime_3] 12/15/26 03:56:11.321190 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:11.321193 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:11.321195 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:13.320579 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:13.320619   sig client failed 46
+[prime_3] 12/15/26 03:56:13.320624 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:13.320626 validate signed message failed.
+[prime_3] 12/15/26 03:56:13.320629 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:13.320632 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:13.320635 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:13.321484 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:13.321540   sig client failed 46
+[prime_3] 12/15/26 03:56:13.321548 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:13.321551 validate signed message failed.
+[prime_3] 12/15/26 03:56:13.321553 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:13.321556 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:13.321559 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:15.321819 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:15.321843   sig client failed 46
+[prime_3] 12/15/26 03:56:15.321847 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:15.321850 validate signed message failed.
+[prime_3] 12/15/26 03:56:15.321852 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:15.321865 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:15.321868 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:15.323211 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:15.323225   sig client failed 46
+[prime_3] 12/15/26 03:56:15.323228 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:15.323230 validate signed message failed.
+[prime_3] 12/15/26 03:56:15.323235 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:15.323238 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:15.323241 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:16.082999 commit didn't match pre-prepare
+[prime_3] 12/15/26 03:56:16.083229 commit didn't match pre-prepare
+[prime_3] 12/15/26 03:56:16.083284 commit didn't match pre-prepare while moving commit certificate.
+[prime_3] 12/15/26 03:56:17.322805 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:17.322831   sig client failed 46
+[prime_3] 12/15/26 03:56:17.322834 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:17.322840 validate signed message failed.
+[prime_3] 12/15/26 03:56:17.322843 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:17.322846 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:17.322848 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:17.323639 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:17.323654   sig client failed 46
+[prime_3] 12/15/26 03:56:17.323657 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:17.323680 validate signed message failed.
+[prime_3] 12/15/26 03:56:17.323684 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:17.323690 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:17.323693 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:19.323132 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:19.323218   sig client failed 46
+[prime_3] 12/15/26 03:56:19.323223 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:19.323226 validate signed message failed.
+[prime_3] 12/15/26 03:56:19.323229 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:19.323232 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:19.323235 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:19.324045 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:19.324095   sig client failed 46
+[prime_3] 12/15/26 03:56:19.324099 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:19.324102 validate signed message failed.
+[prime_3] 12/15/26 03:56:19.324105 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:19.324107 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:19.324110 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:21.323471 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:21.323618   sig client failed 46
+[prime_3] 12/15/26 03:56:21.323625 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:21.323628 validate signed message failed.
+[prime_3] 12/15/26 03:56:21.323700 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:21.323704 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:21.323707 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:21.324897 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:21.325076   sig client failed 46
+[prime_3] 12/15/26 03:56:21.325128 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:21.325157 validate signed message failed.
+[prime_3] 12/15/26 03:56:21.325167 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:21.325210 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:21.325214 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:23.323770 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:23.323804   sig client failed 46
+[prime_3] 12/15/26 03:56:23.323808 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:23.323811 validate signed message failed.
+[prime_3] 12/15/26 03:56:23.323813 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:23.323816 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:23.323819 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:23.325502 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:23.325518   sig client failed 46
+[prime_3] 12/15/26 03:56:23.325521 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:23.325524 validate signed message failed.
+[prime_3] 12/15/26 03:56:23.325527 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:23.325530 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:23.325532 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:25.324443 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:25.324474   sig client failed 46
+[prime_3] 12/15/26 03:56:25.324478 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:25.324480 validate signed message failed.
+[prime_3] 12/15/26 03:56:25.324483 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:25.324494 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:25.324497 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:25.326047 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:25.326061   sig client failed 46
+[prime_3] 12/15/26 03:56:25.326064 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:25.326067 validate signed message failed.
+[prime_3] 12/15/26 03:56:25.326070 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:25.326074 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:25.326077 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:26.072267 digest error (update_cum_aru: 1797306877 195 1 2)
+[prime_3] 12/15/26 03:56:26.073899 digest error (update_cum_aru: 1797306877 195 1 2)
+[prime_3] 12/15/26 03:56:26.073914 digest error (update_cum_aru: 1797306877 195 1 2)
+[prime_3] 12/15/26 03:56:26.074242 digest error (update_cum_aru: 1797306877 195 1 2)
+[prime_3] 12/15/26 03:56:27.324942 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_3] 12/15/26 03:56:27.324967   sig client failed 46
+[prime_3] 12/15/26 03:56:27.324971 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:27.324973 validate signed message failed.
+[prime_3] 12/15/26 03:56:27.324976 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:27.324979 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:27.324982 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:27.326474 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_3] 12/15/26 03:56:27.326508   sig client failed 46
+[prime_3] 12/15/26 03:56:27.326512 validate failure: invalid signature
+[prime_3] 12/15/26 03:56:27.326514 validate signed message failed.
+[prime_3] 12/15/26 03:56:27.326517 event 0 of po-request invalid
+[prime_3] 12/15/26 03:56:27.326521 validate failure: invalid update in po-request
+[prime_3] 12/15/26 03:56:27.326525 validate failed for type po_request from 1
+[prime_3] 12/15/26 03:56:28.108643 process_rtt_pong: bad dest of pong -754974717
+

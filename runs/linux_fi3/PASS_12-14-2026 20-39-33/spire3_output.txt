@@ -1,0 +1,846 @@
+[spines_ext_3] /===========================================================================\
+[spines_ext_3] | spines                                                                    |
+[spines_ext_3] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_ext_3] | all rights reserved.                                                      |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | spines is licensed under the spines open-source license.                  |
+[spines_ext_3] | you may only use this software in compliance with the license.            |
+[spines_ext_3] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | creators:                                                                 |
+[spines_ext_3] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_ext_3] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_ext_3] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_ext_3] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_ext_3] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_ext_3] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | major contributors:                                                       |
+[spines_ext_3] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_ext_3] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_ext_3] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | contributors:                                                             |
+[spines_ext_3] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_3] | contact: spines@spines.org                                                |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | version 5.7, built february 29, 2024                                      |
+[spines_ext_3] |                                                                           |
+[spines_ext_3] | this product uses software developed by spread concepts llc for use       |
+[spines_ext_3] | in the spread toolkit. for more information about spread,                 |
+[spines_ext_3] | see http://www.spread.org                                                 |
+[spines_ext_3] \===========================================================================/
+[spines_ext_3] 
+[spines_ext_3] 12/15/26 01:37:37.848087 init_my_node: local identifier = 192.168.101.103
+[spines_ext_3] 12/15/26 01:37:37.848143 conf_load_conf_file: using file: spines_ext.conf
+[spines_ext_3] 12/15/26 01:37:37.848175 conf_set_it_crypto: changed crypto to true
+[spines_ext_3] 12/15/26 01:37:37.848198 conf_set_rr_crypto: changed crypto to false
+[spines_ext_3] degree = 5
+[spines_ext_3] ngbr[1] = (1,192.168.101.101)
+[spines_ext_3] ngbr[2] = (2,192.168.101.102)
+[spines_ext_3] ngbr[3] = (4,192.168.101.104)
+[spines_ext_3] ngbr[4] = (5,192.168.101.107)
+[spines_ext_3] ngbr[5] = (6,192.168.101.108)
+[spines_int_3] /===========================================================================\
+[spines_int_3] | spines                                                                    |
+[spines_int_3] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_3] | all rights reserved.                                                      |
+[spines_int_3] |                                                                           |
+[spines_int_3] | spines is licensed under the spines open-source license.                  |
+[spines_int_3] | you may only use this software in compliance with the license.            |
+[spines_int_3] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_int_3] |                                                                           |
+[spines_int_3] | creators:                                                                 |
+[spines_int_3] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_int_3] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_int_3] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_int_3] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_int_3] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_3] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_int_3] |                                                                           |
+[spines_int_3] | major contributors:                                                       |
+[spines_int_3] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_int_3] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_int_3] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_int_3] |                                                                           |
+[spines_int_3] | contributors:                                                             |
+[spines_int_3] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_int_3] |                                                                           |
+[spines_int_3] |                                                                           |
+[spines_int_3] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_int_3] | contact: spines@spines.org                                                |
+[spines_int_3] |                                                                           |
+[spines_int_3] | version 5.7, built february 29, 2024                                      |
+[spines_int_3] |                                                                           |
+[spines_int_3] | this product uses software developed by spread concepts llc for use       |
+[spines_int_3] | in the spread toolkit. for more information about spread,                 |
+[spines_int_3] | see http://www.spread.org                                                 |
+[spines_int_3] \===========================================================================/
+[spines_int_3] 
+[spines_int_3] 12/15/26 01:37:37.847219 init_my_node: local identifier = 192.168.101.103
+[spines_int_3] 12/15/26 01:37:37.847277 conf_load_conf_file: using file: spines_int.conf
+[spines_int_3] 12/15/26 01:37:37.847308 conf_set_it_crypto: changed crypto to true
+[spines_int_3] 12/15/26 01:37:37.847332 conf_set_rr_crypto: changed crypto to false
+[spines_int_3] degree = 3
+[spines_int_3] ngbr[1] = (1,192.168.101.101)
+[spines_int_3] ngbr[2] = (2,192.168.101.102)
+[spines_int_3] ngbr[3] = (4,192.168.101.104)
+[spines_ext_3] 12/15/26 01:37:37.853545 create_node(): node 192.168.101.103 created
+[spines_ext_3] 12/15/26 01:37:37.854053 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_ext_3] 12/15/26 01:37:37.854067 create_node(): node 192.168.101.101 created
+[spines_ext_3] 12/15/26 01:37:37.854071 create_node(): node 192.168.101.102 created
+[spines_ext_3] 12/15/26 01:37:37.854075 create_node(): node 192.168.101.104 created
+[spines_ext_3] 12/15/26 01:37:37.854078 create_node(): node 192.168.101.107 created
+[spines_ext_3] 12/15/26 01:37:37.854081 create_node(): node 192.168.101.108 created
+[spines_ext_3] 12/15/26 01:37:37.854088 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 01:37:37.854092 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_ext_3] 12/15/26 01:37:37.854096 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 01:37:37.854100 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_ext_3] 12/15/26 01:37:37.854103 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 01:37:37.854107 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_ext_3] 12/15/26 01:37:37.854110 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 01:37:37.854114 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+[spines_ext_3] 12/15/26 01:37:37.854117 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 01:37:37.854122 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+[spines_ext_3] 12/15/26 01:37:37.854126 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 01:37:37.854130 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 01:37:37.854133 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 01:37:37.854137 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 01:37:37.854141 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 01:37:37.854144 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 01:37:37.854148 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 01:37:37.854151 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+[spines_ext_3] 12/15/26 01:37:37.854155 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 01:37:37.854159 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 01:37:37.854162 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 01:37:37.854166 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 01:37:37.854169 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 01:37:37.854173 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+[spines_ext_3] 12/15/26 01:37:37.854176 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+[spines_ext_3] 12/15/26 01:37:37.854180 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 01:37:37.854183 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+[spines_ext_3] 12/15/26 01:37:37.854187 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+[spines_ext_3] 12/15/26 01:37:37.854234 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:37.854243 create_network_leg: edge = (192.168.101.103 -> 192.168.101.101); local iid = 192.168.101.103; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:37.854291 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:37.854295 create_network_leg: edge = (192.168.101.103 -> 192.168.101.102); local iid = 192.168.101.103; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:37.854342 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_ext_3] 12/15/26 01:37:37.854347 create_network_leg: edge = (192.168.101.103 -> 192.168.101.104); local iid = 192.168.101.103; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_int_3] 12/15/26 01:37:37.855413 create_node(): node 192.168.101.103 created
+[spines_ext_3] 12/15/26 01:37:37.854393 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:37.854398 create_network_leg: edge = (192.168.101.103 -> 192.168.101.107); local iid = 192.168.101.103; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:37.854441 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:37.854446 create_network_leg: edge = (192.168.101.103 -> 192.168.101.108); local iid = 192.168.101.103; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:37.854459 routes: f-w compute time was 7 (us)
+[spines_ext_3] 
+[spines_ext_3] 12/15/26 01:37:37.854463 192.168.101.104 no route!!!
+[spines_ext_3] 12/15/26 01:37:37.854466 192.168.101.103 local node
+[spines_ext_3] 12/15/26 01:37:37.854469 192.168.101.101 no route!!!
+[spines_ext_3] 12/15/26 01:37:37.854472 192.168.101.107 no route!!!
+[spines_ext_3] 12/15/26 01:37:37.854476 192.168.101.102 no route!!!
+[spines_ext_3] 12/15/26 01:37:37.854485 192.168.101.108 no route!!!
+[spines_ext_3] 12/15/26 01:37:37.854488 
+[spines_ext_3] 
+[spines_ext_3] 12/15/26 01:37:37.854595 key exchange!! lk = 40a31bc0
+[spines_ext_3] 12/15/26 01:37:37.855628 key exchange!! lk = 40b0afc0
+[spines_ext_3] 12/15/26 01:37:37.856444 key exchange!! lk = 40b0b320
+[spines_ext_3] 12/15/26 01:37:37.857070 key exchange!! lk = 40b0a9a0
+[spines_ext_3] 12/15/26 01:37:37.857692 key exchange!! lk = 40b0b200
+[spines_int_3] 12/15/26 01:37:37.856047 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_int_3] 12/15/26 01:37:37.856065 create_node(): node 192.168.101.101 created
+[spines_int_3] 12/15/26 01:37:37.856070 create_node(): node 192.168.101.102 created
+[spines_int_3] 12/15/26 01:37:37.856074 create_node(): node 192.168.101.104 created
+[spines_int_3] 12/15/26 01:37:37.856078 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_int_3] 12/15/26 01:37:37.856082 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 01:37:37.856086 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_int_3] 12/15/26 01:37:37.856093 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 01:37:37.856097 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_int_3] 12/15/26 01:37:37.856101 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_int_3] 12/15/26 01:37:37.856104 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_int_3] 12/15/26 01:37:37.856107 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_int_3] 12/15/26 01:37:37.856111 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_int_3] 12/15/26 01:37:37.856114 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_int_3] 12/15/26 01:37:37.856118 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_int_3] 12/15/26 01:37:37.856121 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_int_3] 12/15/26 01:37:37.856170 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_int_3] 12/15/26 01:37:37.856175 create_network_leg: edge = (192.168.101.103 -> 192.168.101.101); local iid = 192.168.101.103; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_int_3] 12/15/26 01:37:37.856226 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_int_3] 12/15/26 01:37:37.856232 create_network_leg: edge = (192.168.101.103 -> 192.168.101.102); local iid = 192.168.101.103; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_int_3] 12/15/26 01:37:37.856280 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_int_3] 12/15/26 01:37:37.856285 create_network_leg: edge = (192.168.101.103 -> 192.168.101.104); local iid = 192.168.101.103; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_int_3] 12/15/26 01:37:37.856295 routes: f-w compute time was 5 (us)
+[spines_int_3] 
+[spines_int_3] 12/15/26 01:37:37.856298 192.168.101.104 no route!!!
+[spines_int_3] 12/15/26 01:37:37.856302 192.168.101.103 local node
+[spines_int_3] 12/15/26 01:37:37.856305 192.168.101.101 no route!!!
+[spines_int_3] 12/15/26 01:37:37.856308 192.168.101.102 no route!!!
+[spines_int_3] 12/15/26 01:37:37.856311 
+[spines_int_3] 
+[spines_int_3] 12/15/26 01:37:37.856382 key exchange!! lk = 18aad960
+[spines_ext_3] 12/15/26 01:37:37.860078 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_int_3] 12/15/26 01:37:37.862043 key exchange!! lk = 18b4d5a0
+[spines_int_3] 12/15/26 01:37:37.862934 key exchange!! lk = 18b4d900
+[spines_int_3] 12/15/26 01:37:37.864747 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_int_3] 12/15/26 01:37:37.970587 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:37.970614 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:37.971970 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:37.971990 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:37.972778 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 01:37:37.972786 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:37.975093 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 01:37:37.975113 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:37.975122 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:37.975126 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:37.976451 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:37.976466 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:37.976781 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:37.976797 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.070675 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.070703 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.072036 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.072049 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.072871 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 01:37:38.072880 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.074961 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 01:37:38.074983 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.075114 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.075120 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.076070 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.076077 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.076917 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.076923 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.170328 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.170358 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.170752 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.170761 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.171738 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.171749 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.172113 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.172123 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.172468 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 01:37:38.172478 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.172954 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 01:37:38.172963 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.174593 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 01:37:38.174610 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.174618 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.174622 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.175038 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 01:37:38.175049 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.175113 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.175117 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.175695 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.175716 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.176178 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.176191 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.176513 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.176533 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.176997 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, strip_size = 1024: remaining bytes (1004) != data_len (47600) + ack_len (63704)! dropping!
+[spines_int_3] 12/15/26 01:37:38.270914 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.270943 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.272253 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.272268 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.273046 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_3] 12/15/26 01:37:38.273060 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.275139 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_3] 12/15/26 01:37:38.275161 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.275203 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.275207 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.276254 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.276265 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.277034 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.277043 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.278444 updating incarnation stored for 192.168.101.104
+[spines_int_3] 12/15/26 01:37:38.278464 *** initiating state transfer to 192.168.101.104 ***
+[spines_ext_3] 12/15/26 01:37:38.287393 updating incarnation stored for 192.168.101.104
+[spines_ext_3] 12/15/26 01:37:38.287408 *** initiating state transfer to 192.168.101.104 ***
+[spines_int_3] 12/15/26 01:37:38.289256 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.289271 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.289549 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.289566 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.289573 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, strip_size = 1024: remaining bytes (1004) != data_len (37228) + ack_len (44932)! dropping!
+[spines_int_3] 12/15/26 01:37:38.289578 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.289582 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.289896 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.289915 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.290022 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.290029 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.290201 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.290208 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.290214 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.290218 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.297976 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.297991 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 01:37:38.298006 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.298010 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 01:37:38.298069 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:38.298075 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 01:37:38.298090 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.298093 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_3] 12/15/26 01:37:38.298106 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.298110 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 01:37:38.298122 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.298126 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 01:37:38.298138 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:38.298142 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 01:37:38.298154 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.298157 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_3] 12/15/26 01:37:38.298172 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.298175 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 01:37:38.298187 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.298191 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 01:37:38.298204 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:38.298207 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 01:37:38.298219 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.298223 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_3] 12/15/26 01:37:38.298236 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.298239 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 01:37:38.298252 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.298256 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 01:37:38.298270 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:38.298273 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 01:37:38.298286 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.298289 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_3] 12/15/26 01:37:38.298300 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.298304 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 01:37:38.298316 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.298319 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 01:37:38.298332 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:38.298335 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 01:37:38.298347 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.298351 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_3] 12/15/26 01:37:38.298360 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.298364 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.298377 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.298380 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.298386 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.298389 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.298395 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.298398 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.298404 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.298407 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.298804 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.298814 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.299089 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.299096 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.299250 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.299256 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.299291 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.299294 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.299372 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.299411 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.299774 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.299780 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.300225 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.300235 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.300388 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.300398 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.300651 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.300660 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.300882 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.300914 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.370461 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.370506 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.371836 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.371845 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.372819 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.372871 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.373254 apply_link_status_change: [4,3] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.373274 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.373278 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_int_3] 12/15/26 01:37:38.373405 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.373419 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_int_3] 12/15/26 01:37:38.373436 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.373439 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_int_3] 12/15/26 01:37:38.373455 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.373512 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_int_3] 12/15/26 01:37:38.373705 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.373712 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_int_3] 12/15/26 01:37:38.373730 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.373733 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_int_3] 12/15/26 01:37:38.373749 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.373752 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_int_3] 12/15/26 01:37:38.373770 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.373773 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_int_3] 12/15/26 01:37:38.373785 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.373788 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_int_3] 12/15/26 01:37:38.373804 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.373807 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_int_3] 12/15/26 01:37:38.373816 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.373819 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.374711 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.374733 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.374984 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.375176 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.375189 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 01:37:38.375209 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.375213 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 01:37:38.375226 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:38.375230 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 01:37:38.375242 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.375245 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_ext_3] 12/15/26 01:37:38.375254 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.375257 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.375264 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.375267 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.375273 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.375276 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.375756 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.107!
+[spines_ext_3] 12/15/26 01:37:38.375767 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.107:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.376597 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.376609 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] completed handshake with 1
+[spines_int_3] completed handshake with 4
+[spines_int_3] completed handshake with 2
+[spines_ext_3] completed handshake with 4
+[spines_ext_3] completed handshake with 2
+[spines_ext_3] completed handshake with 1
+[spines_ext_3] completed handshake with 5
+[spines_int_3] 12/15/26 01:37:38.439345 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.439364 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.439477 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.439482 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.439524 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.439528 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.439635 updating incarnation stored for 192.168.101.107
+[spines_ext_3] 12/15/26 01:37:38.439657 *** initiating state transfer to 192.168.101.107 ***
+[spines_int_3] 12/15/26 01:37:38.440273 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.440295 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.440303 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.440306 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.440311 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.440314 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.448052 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.448077 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 12/15/26 01:37:38.448103 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.448107 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 12/15/26 01:37:38.448136 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.448140 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_3] 12/15/26 01:37:38.448175 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.448180 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 12/15/26 01:37:38.448192 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.448196 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 12/15/26 01:37:38.448209 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.448212 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_3] 12/15/26 01:37:38.448229 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.448233 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 12/15/26 01:37:38.448249 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.448253 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 12/15/26 01:37:38.448268 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.448272 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_3] 12/15/26 01:37:38.448283 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.448287 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 12/15/26 01:37:38.448305 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.448308 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 12/15/26 01:37:38.448406 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.448412 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_3] 12/15/26 01:37:38.448723 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.448732 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.448803 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.448808 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.449125 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.449133 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.449229 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.449235 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.449251 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.449254 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.449392 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.449396 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.449524 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.449530 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.449797 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.449805 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.478641 generate_link_status_change for [3,4], status = 2
+[spines_int_3] 12/15/26 01:37:38.478683 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.478702 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.478706 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_int_3] 12/15/26 01:37:38.478726 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.478730 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_int_3] 12/15/26 01:37:38.478810 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.478818 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.478979 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.479013 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.479018 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_int_3] 12/15/26 01:37:38.479033 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.479036 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_int_3] 12/15/26 01:37:38.479380 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.479392 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.479425 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.479430 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.479435 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.479438 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.479576 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.479580 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.479749 apply_link_status_change: [2,4] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.479772 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.479776 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_int_3] 12/15/26 01:37:38.479789 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.479792 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_int_3] 12/15/26 01:37:38.479874 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.481419 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.488040 generate_link_status_change for [3,4], status = 2
+[spines_ext_3] 12/15/26 01:37:38.488067 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.488083 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.488087 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 12/15/26 01:37:38.488095 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.488098 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 12/15/26 01:37:38.488156 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.488161 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_3] 12/15/26 01:37:38.488172 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.488175 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.488181 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.488184 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.488535 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.488569 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.488574 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 12/15/26 01:37:38.488580 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.488584 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 12/15/26 01:37:38.488612 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.488616 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 12/15/26 01:37:38.488623 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.488626 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.488637 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.488646 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.488649 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 12/15/26 01:37:38.488654 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.488657 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 12/15/26 01:37:38.488694 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.488698 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_3] 12/15/26 01:37:38.488706 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.488709 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.488719 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.488722 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.488727 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.488731 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.488741 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.488748 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.488752 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 12/15/26 01:37:38.488765 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.488768 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 12/15/26 01:37:38.488809 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.488814 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_3] 12/15/26 01:37:38.488820 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.488823 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.489645 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.489658 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.522885 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.522920 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.523156 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.523165 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.523227 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.523231 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.523343 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.523348 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_int_3] 12/15/26 01:37:38.523362 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.523366 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_int_3] 12/15/26 01:37:38.523496 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.523500 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_int_3] 12/15/26 01:37:38.523523 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.523527 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_int_3] 12/15/26 01:37:38.523665 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.523669 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_int_3] 12/15/26 01:37:38.523809 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.523813 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_int_3] 12/15/26 01:37:38.523826 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.523829 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_int_3] 12/15/26 01:37:38.523846 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.523849 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_3] 12/15/26 01:37:38.525039 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.525057 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.525061 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.525103 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.525109 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.525116 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.525119 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.525329 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.525338 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_3] 12/15/26 01:37:38.525345 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.525348 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_3] 12/15/26 01:37:38.525404 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.525410 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_int_3] 12/15/26 01:37:38.570613 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.570653 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.571960 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_int_3] 12/15/26 01:37:38.571968 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.101:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.574856 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.101!
+[spines_ext_3] 12/15/26 01:37:38.574886 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.101:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.576706 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.576731 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.601942 updating incarnation stored for 192.168.101.101
+[spines_int_3] 12/15/26 01:37:38.601980 *** initiating state transfer to 192.168.101.101 ***
+[spines_ext_3] 12/15/26 01:37:38.621103 updating incarnation stored for 192.168.101.101
+[spines_ext_3] 12/15/26 01:37:38.621148 *** initiating state transfer to 192.168.101.101 ***
+[spines_int_3] 12/15/26 01:37:38.623320 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.623356 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.625482 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.625525 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.638476 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.638505 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.638510 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.638600 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.638616 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.638625 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.638628 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_3] 12/15/26 01:37:38.638693 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.638699 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_3] 12/15/26 01:37:38.639892 generate_link_status_change for [3,5], status = 2
+[spines_ext_3] 12/15/26 01:37:38.639919 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.639951 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.639956 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_ext_3] 12/15/26 01:37:38.639987 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.639991 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_ext_3] 12/15/26 01:37:38.640023 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.640028 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.640094 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.640126 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.640130 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_3] 12/15/26 01:37:38.640148 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.640152 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_3] 12/15/26 01:37:38.640158 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.640161 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.640175 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.640178 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.640528 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.640542 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.640546 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_ext_3] 12/15/26 01:37:38.640599 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.640606 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_int_3] 12/15/26 01:37:38.723445 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.723489 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.740333 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.740381 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.770735 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.770778 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.772227 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.772264 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.772270 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_int_3] 12/15/26 01:37:38.772294 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_int_3] 12/15/26 01:37:38.772299 read_udp: socket 13, local interf = 192.168.101.103:8106, remote interf = 192.168.101.102:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.776812 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.776841 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_3] 12/15/26 01:37:38.784330 updating incarnation stored for 192.168.101.102
+[spines_int_3] 12/15/26 01:37:38.784366 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_3] 12/15/26 01:37:38.790074 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.102!
+[spines_ext_3] 12/15/26 01:37:38.790298 read_udp: socket 17, local interf = 192.168.101.103:8126, remote interf = 192.168.101.102:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_3] 12/15/26 01:37:38.790344 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.790714 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.790722 send_it_data_msg: it_link_send returned an error for seq 20
+[spines_ext_3] 12/15/26 01:37:38.790761 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.790765 send_it_data_msg: it_link_send returned an error for seq 20
+[spines_int_3] 12/15/26 01:37:38.802113 generate_link_status_change for [3,1], status = 2
+[spines_int_3] 12/15/26 01:37:38.802156 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_3] 12/15/26 01:37:38.802394 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.805649 updating incarnation stored for 192.168.101.102
+[spines_ext_3] 12/15/26 01:37:38.805671 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_3] 12/15/26 01:37:38.821249 generate_link_status_change for [3,1], status = 2
+[spines_ext_3] 12/15/26 01:37:38.821290 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.821423 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.821438 send_it_data_msg: it_link_send returned an error for seq 21
+[spines_ext_3] 12/15/26 01:37:38.821593 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.821652 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.821658 send_it_data_msg: it_link_send returned an error for seq 22
+[spines_int_3] 12/15/26 01:37:38.922354 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.940224 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.940823 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.940897 send_it_data_msg: it_link_send returned an error for seq 23
+[spines_int_3] 12/15/26 01:37:38.971072 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.976986 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:38.977072 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:38.977083 send_it_data_msg: it_link_send returned an error for seq 24
+[spines_int_3] 12/15/26 01:37:38.984506 generate_link_status_change for [3,2], status = 2
+[spines_int_3] 12/15/26 01:37:38.984539 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:39.005815 generate_link_status_change for [3,2], status = 2
+[spines_ext_3] 12/15/26 01:37:39.005859 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_3] 12/15/26 01:37:39.005976 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:39.006000 send_it_data_msg: it_link_send returned an error for seq 25
+[spines_ext_3] 12/15/26 01:37:39.805871 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:39.806125 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:39.806138 send_it_data_msg: it_link_send returned an error for seq 26
+[spines_int_3] 12/15/26 01:37:39.972773 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:39.974720 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:39.974828 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:39.974835 send_it_data_msg: it_link_send returned an error for seq 27
+[spines_int_3] 12/15/26 01:37:40.278477 generate_link_status_change for [3,4], status = 1
+[spines_int_3] 12/15/26 01:37:40.278538 apply_link_status_change: [3,4] --> cost = 100
+[spines_int_3] 12/15/26 01:37:40.278682 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_3] 12/15/26 01:37:40.279449 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.287446 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.287512 generate_link_status_change for [3,4], status = 1
+[spines_ext_3] 12/15/26 01:37:40.287518 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.288093 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.288119 send_it_data_msg: it_link_send returned an error for seq 28
+[spines_ext_3] 12/15/26 01:37:40.288433 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.288447 send_it_data_msg: it_link_send returned an error for seq 29
+[spines_ext_3] 12/15/26 01:37:40.288982 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.289239 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.289251 send_it_data_msg: it_link_send returned an error for seq 30
+[spines_ext_3] 12/15/26 01:37:40.289265 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.289439 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.289483 send_it_data_msg: it_link_send returned an error for seq 31
+[spines_ext_3] 12/15/26 01:37:40.439804 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.439840 generate_link_status_change for [3,5], status = 1
+[spines_ext_3] 12/15/26 01:37:40.439846 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.440421 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.440436 send_it_data_msg: it_link_send returned an error for seq 32
+[spines_ext_3] 12/15/26 01:37:40.441119 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.441131 send_it_data_msg: it_link_send returned an error for seq 33
+[spines_ext_3] 12/15/26 01:37:40.441198 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.441254 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.441260 send_it_data_msg: it_link_send returned an error for seq 34
+[spines_int_3] 12/15/26 01:37:40.601990 generate_link_status_change for [3,1], status = 1
+[spines_int_3] 12/15/26 01:37:40.602032 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_3] 12/15/26 01:37:40.602124 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.621343 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.621372 generate_link_status_change for [3,1], status = 1
+[spines_ext_3] 12/15/26 01:37:40.621376 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.621464 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.621472 send_it_data_msg: it_link_send returned an error for seq 35
+[spines_ext_3] 12/15/26 01:37:40.621552 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.621558 send_it_data_msg: it_link_send returned an error for seq 36
+[spines_int_3] 12/15/26 01:37:40.784382 generate_link_status_change for [3,2], status = 1
+[spines_int_3] 12/15/26 01:37:40.784424 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.805722 generate_link_status_change for [3,2], status = 1
+[spines_ext_3] 12/15/26 01:37:40.805774 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:40.806150 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:40.806167 send_it_data_msg: it_link_send returned an error for seq 37
+[spines_ext_3] 12/15/26 01:37:41.440072 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:41.440526 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:41.440541 send_it_data_msg: it_link_send returned an error for seq 38
+[spines_int_3] 12/15/26 01:37:41.602274 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:41.621741 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:41.622037 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:41.622119 send_it_data_msg: it_link_send returned an error for seq 39
+[spines_int_3] 12/15/26 01:37:41.784460 apply_link_status_change: [4,2] --> cost = 100
+[scada_master_3] init
+[prime_3] ms2022:tpm id from cmd line3
+[prime_3] current fi value at launch 0
+[prime_3] 12/15/26 01:37:42.850861 /===========================================================================\
+[prime_3] 12/15/26 01:37:42.850952 | prime                                                                     |
+[prime_3] 12/15/26 01:37:42.850960 | copyright (c) 2010 - 2024 johns hopkins university                        |
+[prime_3] 12/15/26 01:37:42.850962 | all rights reserved.                                                      |
+[prime_3] 12/15/26 01:37:42.850965 |                                                                           |
+[prime_3] 12/15/26 01:37:42.850967 | prime is licensed under the prime open-source license.                    |
+[prime_3] 12/15/26 01:37:42.850975 | you may only use this software in compliance with the license.            |
+[prime_3] 12/15/26 01:37:42.850977 | a copy of the license can be found at http://www.prime.org/license.txt    |
+[prime_3] 12/15/26 01:37:42.850980 |                                                                           |
+[prime_3] 12/15/26 01:37:42.850985 | creators:                                                                 |
+[prime_3] 12/15/26 01:37:42.850988 |    yair amir                 yairamir@cs.jhu.edu                          |
+[prime_3] 12/15/26 01:37:42.850993 |    jonathan kirsch           jak@cs.jhu.edu                               |
+[prime_3] 12/15/26 01:37:42.850996 |    john lane                 johnlane@cs.jhu.edu                          |
+[prime_3] 12/15/26 01:37:42.851001 |    marco platania            platania@cs.jhu.edu                          |
+[prime_3] 12/15/26 01:37:42.851003 |    amy babay                 babay@pitt.edu                               |
+[prime_3] 12/15/26 01:37:42.851008 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[prime_3] 12/15/26 01:37:42.851011 |                                                                           |
+[prime_3] 12/15/26 01:37:42.851016 | major contributors:                                                       |
+[prime_3] 12/15/26 01:37:42.851019 |    brian coan                design of the prime algorithm                |
+[prime_3] 12/15/26 01:37:42.851024 |    jeff seibert              view change protocol                         |
+[prime_3] 12/15/26 01:37:42.851027 |    sahiti bommareddy         reconfiguration                              |
+[prime_3] 12/15/26 01:37:42.851032 |    maher khan                reconfiguration                              |
+[prime_3] 12/15/26 01:37:42.851035 |                                                                           |
+[prime_3] 12/15/26 01:37:42.851039 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+[prime_3] 12/15/26 01:37:42.851042 | contact: prime@dsn.jhu.edu                                                |
+[prime_3] 12/15/26 01:37:42.851045 |                                                                           |
+[prime_3] 12/15/26 01:37:42.851047 | version 4.0, built february 29, 2024                                      |
+[prime_3] 12/15/26 01:37:42.851049 |                                                                           |
+[prime_3] 12/15/26 01:37:42.851052 | this product uses software developed by spread concepts llc for use       |
+[prime_3] 12/15/26 01:37:42.851054 | in the spread toolkit. for more information about spread,                 |
+[prime_3] 12/15/26 01:37:42.851057 | see http://www.spread.org                                                 |
+[prime_3] 12/15/26 01:37:42.851059 \===========================================================================/
+[prime_3] 
+[prime_3] 12/15/26 01:37:42.851061 running server local id 3  and tpm id 3
+[prime_3] 12/15/26 01:37:42.851066 reading server addrs from ./address.config
+[scada_master_3] receiving from itrc main on /tmp/config_agent_to_sm3 
+[prime_3] 12/15/26 01:37:42.854645 initialized ipc to and from client
+[scada_master_3] reading ../scada_master/sm_keys/share2_1.pem ... done reading
+[scada_master_3] initiating spines connection: 192.168.101.103:8100
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_int_3] 12/15/26 01:37:42.855726 new session...23
+[spines_int_3] 12/15/26 01:37:42.855765 linked spines socket channel 23 with control channel 22
+[spines_int_3] 		kpaths = 1
+[spines_int_3] 12/15/26 01:37:42.855826 accepted bind for port: 8563
+[scada_master_3] initiating spines connection: 192.168.101.103:8120
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_ext_3] 12/15/26 01:37:42.856054 new session...29
+[spines_ext_3] 12/15/26 01:37:42.856082 linked spines socket channel 29 with control channel 28
+[spines_ext_3] 		kpaths = 1
+[prime_3] 12/15/26 01:37:42.857096 spines ip: 192.168.101.103, my ip: 192.168.101.103 my_server_id=3
+[prime_3] 12/15/26 01:37:42.857110 spines unix socket to /tmp/spines8100!
+[prime_3] 12/15/26 01:37:42.857415 spines_socket: connecting!
+[spines_int_3] 12/15/26 01:37:42.857570 new session...25
+[spines_int_3] 12/15/26 01:37:42.857591 linked spines socket channel 25 with control channel 24
+[spines_int_3] 		kpaths = 1
+[spines_int_3] 12/15/26 01:37:42.858304 accepted bind for port: 7353
+[prime_3] 12/15/26 01:37:42.858299 successfully connected to spines!
+[scada_master_3] initiating spines connection: 192.168.101.103:8120
+[scada_master_3] creating default spines_socket
+[scada_master_3] spines_socket: connecting!
+[spines_ext_3] 12/15/26 01:37:42.858834 new session...31
+[spines_ext_3] 12/15/26 01:37:42.858874 linked spines socket channel 31 with control channel 30
+[spines_ext_3] 		kpaths = 1
+[spines_ext_3] 12/15/26 01:37:42.859335 accepted bind for port: 8503
+[scada_master_3] ms2022:connecting to /tmp/prime_replica3
+[prime_3] reading ./keys/share2_1.pem ... done reading
+[prime_3] 12/15/26 01:37:42.860399 finished reading keys.
+[prime_3] 12/15/26 01:37:42.860451 klat = 2.500000
+[prime_3] 12/15/26 01:37:42.860466 initialized data structures.
+[prime_3] 12/15/26 01:37:42.860472 ms2022: client_system_reset
+[scada_master_3] processed prime_system_reset @ itrc
+[scada_master_3] resetting state @ sm!!
+[spines_int_3] 12/15/26 01:37:42.862921 computing [3,1] for k = 1
+[spines_int_3] 12/15/26 01:37:42.863021 computing [3,2] for k = 1
+[spines_int_3] 12/15/26 01:37:42.863075 computing [3,3] for k = 1
+[spines_int_3] 12/15/26 01:37:42.863091 computing [3,4] for k = 1
+[spines_ext_3] 12/15/26 01:37:43.621341 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:43.621517 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:43.621529 send_it_data_msg: it_link_send returned an error for seq 40
+[spines_ext_3] 12/15/26 01:37:43.805899 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:43.806010 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:43.806017 send_it_data_msg: it_link_send returned an error for seq 41
+[spines_ext_3] 12/15/26 01:37:43.976106 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:43.976539 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:43.976556 send_it_data_msg: it_link_send returned an error for seq 42
+[spines_ext_3] 12/15/26 01:37:45.974958 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:45.975150 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:45.975162 send_it_data_msg: it_link_send returned an error for seq 43
+[prime_3] 12/15/26 01:37:46.513125 pr_post_shares_delay: executing
+[prime_3] 12/15/26 01:37:46.513160   setting 1 to pr_reset
+[prime_3] 12/15/26 01:37:46.513164   setting 3 to pr_reset
+[prime_3] 12/15/26 01:37:46.513175   setting 4 to pr_reset
+[spines_int_3] 12/15/26 01:37:47.785557 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:47.806328 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:47.806829 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:47.806865 send_it_data_msg: it_link_send returned an error for seq 44
+[spines_int_3] 12/15/26 01:37:47.970713 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_3] 12/15/26 01:37:47.972016 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:47.976774 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_3] 12/15/26 01:37:47.976876 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_3] 12/15/26 01:37:47.976891 send_it_data_msg: it_link_send returned an error for seq 45
+[prime_3] 12/15/26 01:37:48.172510 pr_process_reset_proposal: ready to process proposal originally from 1
+[spines_int_3] 12/15/26 01:37:48.173818 computing [3,1] for k = 1
+[spines_int_3] 12/15/26 01:37:48.173889 computing [3,2] for k = 1
+[spines_int_3] 12/15/26 01:37:48.173945 computing [3,3] for k = 1
+[spines_int_3] 12/15/26 01:37:48.173970 computing [3,4] for k = 1
+[prime_3] 1 finished recovery. incarnation = 1797298662
+[prime_3] 2 finished recovery. incarnation = 1797298662
+[prime_3] 3 finished recovery. incarnation = 1797298662
+[prime_3] 4 finished recovery. incarnation = 1797298662
+[prime_3] 12/15/26 01:37:48.175316 pr_process_reset_commit: finished reset!! view = 1
+[prime_3] 12/15/26 01:37:48.175341 called pr_resume_normal_operations
+[spines_ext_3] 12/15/26 01:37:53.984843 computing [3,5] for k = 1
+[prime_3] 12/15/26 01:38:00.977520 order_process_pre_prepare: don't have valid pp to calculate delta for 753673949
+[prime_3] 12/15/26 01:38:01.007104 leader suspicious: tat_leader 0.041506 > tat_acceptable 0.040000
+[prime_3] 12/15/26 01:38:01.007129 timestamp sec=1797298681
+[prime_3] 12/15/26 01:38:01.007885 ready for view change: 2f+k+1 new_leader view=2
+[prime_3] 12/15/26 01:38:01.007901 timestamp sec=1797298681
+[prime_3] 12/15/26 01:38:01.014459 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 2, 0, 9, 0]
+[prime_3] 12/15/26 01:38:01.014493 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 2, 0, 9, 0]
+[prime_3] 12/15/26 01:38:01.014793 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 2, 0, 9, 0]
+[prime_3] 12/15/26 01:38:01.017578 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 2, 0, 9, 0]
+[prime_3] 12/15/26 01:38:01.024272     finished view change - now in view 2
+[prime_3] 12/15/26 01:38:01.024352 view_process_replay_commit. from 2. correct view (2), but done with vc
+

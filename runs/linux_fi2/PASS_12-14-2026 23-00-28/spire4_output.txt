@@ -1,0 +1,1869 @@
+[spines_int_4] /===========================================================================\
+[spines_int_4] | spines                                                                    |
+[spines_int_4] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_4] | all rights reserved.                                                      |
+[spines_int_4] |                                                                           |
+[spines_int_4] | spines is licensed under the spines open-source license.                  |
+[spines_int_4] | you may only use this software in compliance with the license.            |
+[spines_int_4] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_int_4] |                                                                           |
+[spines_int_4] | creators:                                                                 |
+[spines_int_4] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_int_4] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_int_4] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_int_4] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_int_4] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_4] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_int_4] |                                                                           |
+[spines_int_4] | major contributors:                                                       |
+[spines_int_4] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_int_4] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_int_4] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_int_4] |                                                                           |
+[spines_int_4] | contributors:                                                             |
+[spines_int_4] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_4] /===========================================================================\
+[spines_ext_4] | spines                                                                    |
+[spines_int_4] |                                                                           |
+[spines_int_4] |                                                                           |
+[spines_ext_4] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_4] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_4] | all rights reserved.                                                      |
+[spines_int_4] | contact: spines@spines.org                                                |
+[spines_ext_4] |                                                                           |
+[spines_int_4] |                                                                           |
+[spines_int_4] | version 5.7, built february 29, 2024                                      |
+[spines_int_4] |                                                                           |
+[spines_int_4] | this product uses software developed by spread concepts llc for use       |
+[spines_int_4] | in the spread toolkit. for more information about spread,                 |
+[spines_int_4] | see http://www.spread.org                                                 |
+[spines_int_4] \===========================================================================/
+[spines_int_4] 
+[spines_ext_4] | spines is licensed under the spines open-source license.                  |
+[spines_ext_4] | you may only use this software in compliance with the license.            |
+[spines_ext_4] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_ext_4] |                                                                           |
+[spines_ext_4] | creators:                                                                 |
+[spines_ext_4] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_ext_4] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_ext_4] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_int_4] 12/15/26 03:58:32.553388 init_my_node: local identifier = 192.168.101.104
+[spines_ext_4] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_int_4] 12/15/26 03:58:32.553468 conf_load_conf_file: using file: spines_int.conf
+[spines_ext_4] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_4] 12/15/26 03:58:32.553505 conf_set_it_crypto: changed crypto to true
+[spines_ext_4] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_int_4] 12/15/26 03:58:32.553529 conf_set_rr_crypto: changed crypto to false
+[spines_ext_4] |                                                                           |
+[spines_ext_4] | major contributors:                                                       |
+[spines_ext_4] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_ext_4] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_ext_4] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_ext_4] |                                                                           |
+[spines_ext_4] | contributors:                                                             |
+[spines_ext_4] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_4] |                                                                           |
+[spines_ext_4] |                                                                           |
+[spines_ext_4] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_4] | contact: spines@spines.org                                                |
+[spines_ext_4] |                                                                           |
+[spines_ext_4] | version 5.7, built february 29, 2024                                      |
+[spines_ext_4] |                                                                           |
+[spines_ext_4] | this product uses software developed by spread concepts llc for use       |
+[spines_ext_4] | in the spread toolkit. for more information about spread,                 |
+[spines_ext_4] | see http://www.spread.org                                                 |
+[spines_ext_4] \===========================================================================/
+[spines_ext_4] 
+[spines_ext_4] 12/15/26 03:58:32.553759 init_my_node: local identifier = 192.168.101.104
+[spines_ext_4] 12/15/26 03:58:32.553816 conf_load_conf_file: using file: spines_ext.conf
+[spines_ext_4] 12/15/26 03:58:32.553847 conf_set_it_crypto: changed crypto to true
+[spines_ext_4] 12/15/26 03:58:32.553871 conf_set_rr_crypto: changed crypto to false
+[spines_int_4] degree = 3
+[spines_int_4] ngbr[1] = (1,192.168.101.101)
+[spines_int_4] ngbr[2] = (2,192.168.101.102)
+[spines_int_4] ngbr[3] = (3,192.168.101.103)
+[spines_ext_4] degree = 5
+[spines_ext_4] ngbr[1] = (1,192.168.101.101)
+[spines_ext_4] ngbr[2] = (2,192.168.101.102)
+[spines_ext_4] ngbr[3] = (3,192.168.101.103)
+[spines_ext_4] ngbr[4] = (5,192.168.101.107)
+[spines_ext_4] ngbr[5] = (6,192.168.101.108)
+[spines_ext_4] 12/15/26 03:58:32.558248 create_node(): node 192.168.101.104 created
+[spines_int_4] 12/15/26 03:58:32.557788 create_node(): node 192.168.101.104 created
+[spines_int_4] 12/15/26 03:58:32.558314 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_int_4] 12/15/26 03:58:32.558324 create_node(): node 192.168.101.101 created
+[spines_int_4] 12/15/26 03:58:32.558328 create_node(): node 192.168.101.102 created
+[spines_int_4] 12/15/26 03:58:32.558331 create_node(): node 192.168.101.103 created
+[spines_int_4] 12/15/26 03:58:32.558336 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_int_4] 12/15/26 03:58:32.558340 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_int_4] 12/15/26 03:58:32.558344 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_int_4] 12/15/26 03:58:32.558350 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_int_4] 12/15/26 03:58:32.558353 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_int_4] 12/15/26 03:58:32.558357 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_int_4] 12/15/26 03:58:32.558361 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_int_4] 12/15/26 03:58:32.558364 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_int_4] 12/15/26 03:58:32.558368 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_int_4] 12/15/26 03:58:32.558371 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_int_4] 12/15/26 03:58:32.558375 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_int_4] 12/15/26 03:58:32.558379 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_int_4] 12/15/26 03:58:32.558430 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_int_4] 12/15/26 03:58:32.558436 create_network_leg: edge = (192.168.101.104 -> 192.168.101.101); local iid = 192.168.101.104; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_int_4] 12/15/26 03:58:32.558489 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_int_4] 12/15/26 03:58:32.558493 create_network_leg: edge = (192.168.101.104 -> 192.168.101.102); local iid = 192.168.101.104; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_4] 12/15/26 03:58:32.558718 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_int_4] 12/15/26 03:58:32.558544 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_ext_4] 12/15/26 03:58:32.558728 create_node(): node 192.168.101.101 created
+[spines_int_4] 12/15/26 03:58:32.558549 create_network_leg: edge = (192.168.101.104 -> 192.168.101.103); local iid = 192.168.101.104; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+[spines_int_4] 12/15/26 03:58:32.558558 routes: f-w compute time was 4 (us)
+[spines_int_4] 
+[spines_int_4] 12/15/26 03:58:32.558562 192.168.101.104 local node
+[spines_int_4] 12/15/26 03:58:32.558565 192.168.101.103 no route!!!
+[spines_int_4] 12/15/26 03:58:32.558568 192.168.101.101 no route!!!
+[spines_int_4] 12/15/26 03:58:32.558572 192.168.101.102 no route!!!
+[spines_int_4] 12/15/26 03:58:32.558574 
+[spines_int_4] 
+[spines_int_4] 12/15/26 03:58:32.558649 key exchange!! lk = 2ee40a20
+[spines_ext_4] 12/15/26 03:58:32.558732 create_node(): node 192.168.101.102 created
+[spines_ext_4] 12/15/26 03:58:32.558736 create_node(): node 192.168.101.103 created
+[spines_ext_4] 12/15/26 03:58:32.558739 create_node(): node 192.168.101.107 created
+[spines_ext_4] 12/15/26 03:58:32.558742 create_node(): node 192.168.101.108 created
+[spines_ext_4] 12/15/26 03:58:32.558748 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_ext_4] 12/15/26 03:58:32.558753 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_ext_4] 12/15/26 03:58:32.558757 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_ext_4] 12/15/26 03:58:32.558760 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_ext_4] 12/15/26 03:58:32.558764 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_ext_4] 12/15/26 03:58:32.558768 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_ext_4] 12/15/26 03:58:32.558771 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+[spines_ext_4] 12/15/26 03:58:32.558775 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+[spines_ext_4] 12/15/26 03:58:32.558778 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+[spines_ext_4] 12/15/26 03:58:32.558783 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+[spines_ext_4] 12/15/26 03:58:32.558787 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_ext_4] 12/15/26 03:58:32.558790 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_int_4] 12/15/26 03:58:32.559724 key exchange!! lk = 2eee05c0
+[spines_ext_4] 12/15/26 03:58:32.558794 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_ext_4] 12/15/26 03:58:32.558798 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_ext_4] 12/15/26 03:58:32.558802 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+[spines_ext_4] 12/15/26 03:58:32.558805 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+[spines_ext_4] 12/15/26 03:58:32.558809 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+[spines_ext_4] 12/15/26 03:58:32.558813 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+[spines_ext_4] 12/15/26 03:58:32.558816 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_ext_4] 12/15/26 03:58:32.558820 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_ext_4] 12/15/26 03:58:32.558823 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+[spines_ext_4] 12/15/26 03:58:32.558827 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+[spines_ext_4] 12/15/26 03:58:32.558830 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+[spines_ext_4] 12/15/26 03:58:32.558834 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+[spines_ext_4] 12/15/26 03:58:32.558837 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+[spines_ext_4] 12/15/26 03:58:32.558841 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+[spines_ext_4] 12/15/26 03:58:32.558844 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+[spines_ext_4] 12/15/26 03:58:32.558848 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+[spines_ext_4] 12/15/26 03:58:32.558898 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_ext_4] 12/15/26 03:58:32.558908 create_network_leg: edge = (192.168.101.104 -> 192.168.101.101); local iid = 192.168.101.104; remote iid = 192.168.101.101; remote addr = 192.168.101.101
+[spines_ext_4] 12/15/26 03:58:32.558959 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_ext_4] 12/15/26 03:58:32.558963 create_network_leg: edge = (192.168.101.104 -> 192.168.101.102); local iid = 192.168.101.104; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_4] 12/15/26 03:58:32.559014 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_ext_4] 12/15/26 03:58:32.559018 create_network_leg: edge = (192.168.101.104 -> 192.168.101.103); local iid = 192.168.101.104; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+[spines_ext_4] 12/15/26 03:58:32.559068 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+[spines_ext_4] 12/15/26 03:58:32.559072 create_network_leg: edge = (192.168.101.104 -> 192.168.101.107); local iid = 192.168.101.104; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+[spines_ext_4] 12/15/26 03:58:32.559119 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+[spines_int_4] 12/15/26 03:58:32.560484 key exchange!! lk = 2eee0920
+[spines_ext_4] 12/15/26 03:58:32.559125 create_network_leg: edge = (192.168.101.104 -> 192.168.101.108); local iid = 192.168.101.104; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:32.559135 routes: f-w compute time was 5 (us)
+[spines_ext_4] 
+[spines_ext_4] 12/15/26 03:58:32.559139 192.168.101.104 local node
+[spines_ext_4] 12/15/26 03:58:32.559142 192.168.101.103 no route!!!
+[spines_ext_4] 12/15/26 03:58:32.559145 192.168.101.101 no route!!!
+[spines_ext_4] 12/15/26 03:58:32.559148 192.168.101.107 no route!!!
+[spines_ext_4] 12/15/26 03:58:32.559151 192.168.101.102 no route!!!
+[spines_ext_4] 12/15/26 03:58:32.559155 192.168.101.108 no route!!!
+[spines_ext_4] 12/15/26 03:58:32.559157 
+[spines_ext_4] 
+[spines_ext_4] 12/15/26 03:58:32.559232 key exchange!! lk = ee48bc0
+[spines_ext_4] 12/15/26 03:58:32.560719 key exchange!! lk = ef21fe0
+[spines_ext_4] 12/15/26 03:58:32.561358 key exchange!! lk = ef222b0
+[spines_int_4] 12/15/26 03:58:32.561841 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_ext_4] 12/15/26 03:58:32.561965 key exchange!! lk = ef219c0
+[spines_ext_4] 12/15/26 03:58:32.562605 key exchange!! lk = ef22340
+[spines_ext_4] 12/15/26 03:58:32.563742 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_ext_4] 12/15/26 03:58:32.834310 updating incarnation stored for 192.168.101.107
+[spines_ext_4] 12/15/26 03:58:32.834352 *** initiating state transfer to 192.168.101.107 ***
+[spines_int_4] 12/15/26 03:58:32.965185 updating incarnation stored for 192.168.101.101
+[spines_int_4] 12/15/26 03:58:32.966447 *** initiating state transfer to 192.168.101.101 ***
+[spines_ext_4] 12/15/26 03:58:32.975002 updating incarnation stored for 192.168.101.101
+[spines_ext_4] 12/15/26 03:58:32.975028 *** initiating state transfer to 192.168.101.101 ***
+[spines_int_4] 12/15/26 03:58:33.115909 updating incarnation stored for 192.168.101.102
+[spines_int_4] 12/15/26 03:58:33.115939 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_4] 12/15/26 03:58:33.137637 updating incarnation stored for 192.168.101.102
+[spines_ext_4] 12/15/26 03:58:33.137669 *** initiating state transfer to 192.168.101.102 ***
+[spines_int_4] 12/15/26 03:58:33.295203 updating incarnation stored for 192.168.101.103
+[spines_int_4] 12/15/26 03:58:33.295228 *** initiating state transfer to 192.168.101.103 ***
+[spines_ext_4] 12/15/26 03:58:33.295572 updating incarnation stored for 192.168.101.103
+[spines_ext_4] 12/15/26 03:58:33.296177 *** initiating state transfer to 192.168.101.103 ***
+[spines_ext_4] 12/15/26 03:58:33.682646 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.682668 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_4] 12/15/26 03:58:33.682768 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.682775 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_4] 12/15/26 03:58:33.682898 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.682906 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_4] 12/15/26 03:58:33.683025 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.683035 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_4] 12/15/26 03:58:33.683174 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.683184 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_int_4] completed handshake with 2
+[spines_int_4] completed handshake with 3
+[spines_ext_4] completed handshake with 3
+[spines_ext_4] completed handshake with 5
+[spines_ext_4] completed handshake with 2
+[spines_int_4] 12/15/26 03:58:33.695528 generate_link_status_change for [4,3], status = 2
+[spines_int_4] 12/15/26 03:58:33.695546 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.695823 generate_link_status_change for [4,3], status = 2
+[spines_ext_4] 12/15/26 03:58:33.695840 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.696099 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.696145 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_int_4] 12/15/26 03:58:33.716253 generate_link_status_change for [4,2], status = 2
+[spines_int_4] 12/15/26 03:58:33.716269 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.737919 generate_link_status_change for [4,2], status = 2
+[spines_ext_4] 12/15/26 03:58:33.737936 apply_link_status_change: [4,2] --> cost = 10100
+[spines_int_4] 12/15/26 03:58:33.766212 generate_link_status_change for [4,1], status = 2
+[spines_int_4] 12/15/26 03:58:33.766231 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.775652 generate_link_status_change for [4,1], status = 2
+[spines_ext_4] 12/15/26 03:58:33.775668 apply_link_status_change: [4,1] --> cost = 10100
+[spines_int_4] completed handshake with 1
+[spines_ext_4] completed handshake with 1
+[spines_ext_4] 12/15/26 03:58:33.832701 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.832720 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_4] 12/15/26 03:58:33.832767 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.832772 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_4] 12/15/26 03:58:33.832968 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.832976 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_4] 12/15/26 03:58:33.833039 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.833044 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_ext_4] 12/15/26 03:58:33.833214 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.833224 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_4] 12/15/26 03:58:33.834892 generate_link_status_change for [4,5], status = 2
+[spines_ext_4] 12/15/26 03:58:33.834904 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.845967 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.845981 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_int_4] 12/15/26 03:58:33.875918 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_4] 12/15/26 03:58:33.875998 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_4] 12/15/26 03:58:33.876043 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.882366 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.882674 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.882794 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_4] 12/15/26 03:58:33.882890 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.883265 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.883277 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_4] 12/15/26 03:58:33.883352 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.883499 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.883509 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_ext_4] 12/15/26 03:58:33.884098 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:33.884234 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:33.884243 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_4] 12/15/26 03:58:34.032932 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.032956 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.032960 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.033010 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.033084 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.033090 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_ext_4] 12/15/26 03:58:34.033113 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.034010 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.034060 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_4] 12/15/26 03:58:34.034184 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.034229 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_ext_4] 12/15/26 03:58:34.034275 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.034326 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.034330 send_it_data_msg: it_link_send returned an error for seq 20
+[spines_int_4] 12/15/26 03:58:34.096358 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_4] 12/15/26 03:58:34.165603 apply_link_status_change: [3,1] --> cost = 10100
+[spines_int_4] 12/15/26 03:58:34.165999 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.182883 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.182909 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.183170 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.183282 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.183329 send_it_data_msg: it_link_send returned an error for seq 21
+[spines_ext_4] 12/15/26 03:58:34.184099 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.184147 send_it_data_msg: it_link_send returned an error for seq 22
+[spines_ext_4] 12/15/26 03:58:34.184205 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.184392 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.184402 send_it_data_msg: it_link_send returned an error for seq 23
+[spines_int_4] 12/15/26 03:58:34.246263 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_4] 12/15/26 03:58:34.316159 apply_link_status_change: [2,3] --> cost = 10100
+[spines_int_4] 12/15/26 03:58:34.316416 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.334352 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.334559 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.334622 send_it_data_msg: it_link_send returned an error for seq 24
+[spines_ext_4] 12/15/26 03:58:34.343707 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_4] 12/15/26 03:58:34.344010 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:34.344024 send_it_data_msg: it_link_send returned an error for seq 25
+[spines_int_4] 12/15/26 03:58:35.295249 generate_link_status_change for [4,3], status = 1
+[spines_int_4] 12/15/26 03:58:35.295292 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.295622 generate_link_status_change for [4,3], status = 1
+[spines_ext_4] 12/15/26 03:58:35.295647 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.295763 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.295773 send_it_data_msg: it_link_send returned an error for seq 26
+[spines_int_4] 12/15/26 03:58:35.676014 apply_link_status_change: [3,4] --> cost = 100
+[spines_int_4] 12/15/26 03:58:35.676130 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_4] 12/15/26 03:58:35.676210 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.682399 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.682505 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.682516 send_it_data_msg: it_link_send returned an error for seq 27
+[spines_ext_4] 12/15/26 03:58:35.682571 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.682758 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.682774 send_it_data_msg: it_link_send returned an error for seq 28
+[spines_ext_4] 12/15/26 03:58:35.682860 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.683040 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.683060 send_it_data_msg: it_link_send returned an error for seq 29
+[spines_ext_4] 12/15/26 03:58:35.683277 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.683347 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.683357 send_it_data_msg: it_link_send returned an error for seq 30
+[spines_ext_4] 12/15/26 03:58:35.832648 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.832854 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.832870 send_it_data_msg: it_link_send returned an error for seq 31
+[spines_ext_4] 12/15/26 03:58:35.833054 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.833146 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.833220 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.833228 send_it_data_msg: it_link_send returned an error for seq 32
+[spines_ext_4] 12/15/26 03:58:35.833408 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.833419 send_it_data_msg: it_link_send returned an error for seq 33
+[spines_int_4] 12/15/26 03:58:35.965507 apply_link_status_change: [3,1] --> cost = 100
+[spines_int_4] 12/15/26 03:58:35.965738 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.982742 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.982953 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.982969 send_it_data_msg: it_link_send returned an error for seq 34
+[spines_ext_4] 12/15/26 03:58:35.982987 apply_link_status_change: [2,1] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:35.983267 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:35.983280 send_it_data_msg: it_link_send returned an error for seq 35
+[spines_int_4] 12/15/26 03:58:36.116249 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:36.143350 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:36.143442 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:36.143449 send_it_data_msg: it_link_send returned an error for seq 36
+[spines_ext_4] 12/15/26 03:58:36.834334 generate_link_status_change for [4,5], status = 1
+[spines_ext_4] 12/15/26 03:58:36.834378 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:36.834519 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:36.834531 send_it_data_msg: it_link_send returned an error for seq 37
+[spines_int_4] 12/15/26 03:58:36.965255 generate_link_status_change for [4,1], status = 1
+[spines_int_4] 12/15/26 03:58:36.965298 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:36.975098 generate_link_status_change for [4,1], status = 1
+[spines_ext_4] 12/15/26 03:58:36.975120 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:36.984607 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:36.985007 send_it_data_msg: it_link_send returned an error for seq 38
+[spines_int_4] 12/15/26 03:58:37.116018 generate_link_status_change for [4,2], status = 1
+[spines_int_4] 12/15/26 03:58:37.116063 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:37.137745 generate_link_status_change for [4,2], status = 1
+[spines_ext_4] 12/15/26 03:58:37.137782 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:37.137926 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:37.137940 send_it_data_msg: it_link_send returned an error for seq 39
+[scada_master_4] init
+[prime_4] ms2022:tpm id from cmd line4
+[prime_4] current fi value at launch 0
+[scada_master_4] receiving from itrc main on /tmp/config_agent_to_sm4 
+[prime_4] 12/15/26 03:58:37.555851 /===========================================================================\
+[prime_4] 12/15/26 03:58:37.555970 | prime                                                                     |
+[prime_4] 12/15/26 03:58:37.555979 | copyright (c) 2010 - 2024 johns hopkins university                        |
+[prime_4] 12/15/26 03:58:37.555981 | all rights reserved.                                                      |
+[prime_4] 12/15/26 03:58:37.555984 |                                                                           |
+[prime_4] 12/15/26 03:58:37.555986 | prime is licensed under the prime open-source license.                    |
+[prime_4] 12/15/26 03:58:37.555988 | you may only use this software in compliance with the license.            |
+[prime_4] 12/15/26 03:58:37.555991 | a copy of the license can be found at http://www.prime.org/license.txt    |
+[prime_4] 12/15/26 03:58:37.555993 |                                                                           |
+[prime_4] 12/15/26 03:58:37.555996 | creators:                                                                 |
+[prime_4] 12/15/26 03:58:37.555998 |    yair amir                 yairamir@cs.jhu.edu                          |
+[prime_4] 12/15/26 03:58:37.556000 |    jonathan kirsch           jak@cs.jhu.edu                               |
+[prime_4] 12/15/26 03:58:37.556003 |    john lane                 johnlane@cs.jhu.edu                          |
+[prime_4] 12/15/26 03:58:37.556005 |    marco platania            platania@cs.jhu.edu                          |
+[prime_4] 12/15/26 03:58:37.556007 |    amy babay                 babay@pitt.edu                               |
+[prime_4] 12/15/26 03:58:37.556010 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[prime_4] 12/15/26 03:58:37.556012 |                                                                           |
+[prime_4] 12/15/26 03:58:37.556015 | major contributors:                                                       |
+[prime_4] 12/15/26 03:58:37.556017 |    brian coan                design of the prime algorithm                |
+[prime_4] 12/15/26 03:58:37.556019 |    jeff seibert              view change protocol                         |
+[prime_4] 12/15/26 03:58:37.556022 |    sahiti bommareddy         reconfiguration                              |
+[prime_4] 12/15/26 03:58:37.556024 |    maher khan                reconfiguration                              |
+[prime_4] 12/15/26 03:58:37.556026 |                                                                           |
+[prime_4] 12/15/26 03:58:37.556029 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+[prime_4] 12/15/26 03:58:37.556031 | contact: prime@dsn.jhu.edu                                                |
+[prime_4] 12/15/26 03:58:37.556033 |                                                                           |
+[prime_4] 12/15/26 03:58:37.556036 | version 4.0, built february 29, 2024                                      |
+[prime_4] 12/15/26 03:58:37.556038 |                                                                           |
+[prime_4] 12/15/26 03:58:37.556040 | this product uses software developed by spread concepts llc for use       |
+[prime_4] 12/15/26 03:58:37.556043 | in the spread toolkit. for more information about spread,                 |
+[prime_4] 12/15/26 03:58:37.556045 | see http://www.spread.org                                                 |
+[prime_4] 12/15/26 03:58:37.556048 \===========================================================================/
+[prime_4] 
+[prime_4] 12/15/26 03:58:37.556050 running server local id 4  and tpm id 4
+[prime_4] 12/15/26 03:58:37.556054 reading server addrs from ./address.config
+[prime_4] 12/15/26 03:58:37.558895 initialized ipc to and from client
+[prime_4] 12/15/26 03:58:37.561065 spines ip: 192.168.101.104, my ip: 192.168.101.104 my_server_id=4
+[prime_4] 12/15/26 03:58:37.561090 spines unix socket to /tmp/spines8100!
+[scada_master_4] reading ../scada_master/sm_keys/share3_1.pem ... done reading
+[scada_master_4] initiating spines connection: 192.168.101.104:8100
+[scada_master_4] creating default spines_socket
+[scada_master_4] spines_socket: connecting!
+[spines_int_4] 12/15/26 03:58:37.561395 new session...23
+[spines_int_4] 12/15/26 03:58:37.561422 linked spines socket channel 23 with control channel 22
+[spines_int_4] 		kpaths = 1
+[spines_int_4] 12/15/26 03:58:37.561469 accepted bind for port: 8564
+[scada_master_4] initiating spines connection: 192.168.101.104:8120
+[scada_master_4] creating default spines_socket
+[scada_master_4] spines_socket: connecting!
+[prime_4] 12/15/26 03:58:37.561610 spines_socket: connecting!
+[spines_ext_4] 12/15/26 03:58:37.561632 new session...29
+[spines_ext_4] 12/15/26 03:58:37.561674 linked spines socket channel 29 with control channel 28
+[spines_ext_4] 		kpaths = 1
+[spines_int_4] 12/15/26 03:58:37.561735 new session...25
+[spines_int_4] 12/15/26 03:58:37.561764 linked spines socket channel 25 with control channel 24
+[spines_int_4] 		kpaths = 1
+[spines_int_4] 12/15/26 03:58:37.562469 accepted bind for port: 7354
+[prime_4] 12/15/26 03:58:37.562520 successfully connected to spines!
+[scada_master_4] initiating spines connection: 192.168.101.104:8120
+[scada_master_4] creating default spines_socket
+[scada_master_4] spines_socket: connecting!
+[spines_ext_4] 12/15/26 03:58:37.563952 new session...31
+[spines_ext_4] 12/15/26 03:58:37.563974 linked spines socket channel 31 with control channel 30
+[spines_ext_4] 		kpaths = 1
+[spines_ext_4] 12/15/26 03:58:37.564046 accepted bind for port: 8504
+[prime_4] reading ./keys/share3_1.pem ... done reading
+[prime_4] 12/15/26 03:58:37.564454 finished reading keys.
+[prime_4] 12/15/26 03:58:37.564493 klat = 2.500000
+[prime_4] 12/15/26 03:58:37.564511 initialized data structures.
+[prime_4] 12/15/26 03:58:37.564521 ms2022: client_system_reset
+[scada_master_4] ms2022:connecting to /tmp/prime_replica4
+[scada_master_4] processed prime_system_reset @ itrc
+[scada_master_4] resetting state @ sm!!
+[spines_int_4] 12/15/26 03:58:37.566998 computing [4,1] for k = 1
+[spines_int_4] 12/15/26 03:58:37.567203 computing [4,2] for k = 1
+[spines_int_4] 12/15/26 03:58:37.567370 computing [4,3] for k = 1
+[spines_int_4] 12/15/26 03:58:37.567427 computing [4,4] for k = 1
+[spines_ext_4] 12/15/26 03:58:38.975071 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:38.975208 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:38.975218 send_it_data_msg: it_link_send returned an error for seq 40
+[spines_ext_4] 12/15/26 03:58:39.143485 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:39.143610 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:39.143623 send_it_data_msg: it_link_send returned an error for seq 41
+[spines_ext_4] 12/15/26 03:58:39.293593 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:39.293758 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:39.293771 send_it_data_msg: it_link_send returned an error for seq 42
+[spines_int_4] 12/15/26 03:58:41.296250 apply_link_status_change: [1,3] --> cost = 100
+[spines_int_4] 12/15/26 03:58:41.566976 computing [4,1] for k = 1
+[spines_int_4] 12/15/26 03:58:41.567114 computing [4,2] for k = 1
+[spines_int_4] 12/15/26 03:58:41.567169 computing [4,3] for k = 1
+[spines_int_4] 12/15/26 03:58:41.567205 computing [4,4] for k = 1
+[prime_4] 12/15/26 03:58:41.870384 pr_post_shares_delay: executing
+[prime_4] 12/15/26 03:58:41.870539   setting 1 to pr_reset
+[prime_4] 12/15/26 03:58:41.870593   setting 2 to pr_reset
+[prime_4] 12/15/26 03:58:41.870684   setting 3 to pr_reset
+[prime_4] 12/15/26 03:58:41.870713   setting 4 to pr_reset
+[spines_int_4] 12/15/26 03:58:43.117708 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:43.142013 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:43.142145 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:43.142153 send_it_data_msg: it_link_send returned an error for seq 43
+[spines_ext_4] 12/15/26 03:58:43.293505 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:43.293679 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:43.293726 send_it_data_msg: it_link_send returned an error for seq 44
+[spines_ext_4] 12/15/26 03:58:43.293769 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_4] 12/15/26 03:58:43.293880 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_4] 12/15/26 03:58:43.293923 send_it_data_msg: it_link_send returned an error for seq 45
+[spines_int_4] 12/15/26 03:58:43.295566 apply_link_status_change: [2,3] --> cost = 100
+[spines_int_4] 12/15/26 03:58:43.568692 computing [4,1] for k = 1
+[spines_int_4] 12/15/26 03:58:43.568878 computing [4,2] for k = 1
+[spines_int_4] 12/15/26 03:58:43.568925 computing [4,3] for k = 1
+[spines_int_4] 12/15/26 03:58:43.568959 computing [4,4] for k = 1
+[prime_4] 12/15/26 03:58:43.871717 pr_process_reset_proposal: ready to process proposal originally from 1
+[prime_4] 1 finished recovery. incarnation = 1797307117
+[prime_4] 12/15/26 03:58:43.874844 pr_process_reset_commit: finished reset!! view = 1
+[prime_4] 2 finished recovery. incarnation = 1797307118
+[prime_4] 3 finished recovery. incarnation = 1797307118
+[prime_4] 4 finished recovery. incarnation = 1797307117
+[prime_4] 12/15/26 03:58:43.874896 called pr_resume_normal_operations
+[spines_ext_4] 12/15/26 03:58:49.301630 computing [4,5] for k = 1
+[prime_4] 12/15/26 03:58:50.278515 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:50.278531   sig client failed 46
+[prime_4] 12/15/26 03:58:50.278534 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:50.278537 validate signed message failed.
+[prime_4] 12/15/26 03:58:50.278540 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:50.278542 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:50.278545 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:51.300868 rsa_openssl_verify: verification failed. machine number = 3. 
+[prime_4] 12/15/26 03:58:51.300884   sig server failed 3 3
+[prime_4] 12/15/26 03:58:51.300887 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:51.300890 validate signed message failed.
+[prime_4] 12/15/26 03:58:51.300892 validate failure: invalid po-aru in pre-prepare
+[prime_4] 12/15/26 03:58:51.300895 validate failed for type pre_prepare from 1
+[prime_4] 12/15/26 03:58:51.351126 leader suspicious: tat_leader 0.041800 > tat_acceptable 0.040000
+[prime_4] 12/15/26 03:58:51.351164 timestamp sec=1797307131
+[prime_4] 12/15/26 03:58:51.352363 ready for view change: 2f+k+1 new_leader view=2
+[prime_4] 12/15/26 03:58:51.352381 timestamp sec=1797307131
+[prime_4] 12/15/26 03:58:51.353854 rsa_openssl_verify: verification failed. machine number = 4. 
+[prime_4] 12/15/26 03:58:51.353867   sig server failed 14 4
+[prime_4] 12/15/26 03:58:51.353870 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:51.353873 validate signed message failed.
+[prime_4] 12/15/26 03:58:51.353876 validate failure: new_leader_proof: new leader message didn't validate
+[prime_4] 12/15/26 03:58:51.353878 validate failed for type new_leader_proof from 1
+[prime_4] 12/15/26 03:58:51.358913 view_process_report: [id, view, seq, execaru, pc_set_size] =  [1, 2, 0, 2, 0]
+[prime_4] 12/15/26 03:58:51.358949 view_process_report: [id, view, seq, execaru, pc_set_size] =  [3, 2, 0, 2, 0]
+[prime_4] 12/15/26 03:58:51.359011 view_process_report: [id, view, seq, execaru, pc_set_size] =  [4, 2, 0, 2, 0]
+[prime_4] 12/15/26 03:58:51.361241 view_process_report: [id, view, seq, execaru, pc_set_size] =  [2, 2, 0, 2, 0]
+[prime_4] 12/15/26 03:58:51.368324     finished view change - now in view 2
+[prime_4] 12/15/26 03:58:51.368952 view_process_replay_commit. from 2. correct view (2), but done with vc
+[prime_4] 12/15/26 03:58:51.876693 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:51.876725   sig client failed 46
+[prime_4] 12/15/26 03:58:51.876729 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:51.876732 validate signed message failed.
+[prime_4] 12/15/26 03:58:51.876734 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:51.876737 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:51.876740 validate failed for type po_request from 1
+[prime_4] 		mine = [1797307117, 1797307118, 1797307118, 1797307117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]
+[prime_4] 		prep = [1797313261, 1797307118, 1797307118, 1797307117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]
+[prime_4] 12/15/26 03:58:52.355712 process_rtt_pong: bad dest of pong 162
+[prime_4] 12/15/26 03:58:53.279997 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:53.280020   sig client failed 46
+[prime_4] 12/15/26 03:58:53.280024 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:53.280027 validate signed message failed.
+[prime_4] 12/15/26 03:58:53.280029 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:53.280032 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:53.280035 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:53.877003 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:53.877043   sig client failed 46
+[prime_4] 12/15/26 03:58:53.877047 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:53.877050 validate signed message failed.
+[prime_4] 12/15/26 03:58:53.877053 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:53.877056 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:53.877058 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:53.877660 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:53.877679   sig client failed 46
+[prime_4] 12/15/26 03:58:53.877682 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:53.877685 validate signed message failed.
+[prime_4] 12/15/26 03:58:53.877693 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:53.877695 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:53.877698 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:55.282273 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:55.282294   sig client failed 46
+[prime_4] 12/15/26 03:58:55.282297 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:55.282300 validate signed message failed.
+[prime_4] 12/15/26 03:58:55.282303 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:55.282305 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:55.282308 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:55.878444 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:55.878463   sig client failed 46
+[prime_4] 12/15/26 03:58:55.878466 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:55.878468 validate signed message failed.
+[prime_4] 12/15/26 03:58:55.878471 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:55.878473 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:55.878476 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:55.878534 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:55.878538   sig client failed 46
+[prime_4] 12/15/26 03:58:55.878540 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:55.878543 validate signed message failed.
+[prime_4] 12/15/26 03:58:55.878545 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:55.878548 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:55.878550 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:55.878587 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:55.878590   sig client failed 46
+[prime_4] 12/15/26 03:58:55.878592 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:55.878595 validate signed message failed.
+[prime_4] 12/15/26 03:58:55.878597 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:55.878599 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:55.878602 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:57.358156 process_rtt_pong: pong (50701) for ping that expired from 1.
+[prime_4] 12/15/26 03:58:57.877857 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:57.877905   sig client failed 46
+[prime_4] 12/15/26 03:58:57.877917 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:57.877926 validate signed message failed.
+[prime_4] 12/15/26 03:58:57.877936 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:57.877945 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:57.877954 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:57.878323 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:57.878386   sig client failed 46
+[prime_4] 12/15/26 03:58:57.878406 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:57.878416 validate signed message failed.
+[prime_4] 12/15/26 03:58:57.878426 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:57.878435 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:57.878444 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:57.878615 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:57.878633   sig client failed 46
+[prime_4] 12/15/26 03:58:57.878643 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:57.878652 validate signed message failed.
+[prime_4] 12/15/26 03:58:57.878662 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:57.878671 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:57.878680 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:58.281979 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:58:58.282155   sig client failed 46
+[prime_4] 12/15/26 03:58:58.282161 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:58.282164 validate signed message failed.
+[prime_4] 12/15/26 03:58:58.282166 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:58.282172 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:58.282175 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:59.878198 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:59.878218   sig client failed 46
+[prime_4] 12/15/26 03:58:59.878221 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:59.878229 validate signed message failed.
+[prime_4] 12/15/26 03:58:59.878232 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:59.878383 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:59.878387 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:59.878418 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:58:59.878424   sig client failed 46
+[prime_4] 12/15/26 03:58:59.878427 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:59.878429 validate signed message failed.
+[prime_4] 12/15/26 03:58:59.878432 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:59.878434 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:59.878437 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:59.878621 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:59.878634   sig client failed 46
+[prime_4] 12/15/26 03:58:59.878637 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:59.878640 validate signed message failed.
+[prime_4] 12/15/26 03:58:59.878642 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:59.878645 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:59.878647 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:58:59.878887 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:58:59.878898   sig client failed 46
+[prime_4] 12/15/26 03:58:59.879013 validate failure: invalid signature
+[prime_4] 12/15/26 03:58:59.879017 validate signed message failed.
+[prime_4] 12/15/26 03:58:59.879021 event 0 of po-request invalid
+[prime_4] 12/15/26 03:58:59.879024 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:58:59.879026 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:01.878756 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:01.878892   sig client failed 46
+[prime_4] 12/15/26 03:59:01.878948 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:01.878954 validate signed message failed.
+[prime_4] 12/15/26 03:59:01.878957 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:01.878960 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:01.878963 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:01.879156 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:01.879192   sig client failed 46
+[prime_4] 12/15/26 03:59:01.879220 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:01.879223 validate signed message failed.
+[prime_4] 12/15/26 03:59:01.879225 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:01.879228 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:01.879231 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:01.879299 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:01.879302   sig client failed 46
+[prime_4] 12/15/26 03:59:01.879305 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:01.879307 validate signed message failed.
+[prime_4] 12/15/26 03:59:01.879309 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:01.879312 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:01.879314 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:01.879391 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:01.879395   sig client failed 46
+[prime_4] 12/15/26 03:59:01.879397 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:01.879400 validate signed message failed.
+[prime_4] 12/15/26 03:59:01.879402 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:01.879405 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:01.879407 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:03.880649 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:03.880674   sig client failed 46
+[prime_4] 12/15/26 03:59:03.880677 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:03.880680 validate signed message failed.
+[prime_4] 12/15/26 03:59:03.880682 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:03.880685 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:03.880688 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:03.880774 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:03.880784   sig client failed 46
+[prime_4] 12/15/26 03:59:03.880787 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:03.880789 validate signed message failed.
+[prime_4] 12/15/26 03:59:03.880796 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:03.880798 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:03.880801 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:03.880865 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:03.880868   sig client failed 46
+[prime_4] 12/15/26 03:59:03.880870 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:03.880873 validate signed message failed.
+[prime_4] 12/15/26 03:59:03.880875 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:03.880878 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:03.880880 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:03.880946 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:03.880952   sig client failed 46
+[prime_4] 12/15/26 03:59:03.880955 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:03.880957 validate signed message failed.
+[prime_4] 12/15/26 03:59:03.880960 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:03.880965 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:03.880968 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:05.879278 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:05.879633   sig client failed 46
+[prime_4] 12/15/26 03:59:05.879961 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:05.880002 validate signed message failed.
+[prime_4] 12/15/26 03:59:05.880187 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:05.880388 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:05.880552 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:05.880766 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:05.880796   sig client failed 46
+[prime_4] 12/15/26 03:59:05.880800 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:05.880803 validate signed message failed.
+[prime_4] 12/15/26 03:59:05.880806 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:05.880808 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:05.880811 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:05.880875 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:05.880877   sig client failed 46
+[prime_4] 12/15/26 03:59:05.880880 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:05.880882 validate signed message failed.
+[prime_4] 12/15/26 03:59:05.880885 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:05.880887 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:05.880890 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:05.880949 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:05.880952   sig client failed 46
+[prime_4] 12/15/26 03:59:05.880954 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:05.880957 validate signed message failed.
+[prime_4] 12/15/26 03:59:05.880959 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:05.880961 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:05.880964 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:07.879798 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:07.879839   sig client failed 46
+[prime_4] 12/15/26 03:59:07.879850 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:07.879859 validate signed message failed.
+[prime_4] 12/15/26 03:59:07.879869 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:07.879878 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:07.879889 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:07.879927 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:07.879938   sig client failed 46
+[prime_4] 12/15/26 03:59:07.879947 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:07.879957 validate signed message failed.
+[prime_4] 12/15/26 03:59:07.879976 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:07.879985 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:07.879994 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:07.880786 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:07.881024   sig client failed 46
+[prime_4] 12/15/26 03:59:07.881039 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:07.881048 validate signed message failed.
+[prime_4] 12/15/26 03:59:07.881058 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:07.881078 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:07.881088 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:07.881161 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:07.881181   sig client failed 46
+[prime_4] 12/15/26 03:59:07.881191 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:07.881200 validate signed message failed.
+[prime_4] 12/15/26 03:59:07.881209 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:07.881218 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:07.881227 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:09.880026 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:09.880052   sig client failed 46
+[prime_4] 12/15/26 03:59:09.880056 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:09.880059 validate signed message failed.
+[prime_4] 12/15/26 03:59:09.880061 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:09.880064 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:09.880067 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:09.880131 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:09.880138   sig client failed 46
+[prime_4] 12/15/26 03:59:09.880141 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:09.880144 validate signed message failed.
+[prime_4] 12/15/26 03:59:09.880147 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:09.880153 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:09.880156 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:09.880481 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:09.880494   sig client failed 46
+[prime_4] 12/15/26 03:59:09.880497 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:09.880499 validate signed message failed.
+[prime_4] 12/15/26 03:59:09.880505 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:09.880509 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:09.880514 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:09.880753 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:09.880764   sig client failed 46
+[prime_4] 12/15/26 03:59:09.880767 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:09.880781 validate signed message failed.
+[prime_4] 12/15/26 03:59:09.880784 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:09.880789 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:09.880792 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:11.859838 process_rtt_pong: bad dest of pong -2046820348
+[prime_4] 12/15/26 03:59:11.880434 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:11.880470   sig client failed 46
+[prime_4] 12/15/26 03:59:11.880473 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:11.880476 validate signed message failed.
+[prime_4] 12/15/26 03:59:11.880479 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:11.880482 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:11.880485 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:11.882625 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:11.882646   sig client failed 46
+[prime_4] 12/15/26 03:59:11.882649 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:11.882653 validate signed message failed.
+[prime_4] 12/15/26 03:59:11.882656 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:11.882661 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:11.882664 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:11.882735 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:11.882738   sig client failed 46
+[prime_4] 12/15/26 03:59:11.882741 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:11.882748 validate signed message failed.
+[prime_4] 12/15/26 03:59:11.882750 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:11.882755 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:11.882758 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:11.882822 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:11.882828   sig client failed 46
+[prime_4] 12/15/26 03:59:11.882831 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:11.882836 validate signed message failed.
+[prime_4] 12/15/26 03:59:11.882838 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:11.882849 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:11.882852 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:13.880805 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:13.880843   sig client failed 46
+[prime_4] 12/15/26 03:59:13.880847 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:13.880850 validate signed message failed.
+[prime_4] 12/15/26 03:59:13.880852 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:13.880855 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:13.880858 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:13.881166 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:13.881174   sig client failed 46
+[prime_4] 12/15/26 03:59:13.881177 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:13.881179 validate signed message failed.
+[prime_4] 12/15/26 03:59:13.881182 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:13.881184 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:13.881187 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:13.881431 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:13.881440   sig client failed 46
+[prime_4] 12/15/26 03:59:13.881442 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:13.881445 validate signed message failed.
+[prime_4] 12/15/26 03:59:13.881447 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:13.881450 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:13.881452 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:13.882713 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:13.882784   sig client failed 46
+[prime_4] 12/15/26 03:59:13.882824 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:13.882860 validate signed message failed.
+[prime_4] 12/15/26 03:59:13.882891 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:13.882930 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:13.882964 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:14.358832 process_rtt_pong: bad dest of pong 8519684
+[prime_4] 12/15/26 03:59:14.860115 process_rtt_pong: bad dest of pong 184
+[prime_4] 12/15/26 03:59:15.883774 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:15.883795   sig client failed 46
+[prime_4] 12/15/26 03:59:15.883798 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:15.883800 validate signed message failed.
+[prime_4] 12/15/26 03:59:15.883803 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:15.883806 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:15.883808 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:15.883835 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:15.883846   sig client failed 46
+[prime_4] 12/15/26 03:59:15.883849 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:15.883852 validate signed message failed.
+[prime_4] 12/15/26 03:59:15.883854 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:15.883856 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:15.883859 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:15.883928 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:15.883937   sig client failed 46
+[prime_4] 12/15/26 03:59:15.883942 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:15.883945 validate signed message failed.
+[prime_4] 12/15/26 03:59:15.883950 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:15.883953 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:15.883958 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:15.884046 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:15.884063   sig client failed 46
+[prime_4] 12/15/26 03:59:15.884067 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:15.884094 validate signed message failed.
+[prime_4] 12/15/26 03:59:15.884101 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:15.884124 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:15.884128 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:17.860036 process_rtt_measure: bad dest of pong 3670020
+[prime_4] 12/15/26 03:59:17.881263 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:17.881288   sig client failed 46
+[prime_4] 12/15/26 03:59:17.881320 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:17.881325 validate signed message failed.
+[prime_4] 12/15/26 03:59:17.881327 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:17.881330 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:17.881333 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:17.881399 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:17.881404   sig client failed 46
+[prime_4] 12/15/26 03:59:17.881407 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:17.881409 validate signed message failed.
+[prime_4] 12/15/26 03:59:17.881412 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:17.881414 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:17.881417 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:17.881684 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:17.881734   sig client failed 46
+[prime_4] 12/15/26 03:59:17.881739 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:17.881741 validate signed message failed.
+[prime_4] 12/15/26 03:59:17.881744 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:17.881747 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:17.881749 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:17.882001 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:17.882008   sig client failed 46
+[prime_4] 12/15/26 03:59:17.882011 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:17.882013 validate signed message failed.
+[prime_4] 12/15/26 03:59:17.882016 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:17.882018 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:17.882021 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:19.881593 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:19.881633   sig client failed 46
+[prime_4] 12/15/26 03:59:19.881636 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:19.881639 validate signed message failed.
+[prime_4] 12/15/26 03:59:19.881641 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:19.881644 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:19.881647 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:19.881863 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:19.881872   sig client failed 46
+[prime_4] 12/15/26 03:59:19.881875 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:19.881878 validate signed message failed.
+[prime_4] 12/15/26 03:59:19.881880 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:19.881883 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:19.881885 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:19.881951 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:19.881954   sig client failed 46
+[prime_4] 12/15/26 03:59:19.881956 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:19.881958 validate signed message failed.
+[prime_4] 12/15/26 03:59:19.881961 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:19.881963 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:19.881966 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:19.882243 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:19.882693   sig client failed 46
+[prime_4] 12/15/26 03:59:19.882702 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:19.882705 validate signed message failed.
+[prime_4] 12/15/26 03:59:19.882707 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:19.882710 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:19.882712 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:21.882344 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:21.882392   sig client failed 46
+[prime_4] 12/15/26 03:59:21.882398 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:21.882400 validate signed message failed.
+[prime_4] 12/15/26 03:59:21.882403 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:21.882406 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:21.882408 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:21.882470 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:21.882475   sig client failed 46
+[prime_4] 12/15/26 03:59:21.882477 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:21.882487 validate signed message failed.
+[prime_4] 12/15/26 03:59:21.882489 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:21.882492 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:21.882494 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:21.883351 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:21.883366   sig client failed 46
+[prime_4] 12/15/26 03:59:21.883369 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:21.883371 validate signed message failed.
+[prime_4] 12/15/26 03:59:21.883374 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:21.883376 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:21.883379 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:21.883443 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:21.883446   sig client failed 46
+[prime_4] 12/15/26 03:59:21.883448 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:21.883451 validate signed message failed.
+[prime_4] 12/15/26 03:59:21.883453 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:21.883456 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:21.883458 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:23.882502 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:23.882581   sig client failed 46
+[prime_4] 12/15/26 03:59:23.882602 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:23.882605 validate signed message failed.
+[prime_4] 12/15/26 03:59:23.882608 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:23.882610 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:23.882613 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:23.882678 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:23.882683   sig client failed 46
+[prime_4] 12/15/26 03:59:23.882686 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:23.882688 validate signed message failed.
+[prime_4] 12/15/26 03:59:23.882691 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:23.882693 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:23.882696 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:23.882942 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:23.882956   sig client failed 46
+[prime_4] 12/15/26 03:59:23.882960 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:23.882962 validate signed message failed.
+[prime_4] 12/15/26 03:59:23.882965 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:23.882967 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:23.883002 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:23.883226 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:23.883275   sig client failed 46
+[prime_4] 12/15/26 03:59:23.883290 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:23.883366 validate signed message failed.
+[prime_4] 12/15/26 03:59:23.883372 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:23.883375 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:23.883377 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:25.882994 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:25.883114   sig client failed 46
+[prime_4] 12/15/26 03:59:25.883130 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:25.883133 validate signed message failed.
+[prime_4] 12/15/26 03:59:25.883135 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:25.883138 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:25.883141 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:25.883173 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:25.883176   sig client failed 46
+[prime_4] 12/15/26 03:59:25.883178 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:25.883181 validate signed message failed.
+[prime_4] 12/15/26 03:59:25.883333 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:25.883338 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:25.883340 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:25.883440 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:25.883445   sig client failed 46
+[prime_4] 12/15/26 03:59:25.883448 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:25.883451 validate signed message failed.
+[prime_4] 12/15/26 03:59:25.883459 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:25.883461 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:25.883464 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:25.884496 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:25.884513   sig client failed 46
+[prime_4] 12/15/26 03:59:25.884535 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:25.884538 validate signed message failed.
+[prime_4] 12/15/26 03:59:25.884552 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:25.884555 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:25.884560 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:27.361556 process_rtt_pong: pong (155) for ping that expired from 1.
+[prime_4] 12/15/26 03:59:27.862644 process_rtt_measure: bad dest of pong 53252
+[prime_4] 12/15/26 03:59:27.883566 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:27.883590   sig client failed 46
+[prime_4] 12/15/26 03:59:27.883594 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:27.883597 validate signed message failed.
+[prime_4] 12/15/26 03:59:27.883599 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:27.883602 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:27.883605 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:27.883813 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:27.883824   sig client failed 46
+[prime_4] 12/15/26 03:59:27.883827 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:27.883833 validate signed message failed.
+[prime_4] 12/15/26 03:59:27.883836 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:27.883853 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:27.883856 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:27.884336 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:27.884346   sig client failed 46
+[prime_4] 12/15/26 03:59:27.884349 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:27.884352 validate signed message failed.
+[prime_4] 12/15/26 03:59:27.884357 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:27.884359 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:27.884362 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:27.884850 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:27.884860   sig client failed 46
+[prime_4] 12/15/26 03:59:27.884863 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:27.884865 validate signed message failed.
+[prime_4] 12/15/26 03:59:27.884870 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:27.884873 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:27.884875 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:29.883799 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:29.883888   sig client failed 46
+[prime_4] 12/15/26 03:59:29.883895 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:29.883898 validate signed message failed.
+[prime_4] 12/15/26 03:59:29.883900 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:29.883903 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:29.883906 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:29.884133 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:29.884143   sig client failed 46
+[prime_4] 12/15/26 03:59:29.884146 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:29.884148 validate signed message failed.
+[prime_4] 12/15/26 03:59:29.884151 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:29.884153 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:29.884156 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:29.884276 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:29.884359   sig client failed 46
+[prime_4] 12/15/26 03:59:29.884370 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:29.884420 validate signed message failed.
+[prime_4] 12/15/26 03:59:29.884430 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:29.884469 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:29.884479 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:29.885088 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:29.885168   sig client failed 46
+[prime_4] 12/15/26 03:59:29.885226 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:29.885283 validate signed message failed.
+[prime_4] 12/15/26 03:59:29.885329 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:29.885380 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:29.885411 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:30.860114 process_rtt_pong: pong (12320848) for ping that expired from 1.
+[prime_4] 12/15/26 03:59:31.884322 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:31.884358   sig client failed 46
+[prime_4] 12/15/26 03:59:31.884362 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:31.884365 validate signed message failed.
+[prime_4] 12/15/26 03:59:31.884368 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:31.884371 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:31.884374 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:31.884460 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:31.884466   sig client failed 46
+[prime_4] 12/15/26 03:59:31.884469 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:31.884472 validate signed message failed.
+[prime_4] 12/15/26 03:59:31.884474 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:31.884476 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:31.884479 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:31.885022 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:31.885029   sig client failed 46
+[prime_4] 12/15/26 03:59:31.885032 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:31.885034 validate signed message failed.
+[prime_4] 12/15/26 03:59:31.885037 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:31.885039 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:31.885042 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:31.885904 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:31.885917   sig client failed 46
+[prime_4] 12/15/26 03:59:31.885920 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:31.885923 validate signed message failed.
+[prime_4] 12/15/26 03:59:31.885925 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:31.885931 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:31.885934 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:33.885305 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:33.885329   sig client failed 46
+[prime_4] 12/15/26 03:59:33.885332 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:33.885335 validate signed message failed.
+[prime_4] 12/15/26 03:59:33.885337 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:33.885340 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:33.885343 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:33.885877 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:33.885891   sig client failed 46
+[prime_4] 12/15/26 03:59:33.885894 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:33.885897 validate signed message failed.
+[prime_4] 12/15/26 03:59:33.885899 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:33.885904 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:33.885907 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:33.886669 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:33.886683   sig client failed 46
+[prime_4] 12/15/26 03:59:33.886686 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:33.886690 validate signed message failed.
+[prime_4] 12/15/26 03:59:33.886693 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:33.886902 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:33.886907 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:33.887475 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:33.887485   sig client failed 46
+[prime_4] 12/15/26 03:59:33.887487 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:33.887490 validate signed message failed.
+[prime_4] 12/15/26 03:59:33.887492 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:33.887495 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:33.887498 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:34.862380 process_rtt_pong: pong (-335544232) for ping that expired from 1.
+[prime_4] 12/15/26 03:59:35.885694 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:35.885724   sig client failed 46
+[prime_4] 12/15/26 03:59:35.885728 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:35.885731 validate signed message failed.
+[prime_4] 12/15/26 03:59:35.885734 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:35.885737 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:35.885739 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:35.885994 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:35.886003   sig client failed 46
+[prime_4] 12/15/26 03:59:35.886006 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:35.886009 validate signed message failed.
+[prime_4] 12/15/26 03:59:35.886011 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:35.886014 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:35.886017 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:35.887367 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:35.887428   sig client failed 46
+[prime_4] 12/15/26 03:59:35.887433 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:35.887436 validate signed message failed.
+[prime_4] 12/15/26 03:59:35.887438 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:35.887441 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:35.887444 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:35.888373 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:35.888428   sig client failed 46
+[prime_4] 12/15/26 03:59:35.888439 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:35.888448 validate signed message failed.
+[prime_4] 12/15/26 03:59:35.888477 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:35.888480 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:35.888483 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:37.862682 process_rtt_pong: bad dest of pong 48
+[prime_4] 12/15/26 03:59:37.885618 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:37.885647   sig client failed 46
+[prime_4] 12/15/26 03:59:37.885651 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:37.885654 validate signed message failed.
+[prime_4] 12/15/26 03:59:37.885656 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:37.885659 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:37.885662 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:37.885741 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:37.885750   sig client failed 46
+[prime_4] 12/15/26 03:59:37.885753 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:37.885756 validate signed message failed.
+[prime_4] 12/15/26 03:59:37.885758 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:37.885761 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:37.885767 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:37.887592 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:37.887609   sig client failed 46
+[prime_4] 12/15/26 03:59:37.887612 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:37.887615 validate signed message failed.
+[prime_4] 12/15/26 03:59:37.887618 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:37.887620 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:37.887623 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:37.888559 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:37.888570   sig client failed 46
+[prime_4] 12/15/26 03:59:37.888573 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:37.888576 validate signed message failed.
+[prime_4] 12/15/26 03:59:37.888578 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:37.888581 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:37.888583 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:39.862596 process_rtt_pong: bad dest of pong 76
+[prime_4] 12/15/26 03:59:39.886403 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:39.886422   sig client failed 46
+[prime_4] 12/15/26 03:59:39.886425 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:39.886428 validate signed message failed.
+[prime_4] 12/15/26 03:59:39.886431 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:39.886433 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:39.886436 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:39.886642 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:39.886722   sig client failed 46
+[prime_4] 12/15/26 03:59:39.886741 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:39.886744 validate signed message failed.
+[prime_4] 12/15/26 03:59:39.886747 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:39.886749 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:39.886752 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:39.887286 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:39.887301   sig client failed 46
+[prime_4] 12/15/26 03:59:39.887304 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:39.887307 validate signed message failed.
+[prime_4] 12/15/26 03:59:39.887309 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:39.887312 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:39.887314 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:39.888043 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:39.888095   sig client failed 46
+[prime_4] 12/15/26 03:59:39.888100 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:39.888103 validate signed message failed.
+[prime_4] 12/15/26 03:59:39.888106 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:39.888109 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:39.888111 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:41.887927 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:41.888003   sig client failed 46
+[prime_4] 12/15/26 03:59:41.888033 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:41.888062 validate signed message failed.
+[prime_4] 12/15/26 03:59:41.888090 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:41.888118 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:41.888150 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:41.888213 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:41.888252   sig client failed 46
+[prime_4] 12/15/26 03:59:41.888256 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:41.888259 validate signed message failed.
+[prime_4] 12/15/26 03:59:41.888261 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:41.888264 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:41.888266 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:41.888624 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:41.888690   sig client failed 46
+[prime_4] 12/15/26 03:59:41.888696 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:41.888699 validate signed message failed.
+[prime_4] 12/15/26 03:59:41.888702 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:41.888704 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:41.888707 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:41.888779 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:41.888782   sig client failed 46
+[prime_4] 12/15/26 03:59:41.888785 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:41.888787 validate signed message failed.
+[prime_4] 12/15/26 03:59:41.888790 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:41.888792 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:41.888795 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:43.889095 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:43.889122   sig client failed 46
+[prime_4] 12/15/26 03:59:43.889126 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:43.889129 validate signed message failed.
+[prime_4] 12/15/26 03:59:43.889131 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:43.889134 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:43.889137 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:43.889165 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:43.889167   sig client failed 46
+[prime_4] 12/15/26 03:59:43.889170 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:43.889172 validate signed message failed.
+[prime_4] 12/15/26 03:59:43.889175 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:43.889177 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:43.889180 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:43.889240 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:43.889247   sig client failed 46
+[prime_4] 12/15/26 03:59:43.889250 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:43.889252 validate signed message failed.
+[prime_4] 12/15/26 03:59:43.889255 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:43.889257 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:43.889260 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:43.889320 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:43.889323   sig client failed 46
+[prime_4] 12/15/26 03:59:43.889326 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:43.889328 validate signed message failed.
+[prime_4] 12/15/26 03:59:43.889330 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:43.889333 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:43.889363 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:45.887251 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:45.887292   sig client failed 46
+[prime_4] 12/15/26 03:59:45.887296 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:45.887299 validate signed message failed.
+[prime_4] 12/15/26 03:59:45.887302 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:45.887305 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:45.887307 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:45.887359 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:45.887362   sig client failed 46
+[prime_4] 12/15/26 03:59:45.887365 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:45.887368 validate signed message failed.
+[prime_4] 12/15/26 03:59:45.887370 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:45.887469 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:45.887473 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:45.887697 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:45.887703   sig client failed 46
+[prime_4] 12/15/26 03:59:45.887706 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:45.887708 validate signed message failed.
+[prime_4] 12/15/26 03:59:45.887711 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:45.887713 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:45.887716 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:45.887951 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:45.887955   sig client failed 46
+[prime_4] 12/15/26 03:59:45.887958 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:45.887960 validate signed message failed.
+[prime_4] 12/15/26 03:59:45.887963 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:45.887965 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:45.887968 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:47.887754 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:47.887779   sig client failed 46
+[prime_4] 12/15/26 03:59:47.887782 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:47.887785 validate signed message failed.
+[prime_4] 12/15/26 03:59:47.887787 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:47.887790 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:47.887793 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:47.887833 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:47.887837   sig client failed 46
+[prime_4] 12/15/26 03:59:47.887839 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:47.887842 validate signed message failed.
+[prime_4] 12/15/26 03:59:47.887844 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:47.887846 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:47.887849 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:47.888203 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:47.888246   sig client failed 46
+[prime_4] 12/15/26 03:59:47.888272 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:47.888301 validate signed message failed.
+[prime_4] 12/15/26 03:59:47.889114 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:47.889129 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:47.889132 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:47.889213 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:47.889222   sig client failed 46
+[prime_4] 12/15/26 03:59:47.889225 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:47.889228 validate signed message failed.
+[prime_4] 12/15/26 03:59:47.889230 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:47.889233 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:47.889236 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:49.890065 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:49.890090   sig client failed 46
+[prime_4] 12/15/26 03:59:49.890094 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:49.890096 validate signed message failed.
+[prime_4] 12/15/26 03:59:49.890099 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:49.890102 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:49.890104 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:49.890133 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:49.890136   sig client failed 46
+[prime_4] 12/15/26 03:59:49.890138 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:49.890141 validate signed message failed.
+[prime_4] 12/15/26 03:59:49.890143 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:49.890145 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:49.890148 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:49.890208 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:49.890213   sig client failed 46
+[prime_4] 12/15/26 03:59:49.890216 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:49.890222 validate signed message failed.
+[prime_4] 12/15/26 03:59:49.890225 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:49.890227 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:49.890230 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:49.890293 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:49.890299   sig client failed 46
+[prime_4] 12/15/26 03:59:49.890302 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:49.890307 validate signed message failed.
+[prime_4] 12/15/26 03:59:49.890309 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:49.890315 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:49.890317 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:51.364476 process_rtt_pong: bad dest of pong 54788
+[prime_4] 12/15/26 03:59:51.890407 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:51.890444   sig client failed 46
+[prime_4] 12/15/26 03:59:51.890448 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:51.890450 validate signed message failed.
+[prime_4] 12/15/26 03:59:51.890453 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:51.890456 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:51.890535 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:51.890746 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:51.890759   sig client failed 46
+[prime_4] 12/15/26 03:59:51.890761 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:51.890764 validate signed message failed.
+[prime_4] 12/15/26 03:59:51.890767 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:51.890769 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:51.890774 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:51.890844 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:51.890847   sig client failed 46
+[prime_4] 12/15/26 03:59:51.890849 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:51.890852 validate signed message failed.
+[prime_4] 12/15/26 03:59:51.890854 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:51.890857 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:51.890861 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:51.891374 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:51.891385   sig client failed 46
+[prime_4] 12/15/26 03:59:51.891388 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:51.891391 validate signed message failed.
+[prime_4] 12/15/26 03:59:51.891402 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:51.891406 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:51.891409 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:53.890459 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:53.890496   sig client failed 46
+[prime_4] 12/15/26 03:59:53.890499 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:53.890502 validate signed message failed.
+[prime_4] 12/15/26 03:59:53.890505 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:53.890507 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:53.890510 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:53.891712 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:53.891729   sig client failed 46
+[prime_4] 12/15/26 03:59:53.891732 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:53.891734 validate signed message failed.
+[prime_4] 12/15/26 03:59:53.891737 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:53.891742 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:53.891745 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:53.891826 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:53.891833   sig client failed 46
+[prime_4] 12/15/26 03:59:53.891836 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:53.891841 validate signed message failed.
+[prime_4] 12/15/26 03:59:53.891844 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:53.891849 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:53.891852 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:53.891968 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:53.891997   sig client failed 46
+[prime_4] 12/15/26 03:59:53.892004 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:53.892006 validate signed message failed.
+[prime_4] 12/15/26 03:59:53.892011 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:53.892014 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:53.892019 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:55.364702 process_rtt_pong: pong (53633) for ping that expired from 1.
+[prime_4] 12/15/26 03:59:55.890438 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:55.890464   sig client failed 46
+[prime_4] 12/15/26 03:59:55.890468 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:55.890470 validate signed message failed.
+[prime_4] 12/15/26 03:59:55.890473 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:55.890477 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:55.890480 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:55.891160 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:55.891172   sig client failed 46
+[prime_4] 12/15/26 03:59:55.891175 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:55.891177 validate signed message failed.
+[prime_4] 12/15/26 03:59:55.891180 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:55.891186 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:55.891188 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:55.891791 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:55.891800   sig client failed 46
+[prime_4] 12/15/26 03:59:55.891803 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:55.891806 validate signed message failed.
+[prime_4] 12/15/26 03:59:55.891809 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:55.891813 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:55.891816 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:55.892478 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:55.892495   sig client failed 46
+[prime_4] 12/15/26 03:59:55.892498 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:55.892500 validate signed message failed.
+[prime_4] 12/15/26 03:59:55.892503 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:55.892505 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:55.892508 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:57.891378 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:57.891401   sig client failed 46
+[prime_4] 12/15/26 03:59:57.891404 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:57.891407 validate signed message failed.
+[prime_4] 12/15/26 03:59:57.891410 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:57.891412 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:57.891415 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:57.891619 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:57.891631   sig client failed 46
+[prime_4] 12/15/26 03:59:57.891637 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:57.891640 validate signed message failed.
+[prime_4] 12/15/26 03:59:57.891642 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:57.891645 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:57.891647 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:57.892984 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:57.893075   sig client failed 46
+[prime_4] 12/15/26 03:59:57.893101 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:57.893126 validate signed message failed.
+[prime_4] 12/15/26 03:59:57.893135 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:57.893196 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:57.893231 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:57.893587 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:57.893625   sig client failed 46
+[prime_4] 12/15/26 03:59:57.893647 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:57.893738 validate signed message failed.
+[prime_4] 12/15/26 03:59:57.893743 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:57.893745 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:57.893748 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:59.891646 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:59.891670   sig client failed 46
+[prime_4] 12/15/26 03:59:59.891673 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:59.891676 validate signed message failed.
+[prime_4] 12/15/26 03:59:59.891679 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:59.891681 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:59.891692 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:59.891721 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 03:59:59.891728   sig client failed 46
+[prime_4] 12/15/26 03:59:59.891731 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:59.891737 validate signed message failed.
+[prime_4] 12/15/26 03:59:59.891740 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:59.891742 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:59.891745 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:59.891806 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:59.891812   sig client failed 46
+[prime_4] 12/15/26 03:59:59.891815 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:59.891817 validate signed message failed.
+[prime_4] 12/15/26 03:59:59.891820 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:59.891822 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:59.891825 validate failed for type po_request from 1
+[prime_4] 12/15/26 03:59:59.892170 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 03:59:59.892183   sig client failed 46
+[prime_4] 12/15/26 03:59:59.892186 validate failure: invalid signature
+[prime_4] 12/15/26 03:59:59.892190 validate signed message failed.
+[prime_4] 12/15/26 03:59:59.892195 event 0 of po-request invalid
+[prime_4] 12/15/26 03:59:59.892198 validate failure: invalid update in po-request
+[prime_4] 12/15/26 03:59:59.892203 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:01.891670 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:01.891694   sig client failed 46
+[prime_4] 12/15/26 04:00:01.891698 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:01.891701 validate signed message failed.
+[prime_4] 12/15/26 04:00:01.891703 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:01.891706 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:01.891709 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:01.891912 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:01.891924   sig client failed 46
+[prime_4] 12/15/26 04:00:01.891927 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:01.891930 validate signed message failed.
+[prime_4] 12/15/26 04:00:01.891932 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:01.891935 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:01.891937 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:01.892695 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:01.892755   sig client failed 46
+[prime_4] 12/15/26 04:00:01.892782 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:01.892810 validate signed message failed.
+[prime_4] 12/15/26 04:00:01.892838 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:01.892894 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:01.892932 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:01.893309 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:01.893354   sig client failed 46
+[prime_4] 12/15/26 04:00:01.893359 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:01.893362 validate signed message failed.
+[prime_4] 12/15/26 04:00:01.893364 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:01.893367 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:01.893370 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:03.892154 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:03.892180   sig client failed 46
+[prime_4] 12/15/26 04:00:03.892183 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:03.892186 validate signed message failed.
+[prime_4] 12/15/26 04:00:03.892188 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:03.892191 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:03.892194 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:03.892401 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:03.892411   sig client failed 46
+[prime_4] 12/15/26 04:00:03.892414 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:03.892417 validate signed message failed.
+[prime_4] 12/15/26 04:00:03.892419 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:03.892422 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:03.892424 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:03.893269 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:03.893283   sig client failed 46
+[prime_4] 12/15/26 04:00:03.893286 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:03.893288 validate signed message failed.
+[prime_4] 12/15/26 04:00:03.893291 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:03.893294 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:03.893296 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:03.893366 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:03.893372   sig client failed 46
+[prime_4] 12/15/26 04:00:03.893375 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:03.893380 validate signed message failed.
+[prime_4] 12/15/26 04:00:03.893383 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:03.893388 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:03.893391 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:05.892698 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:05.892723   sig client failed 46
+[prime_4] 12/15/26 04:00:05.892726 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:05.892729 validate signed message failed.
+[prime_4] 12/15/26 04:00:05.892732 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:05.892734 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:05.892737 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:05.892766 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:05.892769   sig client failed 46
+[prime_4] 12/15/26 04:00:05.892771 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:05.892774 validate signed message failed.
+[prime_4] 12/15/26 04:00:05.892776 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:05.892779 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:05.892781 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:05.893122 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:05.893150   sig client failed 46
+[prime_4] 12/15/26 04:00:05.893153 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:05.893156 validate signed message failed.
+[prime_4] 12/15/26 04:00:05.893158 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:05.893161 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:05.893163 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:05.893225 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:05.893232   sig client failed 46
+[prime_4] 12/15/26 04:00:05.893241 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:05.893243 validate signed message failed.
+[prime_4] 12/15/26 04:00:05.893246 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:05.893248 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:05.893251 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:06.866866 process_rtt_measure: bad dest of pong 5505028
+[prime_4] 12/15/26 04:00:07.893895 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:07.893942   sig client failed 46
+[prime_4] 12/15/26 04:00:07.893946 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:07.893949 validate signed message failed.
+[prime_4] 12/15/26 04:00:07.894006 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:07.894009 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:07.894012 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:07.894047 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:07.894050   sig client failed 46
+[prime_4] 12/15/26 04:00:07.894052 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:07.894055 validate signed message failed.
+[prime_4] 12/15/26 04:00:07.894058 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:07.894060 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:07.894063 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:07.894849 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:07.895004   sig client failed 46
+[prime_4] 12/15/26 04:00:07.895047 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:07.895073 validate signed message failed.
+[prime_4] 12/15/26 04:00:07.895157 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:07.895170 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:07.895239 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:07.895361 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:07.895368   sig client failed 46
+[prime_4] 12/15/26 04:00:07.895370 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:07.895373 validate signed message failed.
+[prime_4] 12/15/26 04:00:07.895375 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:07.895378 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:07.895380 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:09.893590 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:09.893640   sig client failed 46
+[prime_4] 12/15/26 04:00:09.893645 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:09.893648 validate signed message failed.
+[prime_4] 12/15/26 04:00:09.893651 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:09.893654 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:09.893656 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:09.893849 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:09.893862   sig client failed 46
+[prime_4] 12/15/26 04:00:09.893865 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:09.893868 validate signed message failed.
+[prime_4] 12/15/26 04:00:09.893870 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:09.893875 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:09.893877 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:09.894183 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:09.894197   sig client failed 46
+[prime_4] 12/15/26 04:00:09.894201 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:09.894204 validate signed message failed.
+[prime_4] 12/15/26 04:00:09.894208 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:09.894211 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:09.894214 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:09.894532 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:09.894545   sig client failed 46
+[prime_4] 12/15/26 04:00:09.894549 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:09.894551 validate signed message failed.
+[prime_4] 12/15/26 04:00:09.894556 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:09.894558 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:09.894561 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:11.894044 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:11.894063   sig client failed 46
+[prime_4] 12/15/26 04:00:11.894078 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:11.894083 validate signed message failed.
+[prime_4] 12/15/26 04:00:11.894085 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:11.894088 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:11.894094 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:11.894128 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:11.894131   sig client failed 46
+[prime_4] 12/15/26 04:00:11.894134 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:11.894136 validate signed message failed.
+[prime_4] 12/15/26 04:00:11.894139 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:11.894141 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:11.894144 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:11.895628 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:11.895652   sig client failed 46
+[prime_4] 12/15/26 04:00:11.895658 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:11.895661 validate signed message failed.
+[prime_4] 12/15/26 04:00:11.895664 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:11.895666 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:11.895669 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:11.895735 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:11.895738   sig client failed 46
+[prime_4] 12/15/26 04:00:11.895740 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:11.895743 validate signed message failed.
+[prime_4] 12/15/26 04:00:11.895745 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:11.895758 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:11.895761 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:13.894331 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:13.894355   sig client failed 46
+[prime_4] 12/15/26 04:00:13.894359 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:13.894361 validate signed message failed.
+[prime_4] 12/15/26 04:00:13.894364 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:13.894367 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:13.894370 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:13.894463 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:13.894467   sig client failed 46
+[prime_4] 12/15/26 04:00:13.894469 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:13.894472 validate signed message failed.
+[prime_4] 12/15/26 04:00:13.894474 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:13.894477 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:13.894479 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:13.894766 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:13.894775   sig client failed 46
+[prime_4] 12/15/26 04:00:13.894778 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:13.894795 validate signed message failed.
+[prime_4] 12/15/26 04:00:13.894805 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:13.894814 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:13.894823 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:13.895061 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:13.895080   sig client failed 46
+[prime_4] 12/15/26 04:00:13.895097 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:13.895159 validate signed message failed.
+[prime_4] 12/15/26 04:00:13.895169 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:13.895178 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:13.895188 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:15.895977 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:15.896014   sig client failed 46
+[prime_4] 12/15/26 04:00:15.896018 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:15.896021 validate signed message failed.
+[prime_4] 12/15/26 04:00:15.896023 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:15.896026 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:15.896029 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:15.896273 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:15.896285   sig client failed 46
+[prime_4] 12/15/26 04:00:15.896288 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:15.896303 validate signed message failed.
+[prime_4] 12/15/26 04:00:15.896306 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:15.896311 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:15.896314 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:15.897279 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:15.897291   sig client failed 46
+[prime_4] 12/15/26 04:00:15.897294 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:15.897297 validate signed message failed.
+[prime_4] 12/15/26 04:00:15.897299 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:15.897306 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:15.897308 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:15.897888 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:15.897899   sig client failed 46
+[prime_4] 12/15/26 04:00:15.897901 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:15.897904 validate signed message failed.
+[prime_4] 12/15/26 04:00:15.897909 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:15.897912 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:15.897917 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:17.896751 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:17.896776   sig client failed 46
+[prime_4] 12/15/26 04:00:17.896779 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:17.896782 validate signed message failed.
+[prime_4] 12/15/26 04:00:17.896785 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:17.896787 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:17.896790 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:17.896821 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:17.896824   sig client failed 46
+[prime_4] 12/15/26 04:00:17.896826 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:17.896829 validate signed message failed.
+[prime_4] 12/15/26 04:00:17.897055 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:17.897059 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:17.897062 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:17.897989 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:17.898153   sig client failed 46
+[prime_4] 12/15/26 04:00:17.898196 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:17.898228 validate signed message failed.
+[prime_4] 12/15/26 04:00:17.898269 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:17.898308 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:17.898346 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:17.898765 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:17.898782   sig client failed 46
+[prime_4] 12/15/26 04:00:17.898786 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:17.898788 validate signed message failed.
+[prime_4] 12/15/26 04:00:17.898791 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:17.898794 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:17.898796 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:19.896684 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:19.896719   sig client failed 46
+[prime_4] 12/15/26 04:00:19.896723 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:19.896725 validate signed message failed.
+[prime_4] 12/15/26 04:00:19.896728 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:19.896731 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:19.896734 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:19.897165 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:19.897182   sig client failed 46
+[prime_4] 12/15/26 04:00:19.897186 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:19.897188 validate signed message failed.
+[prime_4] 12/15/26 04:00:19.897191 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:19.897194 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:19.897199 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:19.897281 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:19.897907   sig client failed 46
+[prime_4] 12/15/26 04:00:19.897923 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:19.897926 validate signed message failed.
+[prime_4] 12/15/26 04:00:19.897936 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:19.897938 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:19.897941 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:19.898857 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:19.898875   sig client failed 46
+[prime_4] 12/15/26 04:00:19.898878 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:19.898881 validate signed message failed.
+[prime_4] 12/15/26 04:00:19.898884 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:19.898886 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:19.898889 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:21.869395 process_rtt_measure: bad dest of pong 19460
+[prime_4] 12/15/26 04:00:21.897359 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:21.897378   sig client failed 46
+[prime_4] 12/15/26 04:00:21.897381 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:21.897384 validate signed message failed.
+[prime_4] 12/15/26 04:00:21.897386 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:21.897391 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:21.897394 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:21.897423 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:21.897429   sig client failed 46
+[prime_4] 12/15/26 04:00:21.897432 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:21.897434 validate signed message failed.
+[prime_4] 12/15/26 04:00:21.897437 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:21.897439 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:21.897442 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:21.897702 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:21.897718   sig client failed 46
+[prime_4] 12/15/26 04:00:21.897721 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:21.897723 validate signed message failed.
+[prime_4] 12/15/26 04:00:21.897726 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:21.897729 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:21.897731 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:21.897948 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:21.897954   sig client failed 46
+[prime_4] 12/15/26 04:00:21.897956 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:21.898057 validate signed message failed.
+[prime_4] 12/15/26 04:00:21.898065 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:21.898068 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:21.898073 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:23.897548 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:23.897586   sig client failed 46
+[prime_4] 12/15/26 04:00:23.897589 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:23.897592 validate signed message failed.
+[prime_4] 12/15/26 04:00:23.897595 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:23.897598 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:23.897600 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:23.897695 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:23.897700   sig client failed 46
+[prime_4] 12/15/26 04:00:23.897703 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:23.897706 validate signed message failed.
+[prime_4] 12/15/26 04:00:23.897708 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:23.897710 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:23.897713 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:23.898192 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:23.898200   sig client failed 46
+[prime_4] 12/15/26 04:00:23.898202 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:23.898205 validate signed message failed.
+[prime_4] 12/15/26 04:00:23.898207 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:23.898210 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:23.898213 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:23.898447 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:23.898453   sig client failed 46
+[prime_4] 12/15/26 04:00:23.898455 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:23.898458 validate signed message failed.
+[prime_4] 12/15/26 04:00:23.898468 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:23.898471 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:23.898473 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:25.898201 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:25.898242   sig client failed 46
+[prime_4] 12/15/26 04:00:25.898246 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:25.898249 validate signed message failed.
+[prime_4] 12/15/26 04:00:25.898252 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:25.898254 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:25.898257 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:25.898339 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:25.898344   sig client failed 46
+[prime_4] 12/15/26 04:00:25.898347 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:25.898349 validate signed message failed.
+[prime_4] 12/15/26 04:00:25.898352 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:25.898354 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:25.898357 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:25.898980 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:25.898994   sig client failed 46
+[prime_4] 12/15/26 04:00:25.898997 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:25.899000 validate signed message failed.
+[prime_4] 12/15/26 04:00:25.899002 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:25.899005 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:25.899008 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:25.899073 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:25.899076   sig client failed 46
+[prime_4] 12/15/26 04:00:25.899078 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:25.899081 validate signed message failed.
+[prime_4] 12/15/26 04:00:25.899083 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:25.899086 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:25.899088 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:27.898775 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:27.898793   sig client failed 46
+[prime_4] 12/15/26 04:00:27.898796 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:27.898799 validate signed message failed.
+[prime_4] 12/15/26 04:00:27.898802 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:27.898804 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:27.898807 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:27.898835 rsa_openssl_verify: verification failed. machine number = 31. 
+[prime_4] 12/15/26 04:00:27.898840   sig client failed 46
+[prime_4] 12/15/26 04:00:27.898843 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:27.898848 validate signed message failed.
+[prime_4] 12/15/26 04:00:27.898851 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:27.898854 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:27.898856 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:27.899155 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:27.899165   sig client failed 46
+[prime_4] 12/15/26 04:00:27.899168 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:27.899170 validate signed message failed.
+[prime_4] 12/15/26 04:00:27.899173 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:27.899175 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:27.899178 validate failed for type po_request from 1
+[prime_4] 12/15/26 04:00:27.899521 rsa_openssl_verify: verification failed. machine number = 32. 
+[prime_4] 12/15/26 04:00:27.899531   sig client failed 46
+[prime_4] 12/15/26 04:00:27.899534 validate failure: invalid signature
+[prime_4] 12/15/26 04:00:27.899539 validate signed message failed.
+[prime_4] 12/15/26 04:00:27.899541 event 0 of po-request invalid
+[prime_4] 12/15/26 04:00:27.899544 validate failure: invalid update in po-request
+[prime_4] 12/15/26 04:00:27.899546 validate failed for type po_request from 1
+

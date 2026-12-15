@@ -1,0 +1,863 @@
+[spines_ext_1] /===========================================================================\
+[spines_ext_1] | spines                                                                    |
+[spines_ext_1] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_ext_1] | all rights reserved.                                                      |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | spines is licensed under the spines open-source license.                  |
+[spines_ext_1] | you may only use this software in compliance with the license.            |
+[spines_ext_1] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | creators:                                                                 |
+[spines_ext_1] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_ext_1] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_ext_1] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_ext_1] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_ext_1] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_ext_1] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | major contributors:                                                       |
+[spines_ext_1] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_ext_1] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_ext_1] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | contributors:                                                             |
+[spines_ext_1] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_ext_1] | contact: spines@spines.org                                                |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | version 5.7, built february 29, 2024                                      |
+[spines_ext_1] |                                                                           |
+[spines_ext_1] | this product uses software developed by spread concepts llc for use       |
+[spines_ext_1] | in the spread toolkit. for more information about spread,                 |
+[spines_ext_1] | see http://www.spread.org                                                 |
+[spines_ext_1] \===========================================================================/
+[spines_ext_1] 
+[spines_ext_1] 12/15/26 02:19:18.044043 init_my_node: local identifier = 192.168.101.101
+[spines_ext_1] 12/15/26 02:19:18.044104 conf_load_conf_file: using file: spines_ext.conf
+[spines_ext_1] 12/15/26 02:19:18.044140 conf_set_it_crypto: changed crypto to true
+[spines_ext_1] 12/15/26 02:19:18.044164 conf_set_rr_crypto: changed crypto to false
+[spines_ext_1] degree = 5
+[spines_ext_1] ngbr[1] = (2,192.168.101.102)
+[spines_ext_1] ngbr[2] = (3,192.168.101.103)
+[spines_ext_1] ngbr[3] = (4,192.168.101.104)
+[spines_ext_1] ngbr[4] = (5,192.168.101.107)
+[spines_ext_1] ngbr[5] = (6,192.168.101.108)
+[spines_ext_1] 12/15/26 02:19:18.049776 create_node(): node 192.168.101.101 created
+[spines_ext_1] 12/15/26 02:19:18.050329 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_ext_1] 12/15/26 02:19:18.050340 create_node(): node 192.168.101.102 created
+[spines_ext_1] 12/15/26 02:19:18.050344 create_node(): node 192.168.101.103 created
+[spines_ext_1] 12/15/26 02:19:18.050347 create_node(): node 192.168.101.104 created
+[spines_ext_1] 12/15/26 02:19:18.050351 create_node(): node 192.168.101.107 created
+[spines_ext_1] 12/15/26 02:19:18.050354 create_node(): node 192.168.101.108 created
+[spines_int_1] /===========================================================================\
+[spines_int_1] | spines                                                                    |
+[spines_int_1] | copyright (c) 2003 - 2024 johns hopkins university                        |
+[spines_int_1] | all rights reserved.                                                      |
+[spines_int_1] |                                                                           |
+[spines_int_1] | spines is licensed under the spines open-source license.                  |
+[spines_int_1] | you may only use this software in compliance with the license.            |
+[spines_int_1] | a copy of the license can be found at http://www.spines.org/license.txt   |
+[spines_int_1] |                                                                           |
+[spines_int_1] | creators:                                                                 |
+[spines_int_1] |    yair amir                 yairamir@cs.jhu.edu                          |
+[spines_int_1] |    claudiu danilov           claudiu@cs.jhu.edu                           |
+[spines_int_1] |    john lane schultz         jschultz@spreadconcepts.com                  |
+[spines_int_1] |    daniel obenshain          dano@cs.jhu.edu                              |
+[spines_int_1] |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[spines_int_1] |    amy babay                 babay@cs.jhu.edu                             |
+[spines_int_1] |                                                                           |
+[spines_int_1] | major contributors:                                                       |
+[spines_int_1] |    john lane                 johnlane@cs.jhu.edu                          |
+[spines_int_1] |    raluca musaloiu-elefteri  ralucam@cs.jhu.edu                           |
+[spines_int_1] |    nilo rivera                nrivera@cs.jhu.edu                           |
+[spines_int_1] |                                                                           |
+[spines_int_1] | contributors:                                                             |
+[spines_int_1] |    sahiti bommareddy         sahiti@jhu.edu                               |
+[spines_int_1] |                                                                           |
+[spines_int_1] |                                                                           |
+[spines_int_1] | www:     www.spines.org      www.dsn.jhu.edu                              |
+[spines_int_1] | contact: spines@spines.org                                                |
+[spines_int_1] |                                                                           |
+[spines_int_1] | version 5.7, built february 29, 2024                                      |
+[spines_int_1] |                                                                           |
+[spines_int_1] | this product uses software developed by spread concepts llc for use       |
+[spines_int_1] | in the spread toolkit. for more information about spread,                 |
+[spines_int_1] | see http://www.spread.org                                                 |
+[spines_int_1] \===========================================================================/
+[spines_int_1] 
+[spines_int_1] 12/15/26 02:19:18.049754 init_my_node: local identifier = 192.168.101.101
+[spines_int_1] 12/15/26 02:19:18.049819 conf_load_conf_file: using file: spines_int.conf
+[spines_int_1] 12/15/26 02:19:18.049851 conf_set_it_crypto: changed crypto to true
+[spines_int_1] 12/15/26 02:19:18.049876 conf_set_rr_crypto: changed crypto to false
+[spines_ext_1] 12/15/26 02:19:18.050364 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_ext_1] 12/15/26 02:19:18.050368 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_ext_1] 12/15/26 02:19:18.050372 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_ext_1] 12/15/26 02:19:18.050375 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_ext_1] 12/15/26 02:19:18.050379 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_ext_1] 12/15/26 02:19:18.050382 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_ext_1] 12/15/26 02:19:18.050386 create_edge: 192.168.101.101 -> 192.168.101.107 created!
+[spines_ext_1] 12/15/26 02:19:18.050389 create_edge: 192.168.101.107 -> 192.168.101.101 created!
+[spines_ext_1] 12/15/26 02:19:18.050393 create_edge: 192.168.101.101 -> 192.168.101.108 created!
+[spines_ext_1] 12/15/26 02:19:18.050397 create_edge: 192.168.101.108 -> 192.168.101.101 created!
+[spines_ext_1] 12/15/26 02:19:18.050417 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_ext_1] 12/15/26 02:19:18.050421 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_ext_1] 12/15/26 02:19:18.050424 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_ext_1] 12/15/26 02:19:18.050428 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_ext_1] 12/15/26 02:19:18.050432 create_edge: 192.168.101.102 -> 192.168.101.107 created!
+[spines_ext_1] 12/15/26 02:19:18.050435 create_edge: 192.168.101.107 -> 192.168.101.102 created!
+[spines_ext_1] 12/15/26 02:19:18.050439 create_edge: 192.168.101.102 -> 192.168.101.108 created!
+[spines_ext_1] 12/15/26 02:19:18.050442 create_edge: 192.168.101.108 -> 192.168.101.102 created!
+[spines_ext_1] 12/15/26 02:19:18.050446 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_ext_1] 12/15/26 02:19:18.050449 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_ext_1] 12/15/26 02:19:18.050453 create_edge: 192.168.101.103 -> 192.168.101.107 created!
+[spines_ext_1] 12/15/26 02:19:18.050457 create_edge: 192.168.101.107 -> 192.168.101.103 created!
+[spines_ext_1] 12/15/26 02:19:18.050461 create_edge: 192.168.101.103 -> 192.168.101.108 created!
+[spines_ext_1] 12/15/26 02:19:18.050464 create_edge: 192.168.101.108 -> 192.168.101.103 created!
+[spines_ext_1] 12/15/26 02:19:18.050468 create_edge: 192.168.101.104 -> 192.168.101.107 created!
+[spines_ext_1] 12/15/26 02:19:18.050471 create_edge: 192.168.101.107 -> 192.168.101.104 created!
+[spines_ext_1] 12/15/26 02:19:18.050475 create_edge: 192.168.101.104 -> 192.168.101.108 created!
+[spines_ext_1] 12/15/26 02:19:18.050479 create_edge: 192.168.101.108 -> 192.168.101.104 created!
+[spines_ext_1] 12/15/26 02:19:18.050524 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_ext_1] 12/15/26 02:19:18.050534 create_network_leg: edge = (192.168.101.101 -> 192.168.101.102); local iid = 192.168.101.101; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_ext_1] 12/15/26 02:19:18.050581 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_ext_1] 12/15/26 02:19:18.050586 create_network_leg: edge = (192.168.101.101 -> 192.168.101.103); local iid = 192.168.101.101; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+[spines_ext_1] 12/15/26 02:19:18.050646 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_ext_1] 12/15/26 02:19:18.050652 create_network_leg: edge = (192.168.101.101 -> 192.168.101.104); local iid = 192.168.101.101; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_ext_1] 12/15/26 02:19:18.050722 create_interface: nid = 192.168.101.107; iid = 192.168.101.107; net_addr = 192.168.101.107
+[spines_ext_1] 12/15/26 02:19:18.050727 create_network_leg: edge = (192.168.101.101 -> 192.168.101.107); local iid = 192.168.101.101; remote iid = 192.168.101.107; remote addr = 192.168.101.107
+[spines_ext_1] 12/15/26 02:19:18.050786 create_interface: nid = 192.168.101.108; iid = 192.168.101.108; net_addr = 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.050792 create_network_leg: edge = (192.168.101.101 -> 192.168.101.108); local iid = 192.168.101.101; remote iid = 192.168.101.108; remote addr = 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.050803 routes: f-w compute time was 6 (us)
+[spines_ext_1] 
+[spines_ext_1] 12/15/26 02:19:18.050806 192.168.101.104 no route!!!
+[spines_ext_1] 12/15/26 02:19:18.050810 192.168.101.103 no route!!!
+[spines_ext_1] 12/15/26 02:19:18.050813 192.168.101.101 local node
+[spines_ext_1] 12/15/26 02:19:18.050816 192.168.101.107 no route!!!
+[spines_ext_1] 12/15/26 02:19:18.050819 192.168.101.102 no route!!!
+[spines_ext_1] 12/15/26 02:19:18.050822 192.168.101.108 no route!!!
+[spines_ext_1] 12/15/26 02:19:18.050826 
+[spines_ext_1] 
+[spines_ext_1] 12/15/26 02:19:18.050902 key exchange!! lk = 1e6a8c80
+[spines_ext_1] 12/15/26 02:19:18.051970 key exchange!! lk = 1e7820c0
+[spines_int_1] degree = 3
+[spines_int_1] ngbr[1] = (2,192.168.101.102)
+[spines_int_1] ngbr[2] = (3,192.168.101.103)
+[spines_int_1] ngbr[3] = (4,192.168.101.104)
+[spines_int_1] 12/15/26 02:19:18.053558 create_node(): node 192.168.101.101 created
+[spines_ext_1] 12/15/26 02:19:18.052638 key exchange!! lk = 1e782420
+[spines_ext_1] 12/15/26 02:19:18.053288 key exchange!! lk = 1e781a00
+[spines_int_1] 12/15/26 02:19:18.054113 create_interface: nid = 192.168.101.101; iid = 192.168.101.101; net_addr = 192.168.101.101
+[spines_int_1] 12/15/26 02:19:18.054127 create_node(): node 192.168.101.102 created
+[spines_int_1] 12/15/26 02:19:18.054131 create_node(): node 192.168.101.103 created
+[spines_int_1] 12/15/26 02:19:18.054135 create_node(): node 192.168.101.104 created
+[spines_int_1] 12/15/26 02:19:18.054139 create_edge: 192.168.101.101 -> 192.168.101.102 created!
+[spines_int_1] 12/15/26 02:19:18.054144 create_edge: 192.168.101.102 -> 192.168.101.101 created!
+[spines_ext_1] 12/15/26 02:19:18.053934 key exchange!! lk = 1e782300
+[spines_int_1] 12/15/26 02:19:18.054147 create_edge: 192.168.101.101 -> 192.168.101.103 created!
+[spines_int_1] 12/15/26 02:19:18.054153 create_edge: 192.168.101.103 -> 192.168.101.101 created!
+[spines_int_1] 12/15/26 02:19:18.054157 create_edge: 192.168.101.101 -> 192.168.101.104 created!
+[spines_int_1] 12/15/26 02:19:18.054161 create_edge: 192.168.101.104 -> 192.168.101.101 created!
+[spines_int_1] 12/15/26 02:19:18.054165 create_edge: 192.168.101.102 -> 192.168.101.103 created!
+[spines_int_1] 12/15/26 02:19:18.054168 create_edge: 192.168.101.103 -> 192.168.101.102 created!
+[spines_int_1] 12/15/26 02:19:18.054171 create_edge: 192.168.101.102 -> 192.168.101.104 created!
+[spines_int_1] 12/15/26 02:19:18.054175 create_edge: 192.168.101.104 -> 192.168.101.102 created!
+[spines_int_1] 12/15/26 02:19:18.054179 create_edge: 192.168.101.103 -> 192.168.101.104 created!
+[spines_int_1] 12/15/26 02:19:18.054182 create_edge: 192.168.101.104 -> 192.168.101.103 created!
+[spines_int_1] 12/15/26 02:19:18.054230 create_interface: nid = 192.168.101.102; iid = 192.168.101.102; net_addr = 192.168.101.102
+[spines_int_1] 12/15/26 02:19:18.054236 create_network_leg: edge = (192.168.101.101 -> 192.168.101.102); local iid = 192.168.101.101; remote iid = 192.168.101.102; remote addr = 192.168.101.102
+[spines_int_1] 12/15/26 02:19:18.054295 create_interface: nid = 192.168.101.103; iid = 192.168.101.103; net_addr = 192.168.101.103
+[spines_int_1] 12/15/26 02:19:18.054300 create_network_leg: edge = (192.168.101.101 -> 192.168.101.103); local iid = 192.168.101.101; remote iid = 192.168.101.103; remote addr = 192.168.101.103
+[spines_int_1] 12/15/26 02:19:18.054367 create_interface: nid = 192.168.101.104; iid = 192.168.101.104; net_addr = 192.168.101.104
+[spines_int_1] 12/15/26 02:19:18.054375 create_network_leg: edge = (192.168.101.101 -> 192.168.101.104); local iid = 192.168.101.101; remote iid = 192.168.101.104; remote addr = 192.168.101.104
+[spines_int_1] 12/15/26 02:19:18.054384 routes: f-w compute time was 4 (us)
+[spines_int_1] 
+[spines_int_1] 12/15/26 02:19:18.054388 192.168.101.104 no route!!!
+[spines_int_1] 12/15/26 02:19:18.054391 192.168.101.103 no route!!!
+[spines_int_1] 12/15/26 02:19:18.054394 192.168.101.101 local node
+[spines_int_1] 12/15/26 02:19:18.054398 192.168.101.102 no route!!!
+[spines_int_1] 12/15/26 02:19:18.054401 
+[spines_int_1] 
+[spines_int_1] 12/15/26 02:19:18.054462 key exchange!! lk = 10b7f9e0
+[spines_ext_1] 12/15/26 02:19:18.055658 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_int_1] 12/15/26 02:19:18.055915 key exchange!! lk = 10c1f630
+[spines_int_1] 12/15/26 02:19:18.056587 key exchange!! lk = 10c1f990
+[spines_int_1] 12/15/26 02:19:18.057766 warning: dissemination graphs do not work with undirected edges. will default to dynamic two disjoint paths
+[spines_int_1] 12/15/26 02:19:18.166205 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.166227 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.166535 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.166557 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.266325 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.266368 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.266652 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.266677 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.318575 updating incarnation stored for 192.168.101.102
+[spines_int_1] 12/15/26 02:19:18.318608 *** initiating state transfer to 192.168.101.102 ***
+[spines_ext_1] 12/15/26 02:19:18.325897 updating incarnation stored for 192.168.101.102
+[spines_ext_1] 12/15/26 02:19:18.325922 *** initiating state transfer to 192.168.101.102 ***
+[spines_int_1] 12/15/26 02:19:18.365952 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.366360 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.366380 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.366024 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.366405 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.366756 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.366773 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.366411 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.466500 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.466536 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.466831 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.466893 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.474046 updating incarnation stored for 192.168.101.107
+[spines_ext_1] 12/15/26 02:19:18.474069 *** initiating state transfer to 192.168.101.107 ***
+[spines_int_1] 12/15/26 02:19:18.566103 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.566156 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.566543 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.566552 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.566462 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.566485 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.567161 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.567173 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.642925 updating incarnation stored for 192.168.101.103
+[spines_int_1] 12/15/26 02:19:18.642960 *** initiating state transfer to 192.168.101.103 ***
+[spines_ext_1] 12/15/26 02:19:18.664246 updating incarnation stored for 192.168.101.103
+[spines_ext_1] 12/15/26 02:19:18.664290 *** initiating state transfer to 192.168.101.103 ***
+[spines_int_1] 12/15/26 02:19:18.666657 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.666680 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.667280 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.667299 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.766220 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.766253 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.766420 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.766443 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 112, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.767194 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.767416 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.767545 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.767568 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_int_1] 12/15/26 02:19:18.867162 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_int_1] 12/15/26 02:19:18.867185 read_udp: socket 13, local interf = 192.168.101.101:8106, remote interf = 192.168.101.104:8106, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.867613 preprocess_intru_tol_packet:230: dropping unauthenticated msg from 192.168.101.104!
+[spines_ext_1] 12/15/26 02:19:18.867634 read_udp: socket 17, local interf = 192.168.101.101:8126, remote interf = 192.168.101.104:8126, recvd_size = 1024, new_size = -1: it link rejected unauthenticated msg! dropping!
+[spines_ext_1] 12/15/26 02:19:18.948897 updating incarnation stored for 192.168.101.104
+[spines_ext_1] 12/15/26 02:19:18.948998 *** initiating state transfer to 192.168.101.104 ***
+[spines_int_1] 12/15/26 02:19:18.958576 updating incarnation stored for 192.168.101.104
+[spines_int_1] 12/15/26 02:19:18.958595 *** initiating state transfer to 192.168.101.104 ***
+[spines_ext_1] 12/15/26 02:19:18.961023 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.961185 send_it_data_msg: it_link_send returned an error for seq 1
+[spines_ext_1] 12/15/26 02:19:18.961714 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.961725 send_it_data_msg: it_link_send returned an error for seq 2
+[spines_ext_1] 12/15/26 02:19:18.962027 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.962039 send_it_data_msg: it_link_send returned an error for seq 3
+[spines_ext_1] 12/15/26 02:19:18.962385 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.962396 send_it_data_msg: it_link_send returned an error for seq 4
+[spines_ext_1] 12/15/26 02:19:18.962724 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.962733 send_it_data_msg: it_link_send returned an error for seq 5
+[spines_ext_1] 12/15/26 02:19:18.966585 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:18.966778 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:18.966815 send_it_data_msg: it_link_send returned an error for seq 6
+[spines_int_1] completed handshake with 4
+[spines_int_1] 12/15/26 02:19:18.970128 apply_link_status_change: [4,1] --> cost = 10100
+[spines_ext_1] completed handshake with 2
+[spines_ext_1] completed handshake with 4
+[spines_ext_1] completed handshake with 3
+[spines_ext_1] completed handshake with 5
+[spines_int_1] completed handshake with 3
+[spines_int_1] completed handshake with 2
+[spines_ext_1] 12/15/26 02:19:19.111134 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.111151 send_it_data_msg: it_link_send returned an error for seq 7
+[spines_ext_1] 12/15/26 02:19:19.112124 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.112135 send_it_data_msg: it_link_send returned an error for seq 8
+[spines_ext_1] 12/15/26 02:19:19.112603 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.112613 send_it_data_msg: it_link_send returned an error for seq 9
+[spines_ext_1] 12/15/26 02:19:19.112983 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.112995 send_it_data_msg: it_link_send returned an error for seq 10
+[spines_int_1] 12/15/26 02:19:19.116457 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.116655 apply_link_status_change: [4,3] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.116755 apply_link_status_change: [4,5] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.117087 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.117099 send_it_data_msg: it_link_send returned an error for seq 11
+[spines_ext_1] 12/15/26 02:19:19.149129 generate_link_status_change for [1,4], status = 2
+[spines_ext_1] 12/15/26 02:19:19.149142 apply_link_status_change: [1,4] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.149251 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.149275 send_it_data_msg: it_link_send returned an error for seq 12
+[spines_ext_1] 12/15/26 02:19:19.149292 apply_link_status_change: [2,4] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.149386 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.149392 send_it_data_msg: it_link_send returned an error for seq 13
+[spines_ext_1] 12/15/26 02:19:19.149654 apply_link_status_change: [3,4] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.149867 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.150040 send_it_data_msg: it_link_send returned an error for seq 14
+[spines_ext_1] 12/15/26 02:19:19.150059 apply_link_status_change: [5,4] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.150367 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.150428 send_it_data_msg: it_link_send returned an error for seq 15
+[spines_int_1] 12/15/26 02:19:19.158707 generate_link_status_change for [1,4], status = 2
+[spines_int_1] 12/15/26 02:19:19.158724 apply_link_status_change: [1,4] --> cost = 10100
+[spines_int_1] 12/15/26 02:19:19.159161 apply_link_status_change: [3,4] --> cost = 10100
+[spines_int_1] 12/15/26 02:19:19.159818 apply_link_status_change: [2,4] --> cost = 10100
+[spines_int_1] 12/15/26 02:19:19.243347 generate_link_status_change for [1,3], status = 2
+[spines_int_1] 12/15/26 02:19:19.243367 apply_link_status_change: [1,3] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.264535 generate_link_status_change for [1,3], status = 2
+[spines_ext_1] 12/15/26 02:19:19.264552 apply_link_status_change: [1,3] --> cost = 10100
+[spines_int_1] 12/15/26 02:19:19.266509 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.266696 apply_link_status_change: [4,2] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.267149 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.267163 send_it_data_msg: it_link_send returned an error for seq 16
+[spines_ext_1] 12/15/26 02:19:19.274385 generate_link_status_change for [1,5], status = 2
+[spines_ext_1] 12/15/26 02:19:19.274400 apply_link_status_change: [1,5] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.299231 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.299247 send_it_data_msg: it_link_send returned an error for seq 17
+[spines_int_1] 12/15/26 02:19:19.319220 generate_link_status_change for [1,2], status = 2
+[spines_int_1] 12/15/26 02:19:19.319237 apply_link_status_change: [1,2] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.326603 generate_link_status_change for [1,2], status = 2
+[spines_ext_1] 12/15/26 02:19:19.326622 apply_link_status_change: [1,2] --> cost = 10100
+[spines_int_1] 12/15/26 02:19:19.365987 apply_link_status_change: [2,1] --> cost = 10100
+[spines_int_1] 12/15/26 02:19:19.366212 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.366366 apply_link_status_change: [2,1] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.366496 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.366504 send_it_data_msg: it_link_send returned an error for seq 18
+[spines_ext_1] 12/15/26 02:19:19.366531 apply_link_status_change: [5,1] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.366580 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.366584 send_it_data_msg: it_link_send returned an error for seq 19
+[spines_ext_1] 12/15/26 02:19:19.366977 apply_link_status_change: [3,1] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.367092 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.367098 send_it_data_msg: it_link_send returned an error for seq 20
+[spines_ext_1] 12/15/26 02:19:19.449332 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.449354 send_it_data_msg: it_link_send returned an error for seq 21
+[spines_int_1] 12/15/26 02:19:19.516059 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.516142 apply_link_status_change: [2,3] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.516155 apply_link_status_change: [2,5] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.516523 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.516536 send_it_data_msg: it_link_send returned an error for seq 22
+[spines_int_1] 12/15/26 02:19:19.519766 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.526142 apply_link_status_change: [5,2] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.526220 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.526226 send_it_data_msg: it_link_send returned an error for seq 23
+[spines_ext_1] 12/15/26 02:19:19.526237 apply_link_status_change: [3,2] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.526555 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.526566 send_it_data_msg: it_link_send returned an error for seq 24
+[spines_ext_1] 12/15/26 02:19:19.676456 apply_link_status_change: [5,3] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.676557 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.676601 send_it_data_msg: it_link_send returned an error for seq 25
+[spines_ext_1] 12/15/26 02:19:19.676619 apply_link_status_change: [3,5] --> cost = 10100
+[spines_ext_1] 12/15/26 02:19:19.676945 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:19.676958 send_it_data_msg: it_link_send returned an error for seq 26
+[spines_ext_1] 12/15/26 02:19:20.472654 apply_link_status_change: [4,5] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:20.472758 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:20.472766 send_it_data_msg: it_link_send returned an error for seq 27
+[spines_int_1] 12/15/26 02:19:20.643312 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:20.665320 apply_link_status_change: [4,3] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:20.665573 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:20.665587 send_it_data_msg: it_link_send returned an error for seq 28
+[spines_ext_1] 12/15/26 02:19:20.948947 generate_link_status_change for [1,4], status = 1
+[spines_ext_1] 12/15/26 02:19:20.948974 apply_link_status_change: [1,4] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:20.949077 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:20.949084 send_it_data_msg: it_link_send returned an error for seq 29
+[spines_ext_1] 12/15/26 02:19:20.949100 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:20.949152 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:20.949156 send_it_data_msg: it_link_send returned an error for seq 30
+[spines_ext_1] 12/15/26 02:19:20.949168 apply_link_status_change: [3,4] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:20.949214 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:20.949219 send_it_data_msg: it_link_send returned an error for seq 31
+[spines_ext_1] 12/15/26 02:19:20.949231 apply_link_status_change: [5,4] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:20.949295 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:20.949300 send_it_data_msg: it_link_send returned an error for seq 32
+[spines_int_1] 12/15/26 02:19:20.958627 generate_link_status_change for [1,4], status = 1
+[spines_int_1] 12/15/26 02:19:20.958651 apply_link_status_change: [1,4] --> cost = 100
+[spines_int_1] 12/15/26 02:19:20.958749 apply_link_status_change: [3,4] --> cost = 100
+[spines_int_1] 12/15/26 02:19:20.959450 apply_link_status_change: [2,4] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.166008 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_1] 12/15/26 02:19:21.165988 apply_link_status_change: [2,1] --> cost = 100
+[spines_int_1] 12/15/26 02:19:21.166075 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.166622 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:21.166637 send_it_data_msg: it_link_send returned an error for seq 33
+[spines_ext_1] 12/15/26 02:19:21.166954 apply_link_status_change: [5,1] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.167007 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:21.167011 send_it_data_msg: it_link_send returned an error for seq 34
+[spines_ext_1] 12/15/26 02:19:21.167064 apply_link_status_change: [3,1] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.167111 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:21.167115 send_it_data_msg: it_link_send returned an error for seq 35
+[spines_int_1] 12/15/26 02:19:21.319716 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.326073 apply_link_status_change: [5,2] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.326325 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:21.326539 send_it_data_msg: it_link_send returned an error for seq 36
+[spines_ext_1] 12/15/26 02:19:21.326564 apply_link_status_change: [3,2] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.326772 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:21.326806 send_it_data_msg: it_link_send returned an error for seq 37
+[spines_ext_1] 12/15/26 02:19:21.476128 apply_link_status_change: [3,5] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:21.476810 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:21.476825 send_it_data_msg: it_link_send returned an error for seq 38
+[spines_int_1] 12/15/26 02:19:22.165980 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:22.166477 apply_link_status_change: [4,1] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:22.166562 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:22.166568 send_it_data_msg: it_link_send returned an error for seq 39
+[spines_int_1] 12/15/26 02:19:22.318949 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:22.326013 apply_link_status_change: [4,2] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:22.326442 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:22.326455 send_it_data_msg: it_link_send returned an error for seq 40
+[scada_master_1] init
+[prime_1] ms2022:tpm id from cmd line1
+[prime_1] current fi value at launch 4
+[prime_1] 12/15/26 02:19:23.046170 /===========================================================================\
+[prime_1] 12/15/26 02:19:23.046249 | prime                                                                     |
+[prime_1] 12/15/26 02:19:23.046256 | copyright (c) 2010 - 2024 johns hopkins university                        |
+[prime_1] 12/15/26 02:19:23.046292 | all rights reserved.                                                      |
+[prime_1] 12/15/26 02:19:23.046295 |                                                                           |
+[prime_1] 12/15/26 02:19:23.046297 | prime is licensed under the prime open-source license.                    |
+[prime_1] 12/15/26 02:19:23.046302 | you may only use this software in compliance with the license.            |
+[prime_1] 12/15/26 02:19:23.046305 | a copy of the license can be found at http://www.prime.org/license.txt    |
+[prime_1] 12/15/26 02:19:23.046310 |                                                                           |
+[prime_1] 12/15/26 02:19:23.046312 | creators:                                                                 |
+[prime_1] 12/15/26 02:19:23.046317 |    yair amir                 yairamir@cs.jhu.edu                          |
+[prime_1] 12/15/26 02:19:23.046320 |    jonathan kirsch           jak@cs.jhu.edu                               |
+[prime_1] 12/15/26 02:19:23.046324 |    john lane                 johnlane@cs.jhu.edu                          |
+[prime_1] 12/15/26 02:19:23.046327 |    marco platania            platania@cs.jhu.edu                          |
+[prime_1] 12/15/26 02:19:23.046332 |    amy babay                 babay@pitt.edu                               |
+[prime_1] 12/15/26 02:19:23.046334 |    thomas tantillo           tantillo@cs.jhu.edu                          |
+[prime_1] 12/15/26 02:19:23.046337 |                                                                           |
+[prime_1] 12/15/26 02:19:23.046339 | major contributors:                                                       |
+[prime_1] 12/15/26 02:19:23.046344 |    brian coan                design of the prime algorithm                |
+[prime_1] 12/15/26 02:19:23.046349 |    jeff seibert              view change protocol                         |
+[prime_1] 12/15/26 02:19:23.046352 |    sahiti bommareddy         reconfiguration                              |
+[prime_1] 12/15/26 02:19:23.046357 |    maher khan                reconfiguration                              |
+[prime_1] 12/15/26 02:19:23.046359 |                                                                           |
+[prime_1] 12/15/26 02:19:23.046364 | www:     www.dsn.jhu/prime   www.dsn.jhu.edu                              |
+[prime_1] 12/15/26 02:19:23.046367 | contact: prime@dsn.jhu.edu                                                |
+[prime_1] 12/15/26 02:19:23.046372 |                                                                           |
+[prime_1] 12/15/26 02:19:23.046375 | version 4.0, built february 29, 2024                                      |
+[prime_1] 12/15/26 02:19:23.046380 |                                                                           |
+[prime_1] 12/15/26 02:19:23.046383 | this product uses software developed by spread concepts llc for use       |
+[prime_1] 12/15/26 02:19:23.046388 | in the spread toolkit. for more information about spread,                 |
+[prime_1] 12/15/26 02:19:23.046391 | see http://www.spread.org                                                 |
+[prime_1] 12/15/26 02:19:23.046395 \===========================================================================/
+[prime_1] 
+[prime_1] 12/15/26 02:19:23.046398 running server local id 1  and tpm id 1
+[prime_1] 12/15/26 02:19:23.046405 reading server addrs from ./address.config
+[scada_master_1] receiving from itrc main on /tmp/config_agent_to_sm1 
+[prime_1] 12/15/26 02:19:23.049184 initialized ipc to and from client
+[scada_master_1] reading ../scada_master/sm_keys/share0_1.pem ... done reading
+[scada_master_1] initiating spines connection: 192.168.101.101:8100
+[scada_master_1] creating default spines_socket
+[scada_master_1] spines_socket: connecting!
+[spines_int_1] 12/15/26 02:19:23.050705 new session...23
+[spines_int_1] 12/15/26 02:19:23.050743 linked spines socket channel 23 with control channel 22
+[spines_int_1] 		kpaths = 1
+[spines_int_1] 12/15/26 02:19:23.050824 accepted bind for port: 8561
+[scada_master_1] initiating spines connection: 192.168.101.101:8120
+[scada_master_1] creating default spines_socket
+[scada_master_1] spines_socket: connecting!
+[spines_ext_1] 12/15/26 02:19:23.051023 new session...29
+[spines_ext_1] 12/15/26 02:19:23.051054 linked spines socket channel 29 with control channel 28
+[spines_ext_1] 		kpaths = 1
+[prime_1] 12/15/26 02:19:23.051454 spines ip: 192.168.101.101, my ip: 192.168.101.101 my_server_id=1
+[prime_1] 12/15/26 02:19:23.051467 spines unix socket to /tmp/spines8100!
+[prime_1] 12/15/26 02:19:23.051719 spines_socket: connecting!
+[spines_int_1] 12/15/26 02:19:23.051867 new session...25
+[spines_int_1] 12/15/26 02:19:23.051887 linked spines socket channel 25 with control channel 24
+[spines_int_1] 		kpaths = 1
+[spines_int_1] 12/15/26 02:19:23.052784 accepted bind for port: 7351
+[prime_1] 12/15/26 02:19:23.052778 successfully connected to spines!
+[scada_master_1] initiating spines connection: 192.168.101.101:8120
+[scada_master_1] creating default spines_socket
+[scada_master_1] spines_socket: connecting!
+[spines_ext_1] 12/15/26 02:19:23.053597 new session...31
+[spines_ext_1] 12/15/26 02:19:23.053618 linked spines socket channel 31 with control channel 30
+[spines_ext_1] 		kpaths = 1
+[spines_ext_1] 12/15/26 02:19:23.053656 accepted bind for port: 8501
+[prime_1] reading ./keys/share0_1.pem ... done reading
+[prime_1] 12/15/26 02:19:23.054656 finished reading keys.
+[prime_1] 12/15/26 02:19:23.054685 klat = 2.500000
+[prime_1] 12/15/26 02:19:23.054696 initialized data structures.
+[prime_1] 12/15/26 02:19:23.054702 ms2022: client_system_reset
+[scada_master_1] ms2022:connecting to /tmp/prime_replica1
+[scada_master_1] processed prime_system_reset @ itrc
+[scada_master_1] resetting state @ sm!!
+[spines_int_1] 12/15/26 02:19:23.057132 computing [1,1] for k = 1
+[spines_int_1] 12/15/26 02:19:23.057156 computing [1,2] for k = 1
+[spines_int_1] 12/15/26 02:19:23.057239 computing [1,3] for k = 1
+[spines_int_1] 12/15/26 02:19:23.057296 computing [1,4] for k = 1
+[spines_ext_1] 12/15/26 02:19:26.326076 generate_link_status_change for [1,2], status = 1
+[spines_ext_1] 12/15/26 02:19:26.326116 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:26.326209 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:26.326218 send_it_data_msg: it_link_send returned an error for seq 41
+[spines_ext_1] 12/15/26 02:19:26.474292 generate_link_status_change for [1,5], status = 1
+[spines_ext_1] 12/15/26 02:19:26.474334 apply_link_status_change: [1,5] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:26.476338 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:26.476350 send_it_data_msg: it_link_send returned an error for seq 42
+[spines_int_1] 12/15/26 02:19:26.643203 generate_link_status_change for [1,3], status = 1
+[spines_int_1] 12/15/26 02:19:26.643251 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:26.664492 generate_link_status_change for [1,3], status = 1
+[spines_ext_1] 12/15/26 02:19:26.664514 apply_link_status_change: [1,3] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:26.664619 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:26.664628 send_it_data_msg: it_link_send returned an error for seq 43
+[spines_int_1] 12/15/26 02:19:27.055245 computing [1,1] for k = 1
+[spines_int_1] 12/15/26 02:19:27.055300 computing [1,2] for k = 1
+[spines_int_1] 12/15/26 02:19:27.055353 computing [1,3] for k = 1
+[spines_int_1] 12/15/26 02:19:27.055390 computing [1,4] for k = 1
+[spines_int_1] 12/15/26 02:19:28.318917 generate_link_status_change for [1,2], status = 1
+[spines_int_1] 12/15/26 02:19:28.318957 apply_link_status_change: [1,2] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:28.472786 apply_link_status_change: [2,5] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:28.472878 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:28.472885 send_it_data_msg: it_link_send returned an error for seq 44
+[spines_int_1] 12/15/26 02:19:28.643598 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:28.664665 apply_link_status_change: [2,3] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:28.664769 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:28.664776 send_it_data_msg: it_link_send returned an error for seq 45
+[spines_ext_1] 12/15/26 02:19:28.664937 apply_link_status_change: [5,3] --> cost = 100
+[spines_ext_1] 12/15/26 02:19:28.665012 it_link_send: no dh key computed with neighbor yet! status: 1, neighbor 192.168.101.108
+[spines_ext_1] 12/15/26 02:19:28.665056 send_it_data_msg: it_link_send returned an error for seq 46
+[prime_1] 12/15/26 02:19:28.851557 pr_post_shares_delay: executing
+[prime_1] 12/15/26 02:19:28.851580   setting 1 to pr_reset
+[prime_1] 12/15/26 02:19:28.851584   setting 2 to pr_reset
+[prime_1] 12/15/26 02:19:28.851589   setting 3 to pr_reset
+[prime_1] 12/15/26 02:19:28.851592   setting 4 to pr_reset
+[prime_1] 12/15/26 02:19:28.851608 i am leader, so sent reset proposal
+[prime_1] 12/15/26 02:19:28.852803 pr_process_reset_proposal: already stored valid proposal
+[spines_int_1] 12/15/26 02:19:28.852843 computing [1,4] for k = 1
+[spines_int_1] 12/15/26 02:19:28.852900 computing [1,1] for k = 1
+[spines_int_1] 12/15/26 02:19:28.852913 computing [1,2] for k = 1
+[spines_int_1] 12/15/26 02:19:28.852942 computing [1,3] for k = 1
+[prime_1] 1 finished recovery. incarnation = 1797301163
+[prime_1] 2 finished recovery. incarnation = 1797301163
+[prime_1] 3 finished recovery. incarnation = 1797301163
+[prime_1] 4 finished recovery. incarnation = 1797301162
+[prime_1] 12/15/26 02:19:28.856006 pr_process_reset_commit: finished reset!! view = 1
+[prime_1] 12/15/26 02:19:28.856034 called pr_resume_normal_operations
+[spines_ext_1] 12/15/26 02:19:34.665476 computing [1,5] for k = 1
+[prime_1] 12/15/26 02:19:38.640197 fi4: po_ack part 0 (originator 1): seq 9 -> 10, incarnation 1797301163 -> 1797301163
+[prime_1] 12/15/26 02:19:38.646491 digest error (update_cum_aru: 1797301163 10 1 1)
+[prime_1] 12/15/26 02:19:38.646509 digest error (update_cum_aru: 1797301163 10 1 1)
+[prime_1] 12/15/26 02:19:46.644916 fi4: po_ack part 0 (originator 1): seq 25 -> 26, incarnation 1797301163 -> 1797301163
+[prime_1] 12/15/26 02:19:46.648551 digest error (update_cum_aru: 1797301163 26 1 1)
+[prime_1] 12/15/26 02:19:46.648569 digest error (update_cum_aru: 1797301163 26 1 1)
+[prime_1] 12/15/26 02:19:46.652584 digest error (update_cum_aru: 1797301163 26 1 1)
+[prime_1] 12/15/26 02:19:52.651109 fi4: po_ack part 0 (originator 1): seq 37 -> 38, incarnation 1797301163 -> 1797301163
+[prime_1] 12/15/26 02:19:52.654294 digest error (update_cum_aru: 1797301163 38 1 1)
+[prime_1] 12/15/26 02:19:52.654313 digest error (update_cum_aru: 1797301163 38 1 1)
+[prime_1] 12/15/26 02:19:52.656506 digest error (update_cum_aru: 1797301163 38 1 1)
+[prime_1] 12/15/26 02:19:55.658564 fi4: po_ack part 1 (originator 2): seq 44 -> 45, incarnation 1797301163 -> 1797301163
+[prime_1] 12/15/26 02:19:56.650003 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.650047 fi4: po_ack part 0 (originator 1): seq 45 -> 46, incarnation 1797301163 -> 1797301163
+[prime_1] 12/15/26 02:19:56.650052 fi4: po_ack part 1 (originator 2): seq 45 -> 46, incarnation 1797301163 -> 1797301163
+[prime_1] 12/15/26 02:19:56.651247 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.652552 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.653763 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.653776 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.655670 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.655697 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.657605 digest error (update_cum_aru: 1797301163 45 1 2)
+[prime_1] 12/15/26 02:19:56.657623 digest error (update_cum_aru: 1797301163 46 1 2)
+[prime_1] 12/15/26 02:19:56.657627 digest error (update_cum_aru: 1797301163 46 1 2)
+[prime_1] 12/15/26 02:20:01.660201 fi4: po_ack part 1 (originator 2): seq 56 -> 57, incarnation 1797301163 -> 1797301163
+[prime_1] 12/15/26 02:20:02.653170 digest error (update_cum_aru: 1797301163 57 1 2)
+[prime_1] 12/15/26 02:20:02.655592 digest error (update_cum_aru: 1797301163 57 1 2)
+[prime_1] 12/15/26 02:20:02.657560 digest error (update_cum_aru: 1797301163 57 1 2)
+[prime_1] 12/15/26 02:20:02.657727 digest error (update_cum_aru: 1797301163 57 1 2)
+[prime_1] 12/15/26 02:20:02.657798 digest error (update_cum_aru: 1797301163 57 1 2)
+[prime_1] 12/15/26 02:20:02.660740 fi4: pre_prepare seq 36 -> 37
+[prime_1] 12/15/26 02:20:02.661960 order_process_pre_prepare: don't have valid pp to calculate delta for 37
+[prime_1] 12/15/26 02:20:02.680827 assert: ord_slot 36 is null when creating pp for slot 37
+[prime_1] exit caused by alarm!
+[prime_1] backtrace() returned 15 addresses for sig 6
+[prime_1] ./prime() [0x403e9f]
+[prime_1] /lib64/libc.so.6(+0x3fb30) [0x7f458ff8db30]
+[prime_1] /lib64/libc.so.6(+0x8d34c) [0x7f458ffdb34c]
+[prime_1] /lib64/libc.so.6(raise+0x16) [0x7f458ff8da86]
+[prime_1] /lib64/libc.so.6(abort+0xd3) [0x7f458ff77873]
+[prime_1] ./prime() [0x429b1b]
+[prime_1] ./prime() [0x429ce8]
+[prime_1] ./prime() [0x40e7b4]
+[prime_1] ./prime() [0x410a44]
+[prime_1] ./prime() [0x410dc2]
+[prime_1] ./prime() [0x42b490]
+[prime_1] ./prime() [0x403d7c]
+[prime_1] /lib64/libc.so.6(+0x2a610) [0x7f458ff78610]
+[prime_1] /lib64/libc.so.6(__libc_start_main+0x80) [0x7f458ff786c0]
+[prime_1] ./prime() [0x403db5]
+[prime_1] ... goodbye
+[spines_int_1] 12/15/26 02:20:02.682310 disconnect; leaving group: 254.255.0.20 == 0
+[spines_int_1] 12/15/26 02:20:02.682337 session_close: closing channel: 25
+[spines_int_1] 12/15/26 02:20:02.682357 session closed: 25
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: invalid argument
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+[scada_master_1] ipc_send: error in sendto on socket: connection refused
+[scada_master_1] itrc_prime_inject: prime writing error: connection refused
+
